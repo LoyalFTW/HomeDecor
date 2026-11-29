@@ -41,7 +41,7 @@ NS.Data.Vendors["Midnight"]["The Coiled Isle"] = {
       {decorID=18900, source={type="vendor", itemID=267377}, budgetCost=5, size="Huge"},
       {decorID=21324, source={type="vendor", itemID=269778}, budgetCost=1, size="Small"},
       {decorID=21325, source={type="vendor", itemID=269779}, budgetCost=1, size="Small"},
-      {decorID=21617, source={type="vendor", itemID=271177}, budgetCost=1, size="Small"},
+      {decorID=21617, source={type="vendor", itemID=271177, currency="250", currencytype=3316}, budgetCost=1, size="Small"},
       {decorID=23873, source={type="vendor", itemID=277323}, budgetCost=1, size="Small"},
       {decorID=23874, source={type="vendor", itemID=277271}, budgetCost=3, size="Medium"},
       {decorID=23875, source={type="vendor", itemID=277273}, budgetCost=1, size="Small"},
