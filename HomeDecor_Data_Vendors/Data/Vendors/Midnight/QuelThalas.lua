@@ -113,18 +113,18 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       worldmap="2393:5268:7804"
     },
     items={
---       {decorID=1429, source={type="vendor", itemID=244346}, colors={"Black"}}, -- DNT / do not use
---       {decorID=1431, source={type="vendor", itemID=244348}, colors={"Black"}}, -- DNT / do not use
+      {decorID=1429, source={type="vendor", itemID=244346, currency="150", currencytype=2803}, colors={"Black"}, budgetCost=1, size="Small"},
+      {decorID=1431, source={type="vendor", itemID=244348, currency="150", currencytype=2803}, colors={"Black"}, budgetCost=1, size="Small"},
       {decorID=2503, source={type="vendor", itemID=246779}, colors={"Copper","Cyan","Navy Blue"}, budgetCost=3, size="Medium"},
       {decorID=7780, source={type="vendor", itemID=250770}, colors={"Brown","Copper","Tan"}, budgetCost=3, size="Medium"},
---       {decorID=8991, source={type="vendor", itemID=252043}, colors={"Copper","Dark Brown","Tan"}, budgetCost=1}, -- DNT / do not use
---       {decorID=15749, source={type="vendor", itemID=264485}, colors={"Black","Dark Brown"}}, -- DNT / do not use
---       {decorID=16096, source={type="vendor", itemID=264719}, colors={"Dark Brown"}, budgetCost=3, size="Medium"}, -- DNT / do not use
-      {decorID=23552, source={type="vendor", itemID=284362}, budgetCost=5},
+      {decorID=8991, source={type="vendor", itemID=252043, currency="150", currencytype=2803}, colors={"Copper","Dark Brown","Tan"}, budgetCost=1, size="Small"},
+      {decorID=15749, source={type="vendor", itemID=264485, currency="500", currencytype=2803}, colors={"Black","Dark Brown"}, budgetCost=3, size="Large"},
+      {decorID=16096, source={type="vendor", itemID=264719, currency="150", currencytype=2803}, colors={"Dark Brown"}, budgetCost=3, size="Medium"},
+      {decorID=23552, source={type="vendor", itemID=284362, currency="1000", currencytype=2803}, budgetCost=5, size="Large"},
       {decorID=24765, source={type="vendor", itemID=275857}, budgetCost=3, size="Medium"},
       {decorID=25296, source={type="vendor", itemID=275853}, budgetCost=1, size="Small"},
-      {decorID=26385, source={type="vendor", itemID=284355}, budgetCost=1},
-      {decorID=29117, source={type="vendor", itemID=284353}, budgetCost=3},
+      {decorID=26385, source={type="vendor", itemID=284355, currency="150", currencytype=2803}, budgetCost=1, size="Small"},
+      {decorID=29117, source={type="vendor", itemID=284353, currency="500", currencytype=2803}, budgetCost=3, size="Medium"},
     }
   },
 
@@ -137,7 +137,7 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       worldmap="2393:5253:7887"
     },
     items={
---       {decorID=1432, source={type="vendor", itemID=244349}, colors={"Black","Dark Gray"}}, -- DNT / do not use
+      {decorID=1432, source={type="vendor", itemID=244349, currency="150", currencytype=3316}, colors={"Black","Dark Gray"}, budgetCost=1, size="Small"},
       {decorID=15399, source={type="vendor", itemID=263994, currency="10", currencytype=3316}, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"},
       {decorID=15400, source={type="vendor", itemID=263995, currency="10", currencytype=3316}, colors={"Dark Brown","Dark Gray","Dark Purple"}, budgetCost=3, size="Medium"},
       {decorID=15401, source={type="vendor", itemID=263996, currency="10", currencytype=3316}, colors={"Dark Gray","Teal"}, budgetCost=3, size="Medium"},
@@ -145,12 +145,12 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       {decorID=15413, source={type="vendor", itemID=264008, currency="10", currencytype=3316}, colors={"Dark Brown"}, budgetCost=3, size="Medium"},
       {decorID=15455, source={type="vendor", itemID=264170, currency="10", currencytype=3316}, colors={"Dark Gray","Gray","Silver"}, budgetCost=3, size="Medium"},
       {decorID=15460, source={type="vendor", itemID=264175, currency="10", currencytype=3316}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Medium"},
---       {decorID=15750, source={type="vendor", itemID=264486}, colors={"Dark Brown","Teal"}}, -- DNT / do not use
+      {decorID=15750, source={type="vendor", itemID=264486, currency="300", currencytype=3316}, colors={"Dark Brown","Teal"}, budgetCost=3, size="Large"},
       {decorID=16316, source={type="vendor", itemID=265033}, colors={"Black","Dark Gray"}, size="Medium"},
       {decorID=16808, source={type="vendor", itemID=265386}, colors={"Black","Dark Brown","Navy Blue"}, budgetCost=5, size="Large"},
       {decorID=18798, source={type="vendor", itemID=267207}, colors={"Dark Brown","Tan","Teal"}, size="Medium"},
       {decorID=21951, source={type="vendor", itemID=272360}, budgetCost=5, size="Huge"},
-      {decorID=27458, source={type="vendor", itemID=284357}, budgetCost=5},
+      {decorID=27458, source={type="vendor", itemID=284357, currency="600", currencytype=3316}, budgetCost=5, size="Large"},
     }
   },
 
@@ -390,6 +390,8 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       {decorID=15744, source={type="vendor", itemID=264480, currency="250", currencytype=3316}, colors={"Black","Dark Brown"}, budgetCost=3, size="Large"},
       {decorID=15745, source={type="vendor", itemID=264481, currency="250", currencytype=3316}, colors={"Dark Brown","Teal"}, budgetCost=3, size="Large"},
       {decorID=16092, source={type="vendor", itemID=264715, currency="250", currencytype=3316}, colors={"Dark Brown","Gray","Red"}, budgetCost=3, size="Large"},
+      {decorID=16095, source={type="vendor", itemID=264718, currency="250", currencytype=3316}, colors={"Dark Brown","Olive"}, budgetCost=5, size="Large"},
+      {decorID=25308, source={type="vendor", itemID=279067, currency="500", currencytype=3316}, budgetCost=3, size="Huge"},
 --       {decorID=26203, source={type="vendor", itemID=278691}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
     }
   },
@@ -583,10 +585,19 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       {decorID=16971, source={type="vendor", itemID=265551}, colors={"Dark Brown","Navy Blue","Silver"}, budgetCost=1, size="Tiny"},
       {decorID=16972, source={type="vendor", itemID=265552}, colors={"Dark Brown","Navy Blue","Royal Blue"}, budgetCost=1, size="Tiny"},
       {decorID=16973, source={type="vendor", itemID=265553}, colors={"Amber","Dark Brown","Light Brown"}, budgetCost=1, size="Tiny"},
+      {decorID=19688, source={type="vendor", itemID=268337, currency="50000000", currencytype="money"}, colors={"Cyan","Dark Gray","Tan"}, budgetCost=5, size="Huge"},
+      {decorID=19689, source={type="vendor", itemID=268338, currency="5000000", currencytype="money"}, colors={"Dark Gray","Gray","Royal Blue"}, budgetCost=1, size="Small"},
+      {decorID=19690, source={type="vendor", itemID=268339, currency="20000000", currencytype="money"}, colors={"Blue","Dark Gray","Tan"}, budgetCost=5, size="Large"},
+      {decorID=19691, source={type="vendor", itemID=268340, currency="50000000", currencytype="money"}, colors={"Dark Gray","Gray","Royal Blue"}, budgetCost=5, size="Large"},
+      {decorID=20166, source={type="vendor", itemID=268722, currency="5000000", currencytype="money"}, colors={"Cyan","Dark Gray","Tan"}, budgetCost=1, size="Small"},
       {decorID=23706, source={type="vendor", itemID=274731, currency="50000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=24193, source={type="vendor", itemID=274734, currency="50000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=24194, source={type="vendor", itemID=274736, currency="50000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=25936, source={type="vendor", itemID=276873}, budgetCost=3, size="Medium"},
+      {decorID=27076, source={type="vendor", itemID=280554, currency="5000000", currencytype="money"}, budgetCost=1, size="Small"},
+      {decorID=27077, source={type="vendor", itemID=280556, currency="5000000", currencytype="money"}, budgetCost=1, size="Small"},
+      {decorID=28350, source={type="vendor", itemID=281107, currency="5000000", currencytype="money"}, requirements={achievement={id=63685}}, budgetCost=1, size="Small"},
+      {decorID=29999, source={type="vendor", itemID=285216}, budgetCost=3, size="Small"},
     }
   },
 
@@ -812,13 +823,13 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       worldmap="2393:3927:8019"
     },
     items={
-      {decorID=25301, source={type="vendor", itemID=275865}, budgetCost=3},
-      {decorID=25302, source={type="vendor", itemID=275867}, budgetCost=3},
-      {decorID=25303, source={type="vendor", itemID=275869}, budgetCost=1},
-      {decorID=25304, source={type="vendor", itemID=275871}, budgetCost=3},
-      {decorID=25305, source={type="vendor", itemID=275873}, budgetCost=1},
-      {decorID=25306, source={type="vendor", itemID=275879}, budgetCost=3},
-      {decorID=27216, source={type="vendor", itemID=280050}, budgetCost=3},
+      {decorID=25301, source={type="vendor", itemID=275865, currency="350", currencytype=3316}, budgetCost=3, size="Medium"},
+      {decorID=25302, source={type="vendor", itemID=275867, currency="250", currencytype=3316}, budgetCost=3, size="Medium"},
+      {decorID=25303, source={type="vendor", itemID=275869, currency="250", currencytype=3316}, budgetCost=1, size="Small"},
+      {decorID=25304, source={type="vendor", itemID=275871, currency="350", currencytype=3316}, budgetCost=3, size="Medium"},
+      {decorID=25305, source={type="vendor", itemID=275873, currency="250", currencytype=3316}, budgetCost=1, size="Small"},
+      {decorID=25306, source={type="vendor", itemID=275879, currency="250", currencytype=3316}, budgetCost=3, size="Medium"},
+      {decorID=27216, source={type="vendor", itemID=280050, currency="1000", currencytype=3316}, budgetCost=3, size="Medium"},
     }
   },
 
@@ -876,7 +887,7 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       {decorID=18900, source={type="vendor", itemID=267377}, budgetCost=5, size="Huge"},
       {decorID=21324, source={type="vendor", itemID=269778}, budgetCost=1, size="Small"},
       {decorID=21325, source={type="vendor", itemID=269779}, budgetCost=1, size="Small"},
-      {decorID=21617, source={type="vendor", itemID=271177}, budgetCost=1, size="Small"},
+      {decorID=21617, source={type="vendor", itemID=271177, currency="250", currencytype=3316}, budgetCost=1, size="Small"},
       {decorID=23873, source={type="vendor", itemID=277323}, budgetCost=1, size="Small"},
       {decorID=23874, source={type="vendor", itemID=277271}, budgetCost=3, size="Medium"},
       {decorID=23875, source={type="vendor", itemID=277273}, budgetCost=1, size="Small"},
@@ -884,6 +895,26 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
       {decorID=25294, source={type="vendor", itemID=276457}, budgetCost=1, size="Tiny"},
       {decorID=25295, source={type="vendor", itemID=276459}, budgetCost=1, size="Tiny"},
       {decorID=26097, source={type="vendor", itemID=277280}, budgetCost=5, size="Large"},
+    }
+  },
+
+  {
+    source={
+      id=226763,
+      type="vendor",
+      faction="Neutral",
+      zone="Silvermoon City",
+      worldmap=""
+    },
+    items={
+      {decorID=1429, source={type="vendor", itemID=244346, currency="150", currencytype=2803}, colors={"Black"}, budgetCost=1, size="Small"},
+      {decorID=1431, source={type="vendor", itemID=244348, currency="150", currencytype=2803}, colors={"Black"}, budgetCost=1, size="Small"},
+      {decorID=8991, source={type="vendor", itemID=252043, currency="150", currencytype=2803}, colors={"Copper","Dark Brown","Tan"}, budgetCost=1, size="Small"},
+      {decorID=15749, source={type="vendor", itemID=264485, currency="500", currencytype=2803}, colors={"Black","Dark Brown"}, budgetCost=3, size="Large"},
+      {decorID=16096, source={type="vendor", itemID=264719, currency="150", currencytype=2803}, colors={"Dark Brown"}, budgetCost=3, size="Medium"},
+      {decorID=23552, source={type="vendor", itemID=284362, currency="1000", currencytype=2803}, budgetCost=5, size="Large"},
+      {decorID=26385, source={type="vendor", itemID=284355, currency="150", currencytype=2803}, budgetCost=1, size="Small"},
+      {decorID=29117, source={type="vendor", itemID=284353, currency="500", currencytype=2803}, budgetCost=3, size="Medium"},
     }
   },
 
