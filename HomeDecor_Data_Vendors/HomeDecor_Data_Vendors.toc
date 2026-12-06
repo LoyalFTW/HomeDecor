@@ -1,4 +1,4 @@
-## Interface: 120107, 120105,
+## Interface: 120107, 120105
 ## X-Database-Updated: 2026-11-16T16:16:12-04:00
 ## Title: HomeDecor Data Vendors
 ## Author: Jay
