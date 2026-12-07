@@ -80,4 +80,20 @@ NS.Data.Drops["Midnight"]["QuelThalas"] = {
     {decorID=18615, source={type="drop", zone="Drop", itemID=267080, name="Drop"}, colors={"Dark Gray","Gray","Royal Blue"}, size="Medium"},
     {decorID=1426, source={type="encounter", zone="Encounter", itemID=244343, name="Encounter"}, colors={"Dark Gray","Forest Green"}, size="Large"},
     {decorID=16093, source={type="encounter", zone="Encounter", itemID=264716, name="Encounter"}, colors={"Dark Gray","Royal Blue"}, budgetCost=5, size="Large"},
+--     {decorID=34723, source={type="drop", zone="Azhemoth", name="Azhemoth"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--     {decorID=34769, source={type="drop", zone="Delves", name="Delves"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--     {decorID=34776, source={type="drop", zone="Delves", name="Delves"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--     {decorID=34812, source={type="drop", zone="Echo of Archaedas", name="Echo of Archaedas"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--     {decorID=34721, source={type="drop", zone="Forgewatcher Eccutus", name="Forgewatcher Eccutus"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--     {decorID=34735, source={type="drop", zone="Gemellus Prime", name="Gemellus Prime"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+    {decorID=28350, source={type="drop", zone="Log in during BlizzCon 2026", itemID=281107, name="Log in during BlizzCon 2026"}, requirements={achievement={id=63685}}, budgetCost=1, size="Small"},
+--     {decorID=34734, source={type="drop", zone="The Oracle", name="The Oracle"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+    {decorID=1433, source={type="drop", zone="World Creatures", itemID=244350, name="World Creatures"}, colors={"Black","Dark Gray"}, budgetCost=1, size="Small"},
+    {decorID=8992, source={type="drop", zone="World Creatures", itemID=252044, name="World Creatures"}, colors={"Dark Brown","Olive"}, budgetCost=1, size="Small"},
+    {decorID=15161, source={type="drop", zone="World Creatures", itemID=263321, name="World Creatures"}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
+    {decorID=15491, source={type="drop", zone="World Creatures", itemID=264256, name="World Creatures"}, colors={"Copper","Dark Gray"}, budgetCost=1, size="Small"},
+    {decorID=15748, source={type="drop", zone="World Creatures", itemID=264484, name="World Creatures"}, colors={"Black","Dark Brown","Dark Purple"}, budgetCost=3, size="Large"},
+    {decorID=25129, source={type="drop", zone="World Creatures", itemID=284359, name="World Creatures"}, budgetCost=1, size="Small"},
+    {decorID=25474, source={type="encounter", zone="The Unbinding of Kith'ix - Kith'ix", itemID=281213, name="The Unbinding of Kith'ix - Kith'ix"}, budgetCost=5, size="Large"},
+--     {decorID=30753, source={type="encounter", zone="Thraegar's Stand - Stenvarg", name="Thraegar's Stand - Stenvarg"}, budgetCost=5, size="Medium"}, -- HIDDENCATALOG
 }

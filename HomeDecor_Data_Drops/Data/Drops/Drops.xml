@@ -9,6 +9,9 @@
     <!-- BurningCrusade -->
     <Script file="BurningCrusade/Outland.lua"/>
 
+    <!-- Cataclysm -->
+    <Script file="Cataclysm/Azeroth.lua"/>
+
     <!-- Classic -->
     <Script file="Classic/EasternKingdoms.lua"/>
     <Script file="Classic/Kalimdor.lua"/>
@@ -25,8 +28,14 @@
     <!-- MistsOfPandaria -->
     <Script file="MistsOfPandaria/Pandaria.lua"/>
 
+    <!-- Shadowlands -->
+    <Script file="Shadowlands/TheShadowlands.lua"/>
+
     <!-- TheWarWithin -->
     <Script file="TheWarWithin/KhazAlgar.lua"/>
+
+    <!-- Unknown -->
+    <Script file="Unknown/Unknown.lua"/>
 
     <!-- WarlordsOfDraenor -->
     <Script file="WarlordsOfDraenor/Draenor.lua"/>

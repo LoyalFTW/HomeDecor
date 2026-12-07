@@ -3,6 +3,11 @@ local ADDON, NS = ...
 NS.Data = NS.Data or {}
 NS.Data.Treasures = NS.Data.Treasures or {}
 
+NS.Data.Treasures["Dragonflight"] = NS.Data.Treasures["Dragonflight"] or {}
+NS.Data.Treasures["Dragonflight"]["DragonIsles"] = {
+--     {decorID=34813, source={type="treasure", zone="Cracked Titan Orb", name="Cracked Titan Orb"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+}
+
 NS.Data.Treasures["Legion"] = NS.Data.Treasures["Legion"] or {}
 NS.Data.Treasures["Legion"]["BrokenIsles"] = {
     {decorID=674, source={type="treasure", zone="Glimmering Treasure Chest", itemID=245449, name="Glimmering Treasure Chest"}, colors={"Dark Gray","Navy Blue"}, budgetCost=1, size="Medium"},
