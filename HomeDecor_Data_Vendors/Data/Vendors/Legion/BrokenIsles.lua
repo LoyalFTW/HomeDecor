@@ -615,6 +615,9 @@ NS.Data.Vendors["Legion"]["BrokenIsles"] = {
       {decorID=4028, source={type="vendor", itemID=247914, currency="400", currencytype=1220}, requirements={quest={id=44052}}, colors={"Blue","Dark Gray","Gray"}, budgetCost=5, size="Large"},
       {decorID=4031, source={type="vendor", itemID=247917, currency="200", currencytype=1220}, requirements={quest={id=41915}}, colors={"Navy Blue","Royal Blue","Teal"}, budgetCost=1, size="Medium"},
       {decorID=4040, source={type="vendor", itemID=248009, currency="175", currencytype=1220}, requirements={quest={id=42489}}, colors={"Dark Brown","Dark Purple","Light Purple"}, budgetCost=3, size="Large"},
+--       {decorID=27607, source={type="vendor", itemID=284640, costs={{currency="7000000", currencytype="money"},{currency="300", currencytype=1220}}}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=28453, source={type="vendor", itemID=284642, costs={{currency="5000000", currencytype="money"},{currency="250", currencytype=1220}}}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=28631, source={type="vendor", itemID=284638, costs={{currency="3000000", currencytype="money"},{currency="200", currencytype=1220}}}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
 

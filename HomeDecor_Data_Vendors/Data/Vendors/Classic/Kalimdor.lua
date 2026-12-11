@@ -32,18 +32,6 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     }
   },
 
-  {
-    source={
-      id=23995,
-      type="vendor",
-      faction="Neutral",
-      zone="Mudsprocket, Dustwallow Marsh",
-      worldmap="70:4190:7390"
-    },
-    items={
-      {decorID=1674, source={type="vendor", itemID=244852, currency="2500000", currencytype="money"}, requirements={achievement={id=4405}}, colors={"Dark Brown","Dark Purple","Light Purple"}, budgetCost=3, size="Medium"},
-    }
-  },
 
   {
     source={
@@ -379,6 +367,83 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
       {decorID=27077, source={type="vendor", itemID=280556, currency="5000000", currencytype="money"}, expansion="Midnight", budgetCost=1, size="Small"},
       {decorID=28350, source={type="vendor", itemID=281107, currency="5000000", currencytype="money"}, requirements={achievement={id=63685}}, expansion="Midnight", budgetCost=1, size="Small"},
       {decorID=29999, source={type="vendor", itemID=285216}, expansion="Midnight", budgetCost=3, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=23995,
+      type="vendor",
+      faction="Neutral",
+      zone="Dustwallow Marsh",
+      worldmap="70:4193:7420"
+    },
+    items={
+      {decorID=1674, source={type="vendor", itemID=244852, currency="2500000", currencytype="money"}, requirements={achievement={id=4405}}, colors={"Dark Brown","Dark Purple","Light Purple"}, budgetCost=3, size="Medium"},
+    }
+  },
+
+  {
+    source={
+      id=234555,
+      type="vendor",
+      faction="Neutral",
+      zone="Orgrimmar",
+      worldmap="85:5301:8314"
+    },
+    items={
+--       {decorID=31687, source={type="vendor", itemID=287665, currency="60", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31688, source={type="vendor", itemID=287662, currency="60", currencytype=1166}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=277030,
+      type="vendor",
+      faction="Neutral",
+      zone="Orgrimmar",
+      worldmap="85:5277:7750"
+    },
+    items={
+--       {decorID=17297, source={type="vendor", itemID=265635}, expansion="Midnight", budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=17298, source={type="vendor", itemID=265636, currency="5000000", currencytype="money"}, expansion="Midnight", budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=17299, source={type="vendor", itemID=265637}, expansion="Midnight", budgetCost=5, size="Large"}, -- HIDDENCATALOG
+      {decorID=31353, source={type="vendor", itemID=287995, currency="1000000", currencytype="money"}, dyeable=true, expansion="Midnight", budgetCost=1, size="Small"},
+--       {decorID=31434, source={type="vendor", itemID=287997, currency="2000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31570, source={type="vendor", itemID=288000}, expansion="Midnight", budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31574, source={type="vendor", itemID=287093, currency="1000000", currencytype="money"}, expansion="Midnight", budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
+--       {decorID=31580, source={type="vendor", itemID=288063}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31581, source={type="vendor", itemID=288003, currency="2000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31582, source={type="vendor", itemID=288005, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31583, source={type="vendor", itemID=288007}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
+--       {decorID=31584, source={type="vendor", itemID=288499, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31618, source={type="vendor", itemID=288010}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31619, source={type="vendor", itemID=288012}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31620, source={type="vendor", itemID=288014, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31621, source={type="vendor", itemID=288017}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31622, source={type="vendor", itemID=288019, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31623, source={type="vendor", itemID=288042}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31624, source={type="vendor", itemID=288046}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31625, source={type="vendor", itemID=288048}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31626, source={type="vendor", itemID=288050}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31627, source={type="vendor", itemID=288044}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31824, source={type="vendor", itemID=288055}, expansion="Midnight", budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31825, source={type="vendor", itemID=288057}, expansion="Midnight", budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31826, source={type="vendor", itemID=288059}, expansion="Midnight", budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=277030,
+      type="vendor",
+      faction="Neutral",
+      zone="Orgrimmar",
+      worldmap="1535:3533:0873"
+    },
+    items={
+      {decorID=31353, source={type="vendor", itemID=287995, currency="1000000", currencytype="money"}, dyeable=true, expansion="Midnight", budgetCost=1, size="Small"},
     }
   },
 

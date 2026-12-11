@@ -544,6 +544,48 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
 
   {
     source={
+      id=50375,
+      type="vendor",
+      faction="Neutral",
+      zone="Twilight Highlands",
+      worldmap=""
+    },
+    items={
+--       {decorID=28628, source={type="vendor", itemID=285091, currency="3000000", currencytype="money"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=50382,
+      type="vendor",
+      faction="Neutral",
+      zone="Twilight Highlands",
+      worldmap=""
+    },
+    items={
+--       {decorID=28628, source={type="vendor", itemID=285091, currency="3000000", currencytype="money"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=101759,
+      type="vendor",
+      faction="Neutral",
+      zone="Stormwind City",
+      worldmap="85:5214:4157"
+    },
+    items={
+--       {decorID=31693, source={type="vendor", itemID=287701, currency="150", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31694, source={type="vendor", itemID=287699, currency="60", currencytype=1166}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31695, source={type="vendor", itemID=287690, currency="60", currencytype=1166}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31696, source={type="vendor", itemID=287688, currency="60", currencytype=1166}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
       id=152331,
       type="vendor",
       faction="Neutral",
@@ -552,6 +594,38 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     },
     items={
       {decorID=27217, source={type="vendor", itemID=284223, currency="2500000", currencytype="money"}, budgetCost=5, size="Huge"},
+    }
+  },
+
+  {
+    source={
+      id=234555,
+      type="vendor",
+      faction="Neutral",
+      zone="Stormwind City",
+      worldmap="85:5301:8314"
+    },
+    items={
+--       {decorID=31690, source={type="vendor", itemID=287649, currency="150", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31691, source={type="vendor", itemID=287652, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=272030,
+      type="vendor",
+      faction="Neutral",
+      zone="Dun Morogh",
+      worldmap=""
+    },
+    items={
+      {decorID=4157, source={type="vendor", itemID=248101}, colors={"Dark Gray","Gray","Tan"}, budgetCost=1, size="Tiny"},
+--       {decorID=25666, source={type="vendor", itemID=280337}, expansion="Midnight", budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=25672, source={type="vendor", itemID=280339}, expansion="Midnight", budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=25673, source={type="vendor", itemID=280341}, expansion="Midnight", budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=25674, source={type="vendor", itemID=280343}, expansion="Midnight", budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=25675, source={type="vendor", itemID=280335}, expansion="Midnight", budgetCost=3, size="Medium"},
     }
   },
 

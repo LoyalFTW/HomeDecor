@@ -130,7 +130,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
       type="vendor",
       faction="Neutral",
       zone="Stormsong Valley",
-      worldmap="942:5950:6960"
+      worldmap="942:5953:6962"
     },
     items={
       {decorID=1900, source={type="vendor", itemID=245984, currency="350", currencytype=1560}, requirements={quest={id=50783}}, colors={"Amber","Copper","Teal"}, budgetCost=3, size="Medium"},
@@ -140,6 +140,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
       {decorID=9047, source={type="vendor", itemID=252398, currency="200", currencytype=1560}, requirements={reputation={name="Storm's Wake", standing="Honored"}}, colors={"Black","Dark Gray"}, budgetCost=1, size="Small"},
       {decorID=9139, source={type="vendor", itemID=252652, currency="800", currencytype=1560}, requirements={reputation={name="Storm's Wake", standing="Revered"}}, colors={"Dark Brown"}, budgetCost=5, size="Large"},
       {decorID=9142, source={type="vendor", itemID=252655, currency="175", currencytype=1560}, requirements={quest={id=50611}}, colors={"Copper","Gold","Teal"}, budgetCost=1, size="Small"},
+--       {decorID=27825, source={type="vendor", itemID=284654, currency="200", currencytype=1560}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
     }
   },
 
@@ -234,6 +235,22 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     },
     items={
       {decorID=28495, source={type="vendor", itemID=284384, currency="150", currencytype=1560}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=239840,
+      type="vendor",
+      faction="Neutral",
+      zone="Boralus Harbor",
+      worldmap="1161:7088:1732"
+    },
+    items={
+--       {decorID=31700, source={type="vendor", itemID=287734, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31708, source={type="vendor", itemID=287720, currency="60", currencytype=1166}, budgetCost=5, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31709, source={type="vendor", itemID=287739, currency="60", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31720, source={type="vendor", itemID=287736, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
     }
   },
 

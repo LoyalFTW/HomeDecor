@@ -62,4 +62,20 @@ NS.Data.Vendors["BurningCrusade"]["Outland"] = {
     }
   },
 
+  {
+    source={
+      id=98685,
+      type="vendor",
+      faction="Neutral",
+      zone="Shattrath City",
+      worldmap="111:5438:3872"
+    },
+    items={
+--       {decorID=31685, source={type="vendor", itemID=287672, currency="150", currencytype=1166}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+--       {decorID=31715, source={type="vendor", itemID=287674, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
+--       {decorID=31716, source={type="vendor", itemID=287676, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
+--       {decorID=31717, source={type="vendor", itemID=287679, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
 }

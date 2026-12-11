@@ -263,4 +263,20 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     }
   },
 
+  {
+    source={
+      id=239840,
+      type="vendor",
+      faction="Neutral",
+      zone="Zuldazar",
+      worldmap="862:5667:6070"
+    },
+    items={
+--       {decorID=31700, source={type="vendor", itemID=287734, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31708, source={type="vendor", itemID=287720, currency="60", currencytype=1166}, budgetCost=5, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=31709, source={type="vendor", itemID=287739, currency="60", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+--       {decorID=31720, source={type="vendor", itemID=287736, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
 }

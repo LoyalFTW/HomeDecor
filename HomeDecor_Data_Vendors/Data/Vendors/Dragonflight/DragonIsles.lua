@@ -331,4 +331,76 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
     }
   },
 
+  {
+    source={
+      id=188623,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2469:5678"
+    },
+    items={
+--       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=188625,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2516:5579"
+    },
+    items={
+--       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=199020,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2650:6250"
+    },
+    items={
+--       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=199036,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2465:5684"
+    },
+    items={
+--       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=255019,
+      type="vendor",
+      faction="Neutral",
+      zone="Valdrakken",
+      worldmap="2112:8151:4729"
+    },
+    items={
+--       {decorID=31702, source={type="vendor", itemID=287732, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31703, source={type="vendor", itemID=287730, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31704, source={type="vendor", itemID=287728, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31705, source={type="vendor", itemID=287726, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31706, source={type="vendor", itemID=287724, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31707, source={type="vendor", itemID=287722, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=31713, source={type="vendor", itemID=287749, currency="150", currencytype=1166}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+--       {decorID=31714, source={type="vendor", itemID=287751, currency="150", currencytype=1166}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
 }
