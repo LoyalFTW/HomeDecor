@@ -89,6 +89,10 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11456, source={type="vendor", itemID=257354, currency="20000000", currencytype="money"}, requirements={achievement={id=42187}}, colors={"Light Purple","Purple","Tan"}, budgetCost=1, size="Small"},
       {decorID=11457, source={type="vendor", itemID=257355, currency="20000000", currencytype="money"}, requirements={achievement={id=42188}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
       {decorID=21857, source={type="vendor", itemID=271971}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
+--       {decorID=28339, source={type="vendor", itemID=283463, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28340, source={type="vendor", itemID=281626, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28496, source={type="vendor", itemID=283453, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28582, source={type="vendor", itemID=283475, currency="20000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
     }
   },
 
@@ -106,6 +110,10 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11456, source={type="vendor", itemID=257354, currency="20000000", currencytype="money"}, requirements={achievement={id=42187}}, colors={"Light Purple","Purple","Tan"}, budgetCost=1, size="Small"},
       {decorID=11457, source={type="vendor", itemID=257355, currency="20000000", currencytype="money"}, requirements={achievement={id=42188}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
       {decorID=21857, source={type="vendor", itemID=271971}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
+--       {decorID=28339, source={type="vendor", itemID=283463, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28340, source={type="vendor", itemID=281626, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28496, source={type="vendor", itemID=283453, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--       {decorID=28582, source={type="vendor", itemID=283475, currency="20000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
     }
   },
 
@@ -200,6 +208,84 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=3993, source={type="vendor", itemID=247855, currency="2400000", currencytype="money"}, requirements={reputation={name="The Lorewalkers", standing="Honored"}}, colors={"Amber","Dark Brown","Red"}, budgetCost=1, size="Small"},
       {decorID=3995, source={type="vendor", itemID=247858, currency="16000000", currencytype="money"}, requirements={quest={id=32816}}, colors={"Dark Brown","Gray"}, budgetCost=5, size="Huge"},
       {decorID=11873, source={type="vendor", itemID=258147, currency="8000000", currencytype="money"}, requirements={reputation={name="The Lorewalkers", standing="Revered"}}, colors={"Dark Brown","Deep Red"}, budgetCost=5, size="Large"},
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="390:7769:3723"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="390:6323:2208"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="390:7414:4178"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="1530:7455:3942"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="1530:6349:1948"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+    }
+  },
+
+  {
+    source={
+      id=59908,
+      type="vendor",
+      faction="Neutral",
+      zone="Vale of Eternal Blossoms",
+      worldmap="1530:7814:3483"
+    },
+    items={
+--       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
     }
   },
 

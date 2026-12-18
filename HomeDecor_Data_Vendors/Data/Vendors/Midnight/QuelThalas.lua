@@ -196,7 +196,7 @@ NS.Data.Vendors["Midnight"]["QuelThalas"] = {
     items={
       {decorID=5564, source={type="vendor", itemID=249559, costs={{currency="100", currencytype=3379},{currency="500", currencytype=3316}}}, colors={"Amber","Copper","Dark Brown"}, budgetCost=5, size="Huge"},
       {decorID=14970, source={type="vendor", itemID=263203, currency="100", currencytype=3379}, colors={"Amber","Copper","Dark Brown"}, budgetCost=3, size="Medium"},
---       {decorID=15505, source={type="vendor", itemID=264270}, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"}, -- DNT / do not use
+--       {decorID=15505, source={type="vendor", itemID=264270}, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
     }
   },
 
