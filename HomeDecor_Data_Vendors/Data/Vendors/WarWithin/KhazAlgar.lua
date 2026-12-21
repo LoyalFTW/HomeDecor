@@ -42,6 +42,8 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
     },
     items={
       {decorID=2533, source={type="vendor", itemID=246867, currency="750", currencytype=2815}, requirements={achievement={id=41186}}, colors={"Brown","Copper","Dark Brown"}, budgetCost=1, size="Tiny"},
+--       {decorID=25272, source={type="vendor", itemID=281399, currency="350", currencytype=2815}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+--       {decorID=26200, source={type="vendor", itemID=281401, currency="350", currencytype=2815}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
     }
   },
 
@@ -121,11 +123,13 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
       type="vendor",
       faction="Neutral",
       zone="Undermine",
-      worldmap="2346:6343:1680"
+      worldmap="2346:6342:1673"
     },
     items={
       {decorID=4560, source={type="vendor", itemID=248758, currency="900", currencytype=2815}, requirements={reputation={name="Blackwater Cartel", standing="Revered"}}, colors={"Dark Gray","Forest Green","Gold"}, budgetCost=1, size="Small"},
       {decorID=10853, source={type="vendor", itemID=255642, currency="475", currencytype=2815}, requirements={reputation={name="Blackwater Cartel", standing="Honored"}}, colors={"Black","Dark Brown","Yellow"}, budgetCost=3, size="Medium"},
+--       {decorID=28114, source={type="vendor", itemID=284632, currency="100", currencytype=2815}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
+--       {decorID=28115, source={type="vendor", itemID=284630, currency="150", currencytype=2815}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
 
@@ -135,11 +139,12 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
       type="vendor",
       faction="Neutral",
       zone="Undermine",
-      worldmap="2346:3916:2220"
+      worldmap="2346:3915:2220"
     },
     items={
       {decorID=1259, source={type="vendor", itemID=245313, currency="450", currencytype=2815}, requirements={reputation={name="Bilgewater Cartel", standing="Honored"}}, colors={"Dark Brown","Purple","Teal"}, budgetCost=1, size="Small"},
       {decorID=10889, source={type="vendor", itemID=255674, currency="450", currencytype=2815}, requirements={reputation={name="Bilgewater Cartel", standing="Honored"}}, colors={"Bronze","Brown","Dark Brown"}, budgetCost=1, size="Medium"},
+--       {decorID=27616, source={type="vendor", itemID=284636, currency="300", currencytype=2815}, budgetCost=3, size="Large"}, -- HIDDENCATALOG
     }
   },
 
@@ -149,11 +154,12 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
       type="vendor",
       faction="Neutral",
       zone="Undermine",
-      worldmap="2346:5334:7269"
+      worldmap="2346:5330:7272"
     },
     items={
       {decorID=1269, source={type="vendor", itemID=245311, currency="600", currencytype=2815}, requirements={reputation={name="Venture Company", standing="Honored"}}, colors={"Dark Gray","Forest Green","Light Brown"}, budgetCost=1, size="Small"},
       {decorID=10857, source={type="vendor", itemID=255647, currency="650", currencytype=2815}, requirements={reputation={name="Venture Company", standing="Revered"}}, colors={"Brown","Copper","Dark Gray"}, budgetCost=1, size="Small"},
+--       {decorID=28586, source={type="vendor", itemID=284634, currency="150", currencytype=2815}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
 
@@ -163,11 +169,12 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
       type="vendor",
       faction="Neutral",
       zone="Undermine",
-      worldmap="2346:2718:7254"
+      worldmap="2346:2713:7258"
     },
     items={
       {decorID=1265, source={type="vendor", itemID=245321, currency="400", currencytype=2815}, requirements={reputation={name="Steamwheedle Cartel", standing="Friendly"}}, colors={"Dark Gray","Gray"}, budgetCost=1, size="Small"},
       {decorID=10852, source={type="vendor", itemID=255641, currency="500", currencytype=2815}, requirements={reputation={name="Steamwheedle Cartel", standing="Honored"}}, colors={"Dark Gray","Forest Green","Yellow"}, budgetCost=1, size="Small"},
+--       {decorID=28113, source={type="vendor", itemID=284628, currency="150", currencytype=2815}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
 
@@ -367,6 +374,7 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
       {decorID=9185, source={type="vendor", itemID=253037, currency="600", currencytype=2815}, requirements={achievement={id=40859}}, colors={"Copper","Dark Brown"}, budgetCost=5, size="Large"},
       {decorID=9186, source={type="vendor", itemID=253038, currency="500", currencytype=2815}, colors={"Copper","Dark Gray","Teal"}, budgetCost=3, size="Medium"},
       {decorID=9237, source={type="vendor", itemID=253163, currency="900", currencytype=2815}, requirements={achievement={id=19408}}, colors={"Dark Gray","Gray"}, budgetCost=5, size="Huge"},
+      {decorID=20171, source={type="vendor", itemID=268727}, colors={"Copper","Dark Brown","Light Brown"}, budgetCost=3, size="Medium"},
     }
   },
 
