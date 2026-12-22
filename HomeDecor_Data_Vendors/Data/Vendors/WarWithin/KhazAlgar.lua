@@ -174,6 +174,7 @@ NS.Data.Vendors["WarWithin"]["KhazAlgar"] = {
     items={
       {decorID=1265, source={type="vendor", itemID=245321, currency="400", currencytype=2815}, requirements={reputation={name="Steamwheedle Cartel", standing="Friendly"}}, colors={"Dark Gray","Gray"}, budgetCost=1, size="Small"},
       {decorID=10852, source={type="vendor", itemID=255641, currency="500", currencytype=2815}, requirements={reputation={name="Steamwheedle Cartel", standing="Honored"}}, colors={"Dark Gray","Forest Green","Yellow"}, budgetCost=1, size="Small"},
+      {decorID=28112, source={type="vendor", itemID=284626, currency="150", currencytype=2815}, budgetCost=1, size="Small"},
 --       {decorID=28113, source={type="vendor", itemID=284628, currency="150", currencytype=2815}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
