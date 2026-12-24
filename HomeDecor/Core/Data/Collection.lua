@@ -125,7 +125,12 @@ function Collection:RequestSnapshot()
         end)
         return
       end
-      results = {}
+      if not results then
+        Invoke(searcher, "SetResultsUpdatedCallback", nil)
+        Collection.loading = false
+        Collection.searcher = nil
+        return
+      end
     end
     local nextOwned = {}
     local decorType = _G.Enum and _G.Enum.HousingCatalogEntryType and _G.Enum.HousingCatalogEntryType.Decor or 1

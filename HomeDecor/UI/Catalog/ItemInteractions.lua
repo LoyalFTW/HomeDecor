@@ -265,7 +265,7 @@ function ItemInteractions:ShowSources(anchor, record)
   frame.sources = sources
   frame.heading:SetText(label .. " (" .. tostring(count) .. ")")
   NS.UI.Controls:SetTransientAnchor(frame, anchor)
-  frame:SetHeight(220)
+  frame:SetHeight(math.max(220, 36 + #sources * 22))
   for index = 1, #sources do
     local row = self:CreateSourceRow(frame, index)
     row.record = sources[index]

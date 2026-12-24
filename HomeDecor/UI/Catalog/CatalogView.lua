@@ -408,6 +408,13 @@ function CatalogView:ReleaseQueryView()
   for index = 1, #(frame.groupEntries or {}) do wipe(frame.groupEntries[index]) end
 end
 
+local function RecordKey(record)
+  if record.decorID then return "d:" .. tostring(record.decorID) end
+  if record.itemID then return "i:" .. tostring(record.itemID) end
+  if record.id then return "r:" .. tostring(record.id) end
+  return record.storageKey or record
+end
+
 function CatalogView:RefreshCategoryCounts()
   local frame = self.frame
   if not frame or not frame.categoryButtons then return end
@@ -433,10 +440,10 @@ function CatalogView:RefreshCategoryCounts()
     end
   end
   local records = NS.Systems.Catalog.ordered or {}
-  local ownershipReady = collection and collection.snapshotReady
+  local ownershipReady = collection and (collection.snapshotReady or collection.hasSnapshot)
   for index = 1, #records do
     local record = records[index]
-    local key = tostring(record.decorID or record.itemID or record.id or record.storageKey or index)
+    local key = RecordKey(record)
     local owned = ownershipReady and collection.owned[tonumber(record.decorID)] == true
     Add("All", key, owned)
     Add(record.category or "Uncategorized", key, owned)
@@ -472,14 +479,14 @@ function CatalogView:EnsureRowPool(count)
   end
 end
 
-function CatalogView:GetFilteredRecords(query)
-  local frame = self.frame
-  local signature = table.concat({
+function CatalogView:GetFilterSignature(query)
+  return table.concat({
     tostring(NS.Systems.Catalog.revision or 0),
     tostring(NS.Systems.Collection.revision or 0),
     tostring(NS.Systems.Favorites.revision or 0),
     tostring(NS.Systems.Tracker.revision or 0),
     tostring(NS.Systems.Requirements.revision or 0),
+    tostring(self._displayRevision or 0),
     tostring(query.category or ""),
     tostring(NS.Systems.EventSchedule:Today() or ""),
     tostring(query.search or ""),
@@ -504,6 +511,11 @@ function CatalogView:GetFilteredRecords(query)
     tostring(query.questCompleted == true),
     tostring(query.achievementCompleted == true),
   }, "\031")
+end
+
+function CatalogView:GetFilteredRecords(query)
+  local frame = self.frame
+  local signature = self:GetFilterSignature(query)
   local records = frame.filteredRecords
   if not records then
     records = {}
@@ -513,9 +525,9 @@ function CatalogView:GetFilteredRecords(query)
     wipe(records)
     local seen = {}
     NS.Systems.Pipeline:ForEach(query, function(record)
-      local key = record.decorID and ("d:" .. tostring(record.decorID)) or record.itemID and ("i:" .. tostring(record.itemID)) or record.id and ("r:" .. tostring(record.id))
-      if not key or not seen[key] then
-        if key then seen[key] = true end
+      local key = RecordKey(record)
+      if not seen[key] then
+        seen[key] = true
         records[#records + 1] = record
       end
     end)
@@ -926,15 +938,20 @@ function CatalogView:BindGroupRow(row, entry)
   row.meta:ClearAllPoints()
   row.meta:SetPoint("TOPRIGHT", -38, -7)
   row.meta:SetJustifyH("RIGHT")
-  row.meta:SetText(string.format("%d / %d", entry.owned, entry.total))
+  local collection = NS.Systems.Collection
+  local ready = collection.snapshotReady or collection.hasSnapshot
+  row.meta:SetText(string.format("%s / %d", ready and tostring(entry.owned) or "?", entry.total))
   row.meta:Show()
   row.groupBar:ClearAllPoints()
   row.groupBar:SetPoint("BOTTOMLEFT", 14 + entry.indent, 5)
-  row.groupBar.fill:SetWidth(math.max(0.5, 138 * (entry.total > 0 and math.min(1, entry.owned / entry.total) or 0)))
+  row.groupBar.fill:SetShown(ready and entry.owned > 0)
+  if ready and entry.owned > 0 then
+    row.groupBar.fill:SetWidth(math.max(0.5, 138 * math.min(1, entry.owned / entry.total)))
+  end
   row.groupBar:Show()
   row.groupComplete:ClearAllPoints()
   row.groupComplete:SetPoint("TOPRIGHT", -14, -6)
-  row.groupComplete:SetShown(entry.total > 0 and entry.owned >= entry.total)
+  row.groupComplete:SetShown(ready and entry.total > 0 and entry.owned >= entry.total)
   Backdrop(row, COLOR.header, COLOR.border)
   row:Show()
 end
@@ -948,20 +965,30 @@ function CatalogView:BuildGroupedModel(query)
     end
     return owned
   end
-  local all = self:GetFilteredRecords(query)
-  local model = { groups = {}, total = #all }
+  local model = { groups = {}, total = 0 }
+  local seen = {}
+  local function Add(bucket, record)
+    local key = RecordKey(record)
+    if not seen[key] then
+      seen[key] = true
+      model.total = model.total + 1
+    end
+    if not bucket.seen[key] then
+      bucket.seen[key] = true
+      bucket.records[#bucket.records + 1] = record
+    end
+  end
   if profile.ui.category == "All" and not query.requirement and not query.sourceType then
     local buckets = {}
     local order = {}
-    for index = 1, #all do
-      local record = all[index]
+    NS.Systems.Pipeline:ForEach(query, function(record)
       local name = record.category or "Other"
       if not buckets[name] then
-        buckets[name] = {}
+        buckets[name] = { records = {}, seen = {} }
         order[#order + 1] = name
       end
-      buckets[name][#buckets[name] + 1] = record
-    end
+      Add(buckets[name], record)
+    end, nil, true)
     table.sort(order, function(left, right)
       local leftRank = GROUP_CATEGORY_RANK[left] or 999
       local rightRank = GROUP_CATEGORY_RANK[right] or 999
@@ -970,27 +997,27 @@ function CatalogView:BuildGroupedModel(query)
     end)
     for index = 1, #order do
       local name = order[index]
-      model.groups[#model.groups + 1] = { key = "category:" .. tostring(name), label = name == "Drops" and "Drops/Encounters" or name, records = buckets[name], owned = CountOwned(buckets[name]) }
+      local records = buckets[name].records
+      model.groups[#model.groups + 1] = { key = "category:" .. tostring(name), label = name == "Drops" and "Drops/Encounters" or name, records = records, owned = CountOwned(records) }
     end
   else
     local expansions = {}
     local expansionOrder = {}
-    for index = 1, #all do
-      local record = all[index]
+    NS.Systems.Pipeline:ForEach(query, function(record)
       local expansion = NS.Systems.QueryState:NormalizeExpansion(record.expansion) or "Other"
       local zone = record.zone or "Other"
       if not expansions[expansion] then
-        expansions[expansion] = { records = {}, zones = {}, order = {} }
+        expansions[expansion] = { records = {}, seen = {}, zones = {}, order = {} }
         expansionOrder[#expansionOrder + 1] = expansion
       end
       local group = expansions[expansion]
-      group.records[#group.records + 1] = record
+      Add(group, record)
       if not group.zones[zone] then
-        group.zones[zone] = {}
+        group.zones[zone] = { records = {}, seen = {} }
         group.order[#group.order + 1] = zone
       end
-      group.zones[zone][#group.zones[zone] + 1] = record
-    end
+      Add(group.zones[zone], record)
+    end, nil, true)
     table.sort(expansionOrder, function(left, right)
       local leftRank = EXPANSION_RANK[left] or 999
       local rightRank = EXPANSION_RANK[right] or 999
@@ -1005,7 +1032,8 @@ function CatalogView:BuildGroupedModel(query)
       table.sort(source.order, function(left, right) return tostring(left) < tostring(right) end)
       for zoneIndex = 1, #source.order do
         local zone = source.order[zoneIndex]
-        group.children[#group.children + 1] = { key = group.key .. ":zone:" .. tostring(zone), label = zone, records = source.zones[zone], owned = CountOwned(source.zones[zone]) }
+        local records = source.zones[zone].records
+        group.children[#group.children + 1] = { key = group.key .. ":zone:" .. tostring(zone), label = zone, records = records, owned = CountOwned(records) }
       end
       model.groups[#model.groups + 1] = group
     end
@@ -1137,31 +1165,7 @@ end
 
 function CatalogView:RenderGrouped(query, columns, rowHeight, scrollOffset, lightweight)
   local frame = self.frame
-  local modelSignature = table.concat({
-    tostring(NS.Systems.Catalog.revision or 0),
-    tostring(NS.Systems.Collection.revision or 0),
-    tostring(NS.Systems.Requirements.revision or 0),
-    tostring(self._displayRevision or 0),
-    tostring(query.category or ""),
-    tostring(NS.Systems.EventSchedule:Today() or ""),
-    tostring(query.sourceType or ""),
-    tostring(query.faction or ""),
-    tostring(query.expansion or ""),
-    tostring(query.profession or ""),
-    tostring(query.zone or ""),
-    tostring(query.size or ""),
-    tostring(query.budgetCost or ""),
-    tostring(query.requirement or ""),
-    tostring(query.dyeability or ""),
-    tostring(query.subcategory or ""),
-    NS.Systems.QueryState:GetColorSignature(),
-    tostring(query.hidePvp == true),
-    tostring(query.requiresReputation == true),
-    tostring(query.requiresRenown == true),
-    tostring(query.questCompleted == true),
-    tostring(query.achievementCompleted == true),
-    tostring(query.ownership or ""),
-  }, ":")
+  local modelSignature = self:GetFilterSignature(query)
   if frame.groupModelSignature ~= modelSignature then
     frame.groupModel = self:BuildGroupedModel(query)
     frame.groupModelSignature = modelSignature
@@ -1510,10 +1514,12 @@ function CatalogView:Create()
     self.level:SetText(tostring(level))
     local maximum = tonumber(self.cachedMaxXP) or 0
     local current = tonumber(self.cachedXP) or 0
-    local width = math.max(2, ((xpHolder:GetWidth() or 200) - 4) * (maximum > 0 and math.min(1, current / maximum) or 0))
+    local hasTarget = type(level) == "number" and maximum > current and maximum > 0 and not self.atLevelCap
+    local progress = self.atLevelCap and 1 or maximum > 0 and math.min(1, current / maximum) or 0
+    local width = math.max(2, ((xpHolder:GetWidth() or 200) - 4) * progress)
     self.xpFill:SetWidth(width)
-    self.xp:SetText(maximum > 0 and (tostring(current) .. " / " .. tostring(maximum) .. " XP") or (tostring(current) .. " XP"))
-    self.nextLevel:SetText(type(level) == "number" and ("Next: Lvl " .. tostring(level + 1)) or "")
+    self.xp:SetText(hasTarget and (tostring(current) .. " / " .. tostring(maximum) .. " XP") or (tostring(current) .. " XP"))
+    self.nextLevel:SetText(hasTarget and ("Next: Lvl " .. tostring(level + 1)) or "")
     if _G.C_CurrencyInfo and type(_G.C_CurrencyInfo.GetCurrencyInfo) == "function" then
       local info = _G.C_CurrencyInfo.GetCurrencyInfo(3363)
       self.coupons:SetText(tostring(info and info.quantity or 0) .. " Coupons")
@@ -1527,16 +1533,25 @@ function CatalogView:Create()
   houseEvents:RegisterEvent("CURRENCY_DISPLAY_UPDATE")
   houseEvents:SetScript("OnEvent", function(_, event, favor)
     if event == "HOUSE_LEVEL_FAVOR_UPDATED" and type(favor) == "table" then
-      footer.cachedLevel = favor.houseLevel or 1
-      footer.cachedXP = favor.houseFavor or 0
-      if _G.C_Housing and type(_G.C_Housing.GetHouseLevelFavorForLevel) == "function" then
-        local ok, needed = pcall(_G.C_Housing.GetHouseLevelFavorForLevel, footer.cachedLevel + 1)
+      if footer.houseGUID and favor.houseGUID and footer.houseGUID ~= favor.houseGUID then return end
+      footer.cachedLevel = tonumber(favor.houseLevel)
+      footer.cachedXP = tonumber(favor.houseFavor) or 0
+      footer.cachedMaxXP = 0
+      footer.atLevelCap = false
+      local housing = _G.C_Housing
+      if footer.cachedLevel and housing and type(housing.GetMaxHouseLevel) == "function" then
+        local ok, cap = pcall(housing.GetMaxHouseLevel)
+        footer.atLevelCap = ok and type(cap) == "number" and cap > 0 and footer.cachedLevel >= cap
+      end
+      if footer.cachedLevel and not footer.atLevelCap and housing and type(housing.GetHouseLevelFavorForLevel) == "function" then
+        local ok, needed = pcall(housing.GetHouseLevelFavorForLevel, footer.cachedLevel + 1)
         footer.cachedMaxXP = ok and tonumber(needed) or 0
       end
       footer:Refresh()
     elseif event == "PLAYER_HOUSE_LIST_UPDATED" and _G.C_Housing then
       local houses = type(favor) == "table" and favor or nil
       local house = houses and houses[1]
+      footer.houseGUID = house and house.houseGUID
       if house and house.houseGUID and type(_G.C_Housing.GetCurrentHouseLevelFavor) == "function" then
         pcall(_G.C_Housing.GetCurrentHouseLevelFavor, house.houseGUID)
       end
@@ -1545,7 +1560,7 @@ function CatalogView:Create()
     end
   end)
 
-  local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
   title:SetPoint("TOPLEFT", header, "TOPLEFT", 12, -10)
   title:SetText("Decor Catalog")
   title:Hide()
@@ -2666,10 +2681,8 @@ NS.Systems.ItemResolver:Subscribe(CatalogView, function(_, itemID, name)
     local sort = NS.Systems.QueryState:GetSort()
     if sort == "name" or sort == "name_desc" then
       NS.Systems.Catalog:Sort(sort)
-      CatalogView:Refresh(false)
-    else
-      CatalogView:RefreshViewport(false)
     end
+    CatalogView:InvalidateDisplay()
   end)
 end)
 

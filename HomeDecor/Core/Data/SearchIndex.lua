@@ -23,9 +23,17 @@ local aliases = {
   pvp = "pvp player versus player honor conquest",
 }
 
+local function LowerRussian(second)
+  local code = second:byte()
+  if code == 129 then return "\209\145" end
+  if code <= 159 then return "\208" .. string.char(code + 32) end
+  return "\209" .. string.char(code - 32)
+end
+
 local function Normalize(value)
   if type(value) ~= "string" then value = tostring(value or "") end
-  return value:lower():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[^%w]+", " "):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+  value = value:lower():gsub("\208([\129\144-\175])", LowerRussian)
+  return value:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[^%w\128-\255]+", " "):gsub("^%s+", ""):gsub("%s+$", "")
 end
 
 local function Add(parts, value)

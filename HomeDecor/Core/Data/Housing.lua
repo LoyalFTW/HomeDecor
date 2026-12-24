@@ -178,6 +178,7 @@ function Housing:GetDisplay(record)
     end
     if dyeable[key] == nil then dyeable[key] = record.dyeable == true or (info and info.canCustomize == true) or false end
   end
+  if catalogRecord and NS.Systems.Collection then owned = NS.Systems.Collection:GetOwned(record) end
   return title, icon, owned
 end
 

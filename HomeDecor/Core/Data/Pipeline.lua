@@ -66,17 +66,18 @@ local function Matches(record, query, search)
   end
   if query.favoriteOnly and not NS.Systems.Favorites:IsFavorite(record) then return false end
   if query.trackedOnly and not NS.Systems.Tracker:IsTracked(record) then return false end
-  if query.ownership == "Owned" and not NS.Systems.Collection:IsOwned(record) then return false end
-  if query.ownership == "Missing" and NS.Systems.Collection:IsOwned(record) then return false end
+  if query.ownership == "Owned" or query.ownership == "Missing" then
+    if NS.Systems.Collection:GetOwned(record) ~= (query.ownership == "Owned") then return false end
+  end
   if search and not NS.Systems.SearchIndex:Matches(record, search) then return false end
   return true
 end
 
-function Pipeline:ForEach(query, consume, limit)
+function Pipeline:ForEach(query, consume, limit, includeSources)
   local records = NS.Systems.Catalog.ordered
   local count = 0
   local search = NS.Systems.SearchIndex:Compile(query and query.search)
-  local favoriteSeen = query and (query.favoriteOnly or query.trackedOnly) and {} or nil
+  local favoriteSeen = not includeSources and query and (query.favoriteOnly or query.trackedOnly) and {} or nil
   for index = 1, #records do
     local record = records[index]
     if Matches(record, query, search) then

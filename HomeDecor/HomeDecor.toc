@@ -80,6 +80,7 @@ UI\Shared\Controls.lua
 UI\Shared\Theme.lua
 UI\Catalog\ItemInteractions.lua
 UI\Catalog\ItemTooltip.lua
+UI\Catalog\DecorBadges.lua
 UI\Shared\FavoriteStar.lua
 UI\Shared\Dropdown.lua
 UI\Shared\Keybinds.lua
@@ -113,4 +114,3 @@ UI\Vendor\VendorMarkers.lua
 UI\Shell\Command.lua
 Core\Map\RequirementTooltips.lua
 Core\Runtime\Init.lua
-

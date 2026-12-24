@@ -26,7 +26,9 @@ function ItemTooltip:Show(owner, record, mode)
   local tooltip = _G.GameTooltip
   tooltip:SetOwner(owner, "ANCHOR_RIGHT")
   tooltip:AddLine(title, 1, 0.82, 0.18)
-  tooltip:AddLine(owned and "Collected" or "Not collected", owned and 0.35 or 1, owned and 0.9 or 0.35, owned and 0.45 or 0.35)
+  if owned ~= nil then
+    tooltip:AddLine(owned and "Collected" or "Not collected", owned and 0.35 or 1, owned and 0.9 or 0.35, owned and 0.45 or 0.35)
+  end
   tooltip:AddLine(NS.Systems.Housing:IsDyeable(record) and "Dyeable" or "Not Dyeable", 0.4, 0.9, 1)
   local pricing = NS.Systems and NS.Systems.PriceSource
   local price, provider

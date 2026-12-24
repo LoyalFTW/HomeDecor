@@ -425,6 +425,39 @@ function AddonSettings:EnsureOptions()
   end
   panel:HookScript("OnShow", function() C_Timer.After(0, SyncMain) end)
   local rootCategory = RegisterPanel(panel)
+
+  local badges = NS.UI.DecorBadges
+  local badgePanel = CreateFrame("Frame")
+  badgePanel.name = "Decor Badges"
+  OptionTitle(badgePanel, "Decor Badges", "Mark decor items and housing lumber in Blizzard bags, banks, the Auction House, and vendor stock.")
+
+  local sample = CreateFrame("Frame", nil, badgePanel)
+  sample:SetSize(44, 44)
+  sample:SetPoint("TOPLEFT", 32, -318)
+  local sampleIcon = sample:CreateTexture(nil, "ARTWORK")
+  sampleIcon:SetAllPoints()
+  sampleIcon:SetTexture("Interface\\Icons\\INV_Misc_Book_09")
+  local preview = sample:CreateTexture(nil, "OVERLAY")
+  OptionHeader(badgePanel, "Preview", -290)
+
+  local function UpdateBadge(key, value)
+    SetValue(key, value)
+    badges:Refresh()
+    badges:Preview(sample, preview)
+  end
+
+  local badgeControls = {
+    OptionCheck(badgePanel, "Show decor item badges", -82, function() return Value("decorBadges", true) end, function(value) UpdateBadge("decorBadges", value) end),
+    OptionCheck(badgePanel, "Show housing lumber badges", -116, function() return Value("decorBadgeLumber", false) end, function(value) UpdateBadge("decorBadgeLumber", value) end),
+    OptionDropdown(badgePanel, "House style", -158, 145, badges.Styles, function() return Value("decorBadgeStyle", "cottage") end, function(value) UpdateBadge("decorBadgeStyle", value) end),
+    OptionDropdown(badgePanel, "Corner", -198, 145, { { label = "Top left", value = "left" }, { label = "Top right", value = "right" } }, function() return Value("decorBadgeSide", "right") end, function(value) UpdateBadge("decorBadgeSide", value) end),
+    OptionSlider(badgePanel, "Badge size", -256, 0.6, 1.4, 0.1, function() return tonumber(Value("decorBadgeSize", 1)) or 1 end, function(value) UpdateBadge("decorBadgeSize", value) end),
+  }
+  badgePanel:HookScript("OnShow", function()
+    for _, control in ipairs(badgeControls) do control:Sync() end
+    badges:Preview(sample, preview)
+  end)
+  RegisterPanel(badgePanel, rootCategory)
   self.optionsPanel = panel
 
   local vendor = CreateFrame("Frame")

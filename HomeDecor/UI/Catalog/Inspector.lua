@@ -115,7 +115,7 @@ local function ContextText(record)
 end
 
 local function StateText(record, owned)
-  local values = { owned and "|cff72e58bCOLLECTED|r" or "|cffffd166MISSING|r" }
+  local values = { owned == nil and "?" or owned and "|cff72e58bCOLLECTED|r" or "|cffffd166MISSING|r" }
   values[#values + 1] = NS.Systems.Housing:IsDyeable(record) and "|cff7dd3fcDYEABLE|r" or "|cff89919bNOT DYEABLE|r"
   local restrictions = {}
   local class = NS.Systems.Housing:GetClassRestriction(record)
@@ -572,7 +572,7 @@ function Inspector:Show(record)
   frame.map:Show()
   local title, icon, owned = NS.Systems.Housing:GetDisplay(record)
   frame.icon:SetTexture(icon)
-  frame.check:SetShown(owned)
+  frame.check:SetShown(owned == true)
   local factionTexture = FactionTexture(record.faction)
   frame.factionIcon:SetTexture(factionTexture)
   frame.factionIcon:SetShown(factionTexture ~= nil)
@@ -607,7 +607,6 @@ function Inspector:Show(record)
   frame.architect:SetText(template and ("Add to " .. template.name) or "Add to Architect Room")
   ClearPreview(frame)
   ShowPreview(frame, record)
-  frame:Show()
 end
 
 function Inspector:Clear()
@@ -643,6 +642,14 @@ function Inspector:Clear()
   frame.list:Hide()
   frame.architect:Hide()
 end
+
+NS.OnMessage("HOMEDECOR_COLLECTION_UPDATED", function()
+  local frame, record = Inspector.frame, Inspector.record
+  if not frame or not record or not record.decorID then return end
+  local owned = NS.Systems.Collection:GetOwned(record)
+  frame.check:SetShown(owned == true)
+  frame.state:SetText(StateText(record, owned))
+end)
 
 NS.OnMessage("HOMEDECOR_LISTS_UPDATED", function()
   local frame = Inspector.frame

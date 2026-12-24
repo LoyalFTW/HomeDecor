@@ -18,6 +18,10 @@ local KNOWN_LUMBER = {
   [256963] = "Thalassian Lumber",
 }
 
+function GatherTracker:IsHousingLumber(itemID)
+  return KNOWN_LUMBER[itemID] ~= nil
+end
+
 local function Accessible(value)
   if value == nil then return nil end
   if issecretvalue and issecretvalue(value) then return nil end
