@@ -95,5 +95,8 @@ NS.Data.Drops["Midnight"]["QuelThalas"] = {
     {decorID=15748, source={type="drop", zone="World Creatures", itemID=264484, name="World Creatures"}, colors={"Black","Dark Brown","Dark Purple"}, budgetCost=3, size="Large"},
     {decorID=25129, source={type="drop", zone="World Creatures", itemID=284359, name="World Creatures"}, budgetCost=1, size="Small"},
     {decorID=25474, source={type="encounter", zone="The Unbinding of Kith'ix - Kith'ix", itemID=281213, name="The Unbinding of Kith'ix - Kith'ix"}, budgetCost=5, size="Large"},
+--     {decorID=28345, source={type="encounter", zone="The Worldcore - Xal'atath", name="The Worldcore - Xal'atath"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--     {decorID=28346, source={type="encounter", zone="The Worldcore - Xal'atath", name="The Worldcore - Xal'atath"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--     {decorID=28347, source={type="encounter", zone="The Worldcore - Xal'atath", name="The Worldcore - Xal'atath"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
 --     {decorID=30753, source={type="encounter", zone="Thraegar's Stand - Stenvarg", name="Thraegar's Stand - Stenvarg"}, budgetCost=5, size="Medium"}, -- HIDDENCATALOG
 }

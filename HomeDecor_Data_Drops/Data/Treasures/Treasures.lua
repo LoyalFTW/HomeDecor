@@ -20,6 +20,9 @@ NS.Data.Treasures["Midnight"]["QuelThalas"] = {
 --     {decorID=25546, source={type="treasure", zone="Pepe (Horde) (Visible if you own a Trans-Dimensional Bird Whistle)", itemID=276230, name="Pepe (Horde) (Visible if you own a Trans-Dimensional Bird Whistle)"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     {decorID=14597, source={type="treasure", zone="Stellar Stash", itemID=262467, name="Stellar Stash"}, colors={"Gray","Light Purple","Navy Blue"}, budgetCost=3, size="Medium"},
     {decorID=8875, source={type="treasure", zone="Stone Vat", itemID=251912, name="Stone Vat"}, colors={"Beige","Olive","Purple"}, budgetCost=1, size="Small"},
+--     {decorID=28345, source={type="treasure", zone="The Harbinger's End", name="The Harbinger's End"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--     {decorID=28346, source={type="treasure", zone="The Harbinger's End", name="The Harbinger's End"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+--     {decorID=28347, source={type="treasure", zone="The Harbinger's End", name="The Harbinger's End"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
 }
 
 NS.Data.Treasures["MistsOfPandaria"] = NS.Data.Treasures["MistsOfPandaria"] or {}
