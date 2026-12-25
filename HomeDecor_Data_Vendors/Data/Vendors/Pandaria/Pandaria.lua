@@ -29,7 +29,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="376:5320:5180"
     },
     items={
-      {decorID=4488, source={type="vendor", itemID=248663, currency="2400000", currencytype="money"}, requirements={quest={id=30526}}, colors={"Dark Brown","Dark Purple"}, budgetCost=3, size="Medium"},
+      {decorID=4488, source={type="vendor", itemID=248663, costs={{currency="2400000", currencytype="money"},{currency="3000000", currencytype="money"}}}, requirements={quest={id=30526}}, colors={"Dark Brown","Dark Purple"}, budgetCost=3, size="Medium"},
     }
   },
 
@@ -42,10 +42,10 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="376:5320:5160"
     },
     items={
-      {decorID=1201, source={type="vendor", itemID=245508, currency="8000000", currencytype="money"}, requirements={reputation={name="Tina Mudclaw", standing="Good Friend"}}, colors={"Dark Brown","Dark Purple","Light Brown"}, budgetCost=5, size="Large"},
-      {decorID=3840, source={type="vendor", itemID=247670, currency="8000000", currencytype="money"}, requirements={reputation={name="Ella", standing="Good Friend"}}, colors={"Dark Brown","Dark Gray","Deep Red"}, budgetCost=5, size="Large"},
-      {decorID=3874, source={type="vendor", itemID=247734, currency="6400000", currencytype="money"}, requirements={reputation={name="Farmer Fung", standing="Good Friend"}}, colors={"Copper","Dark Brown","Dark Gray"}, budgetCost=5, size="Large"},
-      {decorID=3877, source={type="vendor", itemID=247737, currency="2400000", currencytype="money"}, requirements={reputation={name="Jogu the Drunk", standing="Good Friend"}}, colors={"Dark Gray","Tan"}, budgetCost=1, size="Medium"},
+      {decorID=1201, source={type="vendor", itemID=245508, costs={{currency="8000000", currencytype="money"},{currency="10000000", currencytype="money"}}}, requirements={reputation={name="Tina Mudclaw", standing="Good Friend"}}, colors={"Dark Brown","Dark Purple","Light Brown"}, budgetCost=5, size="Large"},
+      {decorID=3840, source={type="vendor", itemID=247670, costs={{currency="8000000", currencytype="money"},{currency="10000000", currencytype="money"}}}, requirements={reputation={name="Ella", standing="Good Friend"}}, colors={"Dark Brown","Dark Gray","Deep Red"}, budgetCost=5, size="Large"},
+      {decorID=3874, source={type="vendor", itemID=247734, costs={{currency="6400000", currencytype="money"},{currency="8000000", currencytype="money"}}}, requirements={reputation={name="Farmer Fung", standing="Good Friend"}}, colors={"Copper","Dark Brown","Dark Gray"}, budgetCost=5, size="Large"},
+      {decorID=3877, source={type="vendor", itemID=247737, costs={{currency="2400000", currencytype="money"},{currency="3000000", currencytype="money"}}}, requirements={reputation={name="Jogu the Drunk", standing="Good Friend"}}, colors={"Dark Gray","Tan"}, budgetCost=1, size="Medium"},
     }
   },
 
@@ -58,7 +58,8 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="379:5724:6096"
     },
     items={
-      {decorID=15595, source={type="vendor", itemID=264349}, requirements={quest={id=30612}}, colors={"Copper","Dark Gray","Light Brown"}, budgetCost=5, size="Large"},
+--       {decorID=3879, source={type="vendor", itemID=247739, costs={{currency="10000000", currencytype="money"},{currency="16000000", currencytype="money"}}}, requirements={quest={id=30612}}, colors={"Copper","Dark Gray","Light Brown"}, budgetCost=100, size="Large"}, -- DNT / do not use
+      {decorID=15595, source={type="vendor", itemID=264349, currency="10000000", currencytype="money"}, requirements={quest={id=30612}}, colors={"Copper","Dark Gray","Light Brown"}, budgetCost=5, size="Large"},
     }
   },
 
@@ -71,7 +72,8 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="390:6320:2210"
     },
     items={
---       {decorID=3879, source={type="vendor", itemID=247739, currency="16000000", currencytype="money"}, requirements={quest={id=30612}}, colors={"Copper","Dark Gray","Light Brown"}, budgetCost=5, size="Large"}, -- DNT / do not use
+--       {decorID=3879, source={type="vendor", itemID=247739, costs={{currency="10000000", currencytype="money"},{currency="16000000", currencytype="money"}}}, requirements={quest={id=30612}}, colors={"Copper","Dark Gray","Light Brown"}, budgetCost=100, size="Large"}, -- DNT / do not use
+      {decorID=27682, source={type="vendor", name="Jaluu the Generous", zone="Vale of Eternal Blossoms", faction="Horde", worldmap="390:6320:2210", itemID=285166, currency="10000000", currencytype="money"}, requirements={reputation={name="The Golden Lotus", standing="Revered"}}, budgetCost=5, size="Huge", expansion="Mists of Pandaria", verified=true},
     }
   },
 
@@ -88,11 +90,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11453, source={type="vendor", itemID=257351, currency="20000000", currencytype="money"}, requirements={achievement={id=42189}}, colors={"Dark Brown","Forest Green"}, budgetCost=1, size="Small"},
       {decorID=11456, source={type="vendor", itemID=257354, currency="20000000", currencytype="money"}, requirements={achievement={id=42187}}, colors={"Light Purple","Purple","Tan"}, budgetCost=1, size="Small"},
       {decorID=11457, source={type="vendor", itemID=257355, currency="20000000", currencytype="money"}, requirements={achievement={id=42188}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
-      {decorID=21857, source={type="vendor", itemID=271971}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
---       {decorID=28339, source={type="vendor", itemID=283463, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28340, source={type="vendor", itemID=281626, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28496, source={type="vendor", itemID=283453, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28582, source={type="vendor", itemID=283475, currency="20000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=21857, source={type="vendor", itemID=271971, currency="20000000", currencytype="money"}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
     }
   },
 
@@ -109,11 +107,11 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11453, source={type="vendor", itemID=257351, currency="20000000", currencytype="money"}, requirements={achievement={id=42189}}, colors={"Dark Brown","Forest Green"}, budgetCost=1, size="Small"},
       {decorID=11456, source={type="vendor", itemID=257354, currency="20000000", currencytype="money"}, requirements={achievement={id=42187}}, colors={"Light Purple","Purple","Tan"}, budgetCost=1, size="Small"},
       {decorID=11457, source={type="vendor", itemID=257355, currency="20000000", currencytype="money"}, requirements={achievement={id=42188}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
-      {decorID=21857, source={type="vendor", itemID=271971}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
---       {decorID=28339, source={type="vendor", itemID=283463, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28340, source={type="vendor", itemID=281626, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28496, source={type="vendor", itemID=283453, currency="20000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=28582, source={type="vendor", itemID=283475, currency="20000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=21857, source={type="vendor", itemID=271971, currency="20000000", currencytype="money"}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
+      {decorID=28339, source={type="vendor", name="Lali the Assistant", zone="Vale of Eternal Blossoms", faction="Neutral", worldmap="390:8280:3080", itemID=283463, currency="20000000", currencytype="money"}, requirements={achievement={id=63604}}, budgetCost=1, size="Small", expansion="Battle for Azeroth", verified=true},
+      {decorID=28496, source={type="vendor", name="Lali the Assistant", zone="Vale of Eternal Blossoms", faction="Neutral", worldmap="390:8280:3080", itemID=283453, currency="20000000", currencytype="money"}, requirements={achievement={id=63712}}, budgetCost=1, size="Small", expansion="Battle for Azeroth", verified=true},
+      {decorID=28582, source={type="vendor", name="Lali the Assistant", zone="Vale of Eternal Blossoms", faction="Neutral", worldmap="390:8280:3080", itemID=283475, currency="20000000", currencytype="money"}, requirements={achievement={id=63710}}, budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=28340, source={type="vendor", name="Lali the Assistant", zone="Vale of Eternal Blossoms", faction="Neutral", worldmap="390:8280:3080", itemID=281626, currency="20000000", currencytype="money"}, requirements={achievement={id=63691}}, budgetCost=1, size="Small", expansion="Warlords of Draenor", verified=true},
     }
   },
 
@@ -130,7 +128,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11453, source={type="vendor", itemID=257351, currency="20000000", currencytype="money"}, requirements={achievement={id=42189}}, colors={"Dark Brown","Forest Green"}, budgetCost=1, size="Small"},
       {decorID=11456, source={type="vendor", itemID=257354, currency="20000000", currencytype="money"}, requirements={achievement={id=42187}}, colors={"Light Purple","Purple","Tan"}, budgetCost=1, size="Small"},
       {decorID=11457, source={type="vendor", itemID=257355, currency="20000000", currencytype="money"}, requirements={achievement={id=42188}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
-      {decorID=21857, source={type="vendor", itemID=271971}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
+      {decorID=21857, source={type="vendor", itemID=271971, currency="20000000", currencytype="money"}, requirements={achievement={id=61442}}, budgetCost=1, size="Small"},
     }
   },
 
@@ -143,8 +141,8 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="390:6260:2320"
     },
     items={
-      {decorID=3869, source={type="vendor", itemID=247729, currency="2400000", currencytype="money"}, requirements={quest={id=31230}}, colors={"Amber","Copper","Dark Brown"}, budgetCost=3, size="Large"},
-      {decorID=15605, source={type="vendor", itemID=264362}, requirements={quest={id=30000}}, colors={"Dark Brown","Gold","Royal Blue"}, budgetCost=3, size="Large"},
+      {decorID=3869, source={type="vendor", itemID=247729, costs={{currency="2400000", currencytype="money"},{currency="3000000", currencytype="money"}}}, requirements={quest={id=31230}}, colors={"Amber","Copper","Dark Brown"}, budgetCost=3, size="Large"},
+      {decorID=15605, source={type="vendor", itemID=264362, currency="5000000", currencytype="money"}, requirements={quest={id=30000}}, colors={"Dark Brown","Gold","Royal Blue"}, budgetCost=3, size="Large"},
     }
   },
 
@@ -158,7 +156,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="390:8580:6060"
     },
     items={
-      {decorID=15605, source={type="vendor", itemID=264362}, requirements={quest={id=30000}}, colors={"Dark Brown","Gold","Royal Blue"}, budgetCost=3, size="Large"},
+      {decorID=15605, source={type="vendor", itemID=264362, currency="5000000", currencytype="money"}, requirements={quest={id=30000}}, colors={"Dark Brown","Gold","Royal Blue"}, budgetCost=3, size="Large"},
     }
   },
 
@@ -171,7 +169,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       worldmap="390:8520:6160"
     },
     items={
-      {decorID=3869, source={type="vendor", itemID=247729, currency="2400000", currencytype="money"}, requirements={quest={id=31230}}, colors={"Amber","Copper","Dark Brown"}, budgetCost=3, size="Large"},
+      {decorID=3869, source={type="vendor", itemID=247729, costs={{currency="2400000", currencytype="money"},{currency="3000000", currencytype="money"}}}, requirements={quest={id=31230}}, colors={"Amber","Copper","Dark Brown"}, budgetCost=3, size="Large"},
     }
   },
 
@@ -210,83 +208,31 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
       {decorID=11873, source={type="vendor", itemID=258147, currency="8000000", currencytype="money"}, requirements={reputation={name="The Lorewalkers", standing="Revered"}}, colors={"Dark Brown","Deep Red"}, budgetCost=5, size="Large"},
     }
   },
-
+  {
+    source={
+      id=118828,
+      type="vendor",
+      faction="Neutral",
+      zone="Timeless Isle",
+      worldmap="554:4300:5560"
+    },
+    items={
+      {decorID=31697, source={type="vendor", name="Mistweaver Xia", zone="Timeless Isle", faction="Neutral", worldmap="554:4300:5560", itemID=287705, currency="150", currencytype=1166}, note="Mists of Pandaria Timewalking", budgetCost=5, size="Large", expansion="Mists of Pandaria", verified=true},
+      {decorID=31698, source={type="vendor", name="Mistweaver Xia", zone="Timeless Isle", faction="Neutral", worldmap="554:4300:5560", itemID=287707, currency="150", currencytype=1166}, note="Mists of Pandaria Timewalking", budgetCost=5, size="Large", expansion="Mists of Pandaria", verified=true},
+      {decorID=31699, source={type="vendor", name="Mistweaver Xia", zone="Timeless Isle", faction="Neutral", worldmap="554:4300:5560", itemID=287709, currency="60", currencytype=1166}, note="Mists of Pandaria Timewalking", budgetCost=3, size="Large", expansion="Mists of Pandaria", verified=true},
+      {decorID=31719, source={type="vendor", name="Mistweaver Xia", zone="Timeless Isle", faction="Neutral", worldmap="554:4300:5560", itemID=287711, currency="60", currencytype=1166}, note="Mists of Pandaria Timewalking", budgetCost=3, size="Medium", expansion="Mists of Pandaria", verified=true},
+    }
+  },
   {
     source={
       id=59908,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Vale of Eternal Blossoms",
-      worldmap="390:7769:3723"
+      worldmap="390:8420:6280"
     },
     items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+      {decorID=27682, source={type="vendor", name="Jaluu the Generous", zone="Vale of Eternal Blossoms", faction="Alliance", worldmap="390:8420:6280", itemID=285166, currency="10000000", currencytype="money"}, requirements={reputation={name="The Golden Lotus", standing="Revered"}}, budgetCost=5, size="Huge", expansion="Mists of Pandaria", verified=true},
     }
   },
-
-  {
-    source={
-      id=59908,
-      type="vendor",
-      faction="Neutral",
-      zone="Vale of Eternal Blossoms",
-      worldmap="390:6323:2208"
-    },
-    items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
-    }
-  },
-
-  {
-    source={
-      id=59908,
-      type="vendor",
-      faction="Neutral",
-      zone="Vale of Eternal Blossoms",
-      worldmap="390:7414:4178"
-    },
-    items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
-    }
-  },
-
-  {
-    source={
-      id=59908,
-      type="vendor",
-      faction="Neutral",
-      zone="Vale of Eternal Blossoms",
-      worldmap="1530:7455:3942"
-    },
-    items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
-    }
-  },
-
-  {
-    source={
-      id=59908,
-      type="vendor",
-      faction="Neutral",
-      zone="Vale of Eternal Blossoms",
-      worldmap="1530:6349:1948"
-    },
-    items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
-    }
-  },
-
-  {
-    source={
-      id=59908,
-      type="vendor",
-      faction="Neutral",
-      zone="Vale of Eternal Blossoms",
-      worldmap="1530:7814:3483"
-    },
-    items={
---       {decorID=27682, source={type="vendor", itemID=285166, currency="10000000", currencytype="money"}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
-    }
-  },
-
 }

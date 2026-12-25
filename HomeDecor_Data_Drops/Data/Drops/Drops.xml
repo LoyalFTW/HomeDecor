@@ -2,6 +2,7 @@
 
     <!-- BattleForAzeroth -->
     <Script file="BattleForAzeroth/KulTiras.lua"/>
+    <Script file="BattleForAzeroth/Zandalar.lua"/>
 
     <!-- BattleforAzerothMidnight -->
     <Script file="BattleforAzerothMidnight/Unknown.lua"/>
@@ -23,6 +24,7 @@
     <Script file="Legion/BrokenIsles.lua"/>
 
     <!-- Midnight -->
+    <Script file="Midnight/CoiledIsle.lua"/>
     <Script file="Midnight/QuelThalas.lua"/>
 
     <!-- MistsOfPandaria -->

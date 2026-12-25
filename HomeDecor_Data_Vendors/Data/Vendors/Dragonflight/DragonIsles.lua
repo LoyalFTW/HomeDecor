@@ -21,6 +21,11 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
       {decorID=720, source={type="vendor", itemID=238975, currency="750", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 24"}}, colors={"Dark Brown","Orange","Teal"}, budgetCost=1, size="Small"},
       {decorID=1177, source={type="vendor", itemID=245283, currency="400", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 10"}}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Medium"},
       {decorID=1181, source={type="vendor", itemID=245286, currency="250", currencytype=2003}, colors={"Bronze","Brown","Dark Brown"}, budgetCost=5, size="Large"},
+      {decorID=27685, source={type="vendor", name="Rae'ana", zone="The Waking Shores", faction="Neutral", worldmap="2022:4780:8200", itemID=284616, currency="200", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 22"}}, budgetCost=3, size="Medium", verified=true},
+      {decorID=28580, source={type="vendor", name="Rae'ana", zone="The Waking Shores", faction="Neutral", worldmap="2022:4780:8200", itemID=284618, currency="500", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 22"}}, budgetCost=1, size="Small", verified=true},
+      {decorID=28581, source={type="vendor", name="Rae'ana", zone="The Waking Shores", faction="Neutral", worldmap="2022:4780:8200", itemID=284624, currency="100", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 22"}}, budgetCost=1, size="Small", verified=true},
+      {decorID=28583, source={type="vendor", name="Rae'ana", zone="The Waking Shores", faction="Neutral", worldmap="2022:4780:8200", itemID=284620, currency="100", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 22"}}, budgetCost=1, size="Small", verified=true},
+      {decorID=28584, source={type="vendor", name="Rae'ana", zone="The Waking Shores", faction="Neutral", worldmap="2022:4780:8200", itemID=284622, currency="100", currencytype=2003}, requirements={reputation={name="Dragonscale Expedition", standing="Renown 22"}}, budgetCost=1, size="Small", verified=true},
     }
   },
 
@@ -330,17 +335,48 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
       {decorID=4482, source={type="vendor", itemID=248656, currency="1500", currencytype=2118}, requirements={achievement={id=17529}}, colors={"Dark Brown","Gray"}, budgetCost=3, size="Medium"},
     }
   },
-
   {
     source={
       id=188623,
       type="vendor",
       faction="Neutral",
       zone="The Waking Shores",
-      worldmap="2022:2469:5678"
+      worldmap="2022:2470:5679"
     },
     items={
---       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=28111, source={type="vendor", name="Samia Inkling", zone="The Waking Shores", faction="Neutral", worldmap="2022:2470:5679", itemID=284579, currency="500", currencytype=2003}, budgetCost=5, size="Huge", verified=true},
+      {decorID=28585, source={type="vendor", name="Samia Inkling", zone="The Waking Shores", faction="Neutral", worldmap="2022:2470:5679", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small", verified=true},
+    }
+  },
+  {
+    source={
+      id=191954,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:5980:7140"
+    },
+    items={
+      {decorID=27615, source={type="vendor", name="Kskeiton", zone="The Waking Shores", faction="Neutral", worldmap="2022:5980:7140", itemID=284594, currency="250", currencytype=2003}, requirements={quest={id=66108}}, budgetCost=5, size="Large", verified=true},
+    }
+  },
+  {
+    source={
+      id=255019,
+      type="vendor",
+      faction="Neutral",
+      zone="Valdrakken",
+      worldmap="2112:8140:4730"
+    },
+    items={
+      {decorID=31702, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287732, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31703, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287730, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31704, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287728, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31705, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287726, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31706, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287724, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31707, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287722, currency="60", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=1, size="Small", verified=true},
+      {decorID=31713, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287749, currency="150", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=5, size="Huge", verified=true},
+      {decorID=31714, source={type="vendor", name="Xydan", zone="Valdrakken", faction="Neutral", worldmap="2112:8140:4730", itemID=287751, currency="150", currencytype=1166}, note="Dragonflight Timewalking", budgetCost=5, size="Huge", verified=true},
     }
   },
 
@@ -353,7 +389,24 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
       worldmap="2022:2516:5579"
     },
     items={
---       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=196941,
+      type="vendor",
+      faction="Neutral",
+      zone="Valdrakken",
+      worldmap=""
+    },
+    items={
+      {decorID=5556, source={type="vendor", itemID=249545, currency="2500000", currencytype="money"}, colors={"Dark Brown","Light Brown","Orange"}, budgetCost=1, size="Medium"},
+      {decorID=5558, source={type="vendor", itemID=249547, currency="2500000", currencytype="money"}, colors={"Bronze","Dark Brown","Teal"}, budgetCost=3, size="Large"},
+      {decorID=5559, source={type="vendor", itemID=249548, currency="2500000", currencytype="money"}, colors={"Dark Gray","Light Gray","Light Purple"}, budgetCost=1, size="Small"},
+      {decorID=5560, source={type="vendor", itemID=249549, costs={{currency="3000000", currencytype="money"},{currency="200", currencytype=2003}}}, colors={"Dark Brown","Gray","Tan"}, budgetCost=3, size="Large"},
+      {decorID=5689, source={type="vendor", itemID=249824, currency="2500000", currencytype="money"}, colors={"Dark Brown","Olive","Silver"}, budgetCost=3, size="Medium"},
     }
   },
 
@@ -366,7 +419,20 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
       worldmap="2022:2650:6250"
     },
     items={
---       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=199020,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2515:5566"
+    },
+    items={
+      {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"},
     }
   },
 
@@ -379,27 +445,92 @@ NS.Data.Vendors["Dragonflight"]["DragonIsles"] = {
       worldmap="2022:2465:5684"
     },
     items={
---       {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"},
     }
   },
 
   {
     source={
-      id=255019,
+      id=199036,
+      type="vendor",
+      faction="Neutral",
+      zone="The Waking Shores",
+      worldmap="2022:2776:5627"
+    },
+    items={
+      {decorID=28585, source={type="vendor", itemID=284614, currency="100", currencytype=2003}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=200216,
       type="vendor",
       faction="Neutral",
       zone="Valdrakken",
-      worldmap="2112:8151:4729"
+      worldmap=""
     },
     items={
---       {decorID=31702, source={type="vendor", itemID=287732, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31703, source={type="vendor", itemID=287730, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31704, source={type="vendor", itemID=287728, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31705, source={type="vendor", itemID=287726, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31706, source={type="vendor", itemID=287724, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31707, source={type="vendor", itemID=287722, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31713, source={type="vendor", itemID=287749, currency="150", currencytype=1166}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
---       {decorID=31714, source={type="vendor", itemID=287751, currency="150", currencytype=1166}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+      {decorID=7835, source={type="vendor", itemID=250912, currency="600", currencytype=2003}, colors={"Copper","Dark Gray","Silver"}, budgetCost=5, size="Large"},
+    }
+  },
+
+  {
+    source={
+      id=208170,
+      type="vendor",
+      faction="Neutral",
+      zone="Amirdrassil",
+      worldmap=""
+    },
+    items={
+      {decorID=1989, source={type="vendor", itemID=246091, currency="500", currencytype=2003}, colors={"Dark Brown","Navy Blue","Royal Blue"}, budgetCost=5, size="Huge"},
+      {decorID=4561, source={type="vendor", itemID=248759, currency="250", currencytype=2003}, colors={"Dark Brown","Dark Purple","Light Purple"}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=208173,
+      type="vendor",
+      faction="Neutral",
+      zone="Amirdrassil",
+      worldmap=""
+    },
+    items={
+      {decorID=1834, source={type="vendor", itemID=245625, currency="350", currencytype=2003}, colors={"Dark Brown","Light Brown","Royal Blue"}, budgetCost=3, size="Medium"},
+      {decorID=1861, source={type="vendor", itemID=245655, currency="10", currencytype=2003}, colors={"Cyan","Navy Blue","Royal Blue"}, budgetCost=1, size="Small"},
+      {decorID=1888, source={type="vendor", itemID=245704, currency="250", currencytype=2003}, colors={"Navy Blue","Royal Blue"}, budgetCost=1, size="Small"},
+      {decorID=1987, source={type="vendor", itemID=246089, currency="350", currencytype=2003}, colors={"Dark Brown","Light Purple","Purple"}, budgetCost=3, size="Medium"},
+      {decorID=1990, source={type="vendor", itemID=246100, currency="500", currencytype=2003}, colors={"Dark Brown","Dark Purple","Gray"}, budgetCost=5, size="Huge"},
+      {decorID=4423, source={type="vendor", itemID=248401, currency="500", currencytype=2003}, requirements={quest={id=76213}}, colors={"Navy Blue","Royal Blue"}, budgetCost=1, size="Small"},
+      {decorID=7896, source={type="vendor", itemID=251022, currency="300", currencytype=2003}, requirements={quest={id=78864}}, colors={"Cyan","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=209192,
+      type="vendor",
+      faction="Neutral",
+      zone="Thaldraszus",
+      worldmap="2022:9724:6166"
+    },
+    items={
+      {decorID=4173, source={type="vendor", itemID=248117, currency="4000", currencytype=2657}, colors={"Dark Brown","Orange","Purple"}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=214306,
+      type="vendor",
+      faction="Neutral",
+      zone="Amirdrassil",
+      worldmap=""
+    },
+    items={
+      {decorID=11454, source={type="vendor", itemID=257352, currency="300", currencytype=2003}, requirements={quest={id=77283}}, colors={"Blue","Cyan","Royal Blue"}, budgetCost=1, size="Small"},
     }
   },
 

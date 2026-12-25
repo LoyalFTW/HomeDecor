@@ -79,29 +79,6 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
     }
   },
 
-  {
-    source={
-      id=250820,
-      type="vendor",
-      faction="Neutral",
-      zone="Razorwind Shores",
-      worldmap="2351:5420:5620"
-    },
-    items={
-      {decorID=7668, source={type="vendor", itemID=250627, currency="5", currencytype=3363}, colors={"Amber","Dark Brown","Gray"}, budgetCost=1, size="Tiny"},
-      {decorID=7691, source={type="vendor", itemID=250694, currency="15", currencytype=3363}, colors={"Dark Brown","Tan"}, budgetCost=5, size="Medium"},
-      {decorID=7692, source={type="vendor", itemID=250695, currency="10", currencytype=3363}, colors={"Bronze","Dark Gray","Silver"}, budgetCost=1, size="Small"},
-      {decorID=7693, source={type="vendor", itemID=250696, currency="10", currencytype=3363}, colors={"Copper","Dark Brown","Tan"}, budgetCost=1, size="Small"},
-      {decorID=7694, source={type="vendor", itemID=250697, currency="10", currencytype=3363}, colors={"Dark Gray","Olive","Silver"}, budgetCost=3, size="Medium"},
-      {decorID=7695, source={type="vendor", itemID=250698, currency="10", currencytype=3363}, colors={"Amber","Dark Brown","Navy Blue"}, budgetCost=5, size="Medium"},
-      {decorID=7696, source={type="vendor", itemID=250699, currency="10", currencytype=3363}, colors={"Dark Brown","Tan"}, budgetCost=5, size="Medium"},
-      {decorID=7697, source={type="vendor", itemID=250700, currency="5", currencytype=3363}, colors={"Copper","Dark Brown","Tan"}, budgetCost=1, size="Small"},
-      {decorID=7698, source={type="vendor", itemID=250701, currency="20", currencytype=3363}, colors={"Dark Gray","Gray","Tan"}, budgetCost=5, size="Large"},
-      {decorID=7699, source={type="vendor", itemID=250702, currency="5", currencytype=3363}, colors={"Dark Brown","Dark Gray","Olive"}, budgetCost=1, size="Small"},
-      {decorID=7700, source={type="vendor", itemID=250703, currency="10", currencytype=3363}, colors={"Cyan","Navy Blue","Royal Blue"}, budgetCost=3, size="Medium"},
-      {decorID=7701, source={type="vendor", itemID=250704, currency="15", currencytype=3363}, colors={"Dark Gray","Light Purple","Royal Blue"}, budgetCost=5, size="Large"},
-    }
-  },
 
   {
     source={
@@ -157,27 +134,27 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5369:5737"
     },
     items={
-      {decorID=1430, source={type="vendor", itemID=244347}, colors={"Dark Gray","Olive"}, size="Small"},
-      {decorID=1907, source={type="vendor", itemID=245991}, colors={"Bronze","Dark Brown","Light Brown"}, size="Small"},
-      {decorID=1909, source={type="vendor", itemID=245993}, colors={"Amber","Copper","Dark Brown"}, size="Small"},
-      {decorID=8990, source={type="vendor", itemID=252042}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
-      {decorID=9289, source={type="vendor", itemID=253396}, colors={"Dark Brown","Gray","Light Gray"}, budgetCost=1, size="Small"},
-      {decorID=9627, source={type="vendor", itemID=253703}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
-      {decorID=10862, source={type="vendor", itemID=255652}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
-      {decorID=10896, source={type="vendor", itemID=255712}, colors={"Dark Gray","Gray"}, budgetCost=1, size="Large"},
-      {decorID=11140, source={type="vendor", itemID=256361}, colors={"Blue","Dark Brown","Teal"}, budgetCost=1, size="Small"},
-      {decorID=11285, source={type="vendor", itemID=256684}, colors={"Blue","Copper","Dark Brown"}, budgetCost=1, size="Small"},
-      {decorID=12145, source={type="vendor", itemID=258540}, colors={"Blue","Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
-      {decorID=14583, source={type="vendor", itemID=262453, currency="5000000", currencytype="money"}, colors={"Copper","Dark Brown","Tan"}, budgetCost=5, size="Small"},
-      {decorID=15286, source={type="vendor", itemID=263876}, colors={"Dark Brown","Dark Gray","Dark Purple"}, budgetCost=3, size="Medium"},
-      {decorID=18796, source={type="vendor", itemID=267205}, dyeable=true, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=1, size="Small"},
-      {decorID=18880, source={type="vendor", itemID=267355}, colors={"Dark Brown","Navy Blue","Tan"}, budgetCost=3, size="Medium"},
-      {decorID=18960, source={type="vendor", itemID=267435}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Small"},
-      {decorID=20332, source={type="vendor", itemID=268943}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Small"},
-      {decorID=21873, source={type="vendor", itemID=272129}, colors={"Copper","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
-      {decorID=21886, source={type="vendor", itemID=272142}, colors={"Brown","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
-      {decorID=26492, source={type="vendor", itemID=278696}, budgetCost=1, size="Small"},
-      {decorID=26494, source={type="vendor", itemID=278701}, budgetCost=1, size="Small"},
+      {decorID=1430, source={type="vendor", itemID=244347, currency="1000000", currencytype="money"}, colors={"Dark Gray","Olive"}, budgetCost=3, size="Small"},
+      {decorID=1907, source={type="vendor", itemID=245991, currency="1000000", currencytype="money"}, colors={"Bronze","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
+      {decorID=1909, source={type="vendor", itemID=245993, currency="1000000", currencytype="money"}, colors={"Amber","Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=8990, source={type="vendor", itemID=252042, currency="1000000", currencytype="money"}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=9289, source={type="vendor", itemID=253396, currency="1000000", currencytype="money"}, colors={"Dark Brown","Gray","Light Gray"}, budgetCost=1, size="Small"},
+      {decorID=9627, source={type="vendor", itemID=253703, currency="1000000", currencytype="money"}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
+      {decorID=10862, source={type="vendor", itemID=255652, currency="1000000", currencytype="money"}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
+      {decorID=10896, source={type="vendor", itemID=255712, currency="1000000", currencytype="money"}, colors={"Dark Gray","Gray"}, budgetCost=1, size="Large"},
+      {decorID=11140, source={type="vendor", itemID=256361, currency="1000000", currencytype="money"}, colors={"Blue","Dark Brown","Teal"}, budgetCost=1, size="Small"},
+      {decorID=11285, source={type="vendor", itemID=256684, currency="1000000", currencytype="money"}, colors={"Blue","Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=12145, source={type="vendor", itemID=258540, currency="1000000", currencytype="money"}, colors={"Blue","Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
+      {decorID=14583, source={type="vendor", itemID=262453, costs={{currency="5000000", currencytype="money"},{currency="30", currencytype=3363}}}, colors={"Copper","Dark Brown","Tan"}, budgetCost=5, size="Small"},
+      {decorID=15286, source={type="vendor", itemID=263876, currency="1000000", currencytype="money"}, colors={"Dark Brown","Dark Gray","Dark Purple"}, budgetCost=3, size="Medium"},
+      {decorID=18796, source={type="vendor", itemID=267205, currency="1000000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=1, size="Small"},
+      {decorID=18880, source={type="vendor", itemID=267355, currency="1000000", currencytype="money"}, colors={"Dark Brown","Navy Blue","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=18960, source={type="vendor", itemID=267435, currency="1000000", currencytype="money"}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Small"},
+      {decorID=20332, source={type="vendor", itemID=268943, currency="1000000", currencytype="money"}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Small"},
+      {decorID=21873, source={type="vendor", itemID=272129, currency="1000000", currencytype="money"}, colors={"Copper","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
+      {decorID=21886, source={type="vendor", itemID=272142, currency="1000000", currencytype="money"}, colors={"Brown","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
+      {decorID=26492, source={type="vendor", itemID=278696, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
+      {decorID=26494, source={type="vendor", itemID=278701, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -399,7 +376,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=17358, source={type="vendor", itemID=265653, currency="750000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"},
       {decorID=17359, source={type="vendor", itemID=265654, currency="750000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Gray"}, budgetCost=3, size="Medium"},
       {decorID=18614, source={type="vendor", itemID=267075, currency="750000", currencytype="money"}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
---       {decorID=31514, source={type="vendor", itemID=287524, currency="500000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=31514, source={type="vendor", name="Jehzar Starfall", zone="Razorwind Shores", faction="Horde", worldmap="2351:5356:5849", itemID=287524, currency="500000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
     }
   },
 
@@ -440,6 +417,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5400:5840"
     },
     items={
+--       {decorID=592, source={type="vendor", itemID=245301, currency="750000", currencytype="money"}, colors={"Forest Green","Olive"}, budgetCost=1, size="Medium"}, -- HIDDENCATALOG
       {decorID=4406, source={type="vendor", itemID=248337, currency="500000", currencytype="money"}, colors={"Dark Brown","Dark Gray"}, budgetCost=5, size="Large"},
       {decorID=4407, source={type="vendor", itemID=248338, currency="500000", currencytype="money"}, colors={"Black","Dark Brown"}, budgetCost=5, size="Large"},
       {decorID=4408, source={type="vendor", itemID=248339, currency="500000", currencytype="money"}, colors={"Black"}, budgetCost=5, size="Large"},
@@ -470,8 +448,8 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=17867, source={type="vendor", itemID=266238, currency="1500000", currencytype="money"}, colors={"Bronze","Dark Brown"}, budgetCost=5, size="Large"},
       {decorID=17873, source={type="vendor", itemID=266244, currency="750000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=3, size="Large"},
       {decorID=17874, source={type="vendor", itemID=266245, currency="750000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=3, size="Large"},
-      {decorID=17918, source={type="vendor", itemID=266443, costs={{currency="500000", currencytype="money"},{currency="750000", currencytype="money"}}}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=3, size="Large"},
-      {decorID=17919, source={type="vendor", itemID=266444, costs={{currency="750000", currencytype="money"},{currency="500000", currencytype="money"}}}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=1, size="Medium"},
+      {decorID=17918, source={type="vendor", itemID=266443, currency="750000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=3, size="Large"},
+      {decorID=17919, source={type="vendor", itemID=266444, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=1, size="Medium"},
     }
   },
 
@@ -488,9 +466,10 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
     items={
       {decorID=520, source={type="vendor", itemID=245369, currency="250000", currencytype="money"}, colors={"Dark Brown","Deep Red","Light Brown"}, budgetCost=1, size="Small"},
       {decorID=521, source={type="vendor", itemID=245371, currency="750000", currencytype="money"}, colors={"Dark Brown","Forest Green"}, budgetCost=5, size="Huge"},
-      {decorID=582, source={type="vendor", itemID=245298}, colors={"Dark Brown","Olive","Purple"}, budgetCost=1, size="Small"},
-      {decorID=584, source={type="vendor", itemID=245299}, colors={"Black","Olive","Purple"}, budgetCost=1, size="Small"},
-      {decorID=586, source={type="vendor", itemID=245300}, colors={"Dark Brown","Olive","Purple"}, budgetCost=1, size="Small"},
+      {decorID=582, source={type="vendor", itemID=245298, currency="250000", currencytype="money"}, colors={"Dark Brown","Olive","Purple"}, budgetCost=1, size="Small"},
+      {decorID=584, source={type="vendor", itemID=245299, currency="250000", currencytype="money"}, colors={"Black","Olive","Purple"}, budgetCost=1, size="Small"},
+      {decorID=586, source={type="vendor", itemID=245300, currency="250000", currencytype="money"}, colors={"Dark Brown","Olive","Purple"}, budgetCost=1, size="Small"},
+--       {decorID=592, source={type="vendor", itemID=245301, currency="750000", currencytype="money"}, colors={"Forest Green","Olive"}, budgetCost=1, size="Medium"}, -- HIDDENCATALOG
       {decorID=771, source={type="vendor", itemID=245329, currency="250000", currencytype="money"}, colors={"Dark Brown","Olive","Orange"}, budgetCost=1, size="Small"},
       {decorID=772, source={type="vendor", itemID=245327, currency="500000", currencytype="money"}, colors={"Dark Brown","Forest Green","Teal"}, budgetCost=1, size="Large"},
       {decorID=773, source={type="vendor", itemID=245328, currency="250000", currencytype="money"}, colors={"Forest Green","Teal"}, budgetCost=1, size="Medium"},
@@ -498,7 +477,15 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=1865, source={type="vendor", itemID=245659, currency="100000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=1, size="Small"},
       {decorID=1866, source={type="vendor", itemID=245660, currency="100000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=1, size="Small"},
       {decorID=1867, source={type="vendor", itemID=245661, currency="100000", currencytype="money"}, dyeable=true, colors={"Dark Gray","Gray"}, budgetCost=1, size="Small"},
+      {decorID=4454, source={type="vendor", itemID=248628, currency="1500000", currencytype="money"}, colors={"Dark Brown","Forest Green","Olive"}, budgetCost=5, size="Huge"},
+      {decorID=4455, source={type="vendor", itemID=248629, currency="250000", currencytype="money"}, colors={"Dark Brown","Dark Purple","Navy Blue"}, budgetCost=3, size="Medium"},
+      {decorID=4456, source={type="vendor", itemID=248630, currency="250000", currencytype="money"}, colors={"Dark Brown","Forest Green"}, budgetCost=1, size="Large"},
+      {decorID=4457, source={type="vendor", itemID=248631, currency="1000000", currencytype="money"}, colors={"Brown","Dark Purple","Purple"}, budgetCost=3, size="Large"},
+      {decorID=4459, source={type="vendor", itemID=248633, currency="500000", currencytype="money"}, colors={"Brown","Dark Brown","Olive"}, budgetCost=3, size="Large"},
+      {decorID=4460, source={type="vendor", itemID=248634, currency="1250000", currencytype="money"}, colors={"Dark Brown","Light Brown","Olive"}, budgetCost=5, size="Huge"},
       {decorID=4461, source={type="vendor", itemID=248635, currency="250000", currencytype="money"}, colors={"Beige","Dark Brown","Olive"}, budgetCost=1, size="Large"},
+      {decorID=4462, source={type="vendor", itemID=248636, currency="750000", currencytype="money"}, colors={"Dark Brown","Light Brown","Olive"}, budgetCost=3, size="Large"},
+      {decorID=4463, source={type="vendor", itemID=248637, currency="100000", currencytype="money"}, colors={"Dark Brown","Light Brown","Purple"}, budgetCost=1, size="Small"},
       {decorID=4465, source={type="vendor", itemID=248639, currency="250000", currencytype="money"}, colors={"Dark Brown","Navy Blue","Purple"}, budgetCost=1, size="Large"},
       {decorID=4466, source={type="vendor", itemID=248640, currency="250000", currencytype="money"}, colors={"Dark Brown","Dark Purple","Forest Green"}, budgetCost=1, size="Large"},
       {decorID=4467, source={type="vendor", itemID=248641, currency="250000", currencytype="money"}, colors={"Teal"}, budgetCost=1, size="Large"},
@@ -510,6 +497,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=4473, source={type="vendor", itemID=248647, currency="100000", currencytype="money"}, colors={"Amber","Dark Brown","Olive"}, budgetCost=1, size="Large"},
       {decorID=4474, source={type="vendor", itemID=248648, currency="500000", currencytype="money"}, colors={"Copper","Dark Brown","Light Brown"}, budgetCost=1, size="Large"},
       {decorID=4475, source={type="vendor", itemID=248649, currency="1250000", currencytype="money"}, colors={"Black","Olive"}, budgetCost=5, size="Huge"},
+      {decorID=4476, source={type="vendor", itemID=248650, currency="100000", currencytype="money"}, colors={"Dark Brown","Light Brown","Orange"}, budgetCost=1, size="Large"},
       {decorID=4822, source={type="vendor", itemID=248802, currency="100000", currencytype="money"}, colors={"Dark Brown","Olive"}, budgetCost=1, size="Medium"},
       {decorID=4823, source={type="vendor", itemID=248803, currency="250000", currencytype="money"}, colors={"Dark Brown","Olive"}, budgetCost=1, size="Medium"},
       {decorID=4845, source={type="vendor", itemID=248811, currency="100000", currencytype="money"}, colors={"Dark Brown","Olive"}, budgetCost=1, size="Small"},
@@ -566,7 +554,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=1454, source={type="vendor", itemID=244664, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Gray","Navy Blue"}, budgetCost=5, size="Large"},
       {decorID=1455, source={type="vendor", itemID=244665, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Navy Blue"}, budgetCost=5, size="Large"},
       {decorID=1456, source={type="vendor", itemID=244666, currency="500000", currencytype="money"}, dyeable=true, colors={"Navy Blue","Royal Blue"}, budgetCost=3, size="Large"},
-      {decorID=1482, source={type="vendor", itemID=244778, currency="25000", currencytype="money"}, colors={"Bronze","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
+      {decorID=1482, source={type="vendor", itemID=244778, currency="500000", currencytype="money"}, colors={"Bronze","Dark Brown","Light Brown"}, budgetCost=1, size="Small"},
       {decorID=1701, source={type="vendor", itemID=245267, currency="100000", currencytype="money"}, dyeable=true, colors={"Dark Gray","Navy Blue","Royal Blue"}, budgetCost=1, size="Small"},
       {decorID=1702, source={type="vendor", itemID=245268, currency="100000", currencytype="money"}, dyeable=true, colors={"Dark Gray","Royal Blue","Tan"}, budgetCost=1, size="Small"},
       {decorID=1738, source={type="vendor", itemID=245547, currency="1000000", currencytype="money"}, requirements={quest={id=92981}}, dyeable=true, colors={"Copper","Dark Brown","Royal Blue"}, budgetCost=3, size="Medium"},
@@ -663,11 +651,11 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=7585, source={type="vendor", itemID=250252, currency="1000000", currencytype="money"}, dyeable=true, colors={"Dark Gray","Tan"}, budgetCost=5, size="Large"},
       {decorID=8974, source={type="vendor", itemID=252004, currency="250000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
       {decorID=8975, source={type="vendor", itemID=252005, currency="500000", currencytype="money"}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Large"},
-      {decorID=8976, source={type="vendor", itemID=252006, currency="500000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=3, size="Large"},
+      {decorID=8976, source={type="vendor", itemID=252006, currency="500000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Large"},
       {decorID=8977, source={type="vendor", itemID=252007, currency="500000", currencytype="money"}, dyeable=true, colors={"Bronze","Dark Brown","Gray"}, budgetCost=3, size="Large"},
       {decorID=9056, source={type="vendor", itemID=252407, currency="250000", currencytype="money"}, dyeable=true, colors={"Bronze","Dark Brown","Gray"}, budgetCost=5, size="Large"},
       {decorID=9057, source={type="vendor", itemID=252408, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
-      {decorID=9058, source={type="vendor", itemID=252409, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=9058, source={type="vendor", itemID=252409, currency="500000", currencytype="money"}, dyeable=true, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
       {decorID=9059, source={type="vendor", itemID=252410, currency="250000", currencytype="money"}, dyeable=true, colors={"Bronze","Dark Brown","Gray"}, budgetCost=1, size="Medium"},
       {decorID=9060, source={type="vendor", itemID=252412, currency="250000", currencytype="money"}, dyeable=true, colors={"Black","Dark Gray"}, budgetCost=1, size="Medium"},
       {decorID=9062, source={type="vendor", itemID=252414, currency="500000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Dark Gray"}, budgetCost=1, size="Large"},
@@ -693,9 +681,9 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:3908:7408"
     },
     items={
-      {decorID=3913, source={type="vendor", itemID=247776}, colors={"Cyan","Navy Blue","Royal Blue"}, budgetCost=100, size="Small"},
---       {decorID=26477, source={type="vendor", itemID=279458}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
---       {decorID=26491, source={type="vendor", itemID=279455}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=3913, source={type="vendor", itemID=247776, currency="5", currencytype=3363}, colors={"Cyan","Navy Blue","Royal Blue"}, budgetCost=1, size="Small"},
+      {decorID=26477, source={type="vendor", name="Throska", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3908:7409", itemID=279458, currency="5", currencytype=3363}, budgetCost=1, size="Tiny", expansion="Burning Crusade", verified=true},
+      {decorID=26491, source={type="vendor", name="Throska", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3908:7409", itemID=279455, currency="5", currencytype=3363}, budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
     }
   },
 
@@ -721,7 +709,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=23708, source={type="vendor", itemID=280160, currency="1000000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium"},
       {decorID=23709, source={type="vendor", itemID=280162, currency="750000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium"},
       {decorID=23710, source={type="vendor", itemID=280164, currency="750000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium"},
---       {decorID=29278, source={type="vendor", itemID=287521, currency="750000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=29278, source={type="vendor", name="Merki", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5407:5876", itemID=287521, currency="750000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
     }
   },
 
@@ -734,21 +722,21 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5427:5605"
     },
     items={
-      {decorID=10859, source={type="vendor", itemID=255649, currency="15", currencytype=3363}, colors={"Dark Gray","Royal Blue","Teal"}, budgetCost=1, size="Medium"},
-      {decorID=15157, source={type="vendor", itemID=263317, currency="10", currencytype=3363}, colors={"Dark Brown"}, size="Small"},
-      {decorID=15265, source={type="vendor", itemID=263708, currency="15", currencytype=3363}, colors={"Dark Gray","Gray"}, size="Medium"},
---       {decorID=22916, source={type="vendor", itemID=274518, currency="20", currencytype=3363}, budgetCost=3, size="Large"}, -- HIDDENCATALOG
---       {decorID=22917, source={type="vendor", itemID=274521, currency="15", currencytype=3363}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22918, source={type="vendor", itemID=274523, currency="15", currencytype=3363}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22919, source={type="vendor", itemID=274525, currency="10", currencytype=3363}, budgetCost=1, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22920, source={type="vendor", itemID=274527, currency="2", currencytype=3363}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
---       {decorID=22921, source={type="vendor", itemID=274529, currency="15", currencytype=3363}, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22922, source={type="vendor", itemID=274531, currency="10", currencytype=3363}, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22924, source={type="vendor", itemID=274533, currency="15", currencytype=3363}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=22925, source={type="vendor", itemID=274535, currency="30", currencytype=3363}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
---       {decorID=22926, source={type="vendor", itemID=274537, currency="30", currencytype=3363}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
---       {decorID=22927, source={type="vendor", itemID=274505, currency="30", currencytype=3363}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
---       {decorID=23188, source={type="vendor", itemID=274539, currency="30", currencytype=3363}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
+      {decorID=10859, source={type="vendor", itemID=255649, currency="15", currencytype=3363}, colors={"Dark Gray","Royal Blue","Teal"}, budgetCost=5, size="Huge"},
+      {decorID=15157, source={type="vendor", itemID=263317, currency="10", currencytype=3363}, colors={"Dark Brown"}, budgetCost=3, size="Small"},
+      {decorID=15265, source={type="vendor", itemID=263708, currency="15", currencytype=3363}, colors={"Dark Gray","Gray"}, budgetCost=3, size="Medium"},
+      {decorID=22916, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274518, currency="20", currencytype=3363}, budgetCost=5, size="Large", verified=true},
+      {decorID=22918, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274523, currency="15", currencytype=3363}, budgetCost=3, size="Medium", verified=true},
+      {decorID=22924, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274533, currency="15", currencytype=3363}, budgetCost=5, size="Large", verified=true},
+      {decorID=22925, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274535, currency="30", currencytype=3363}, budgetCost=5, size="Huge", verified=true},
+      {decorID=22926, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274537, currency="30", currencytype=3363}, budgetCost=5, size="Huge", verified=true},
+      {decorID=22917, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274521, currency="15", currencytype=3363}, budgetCost=5, size="Large", verified=true},
+      {decorID=22919, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274525, currency="10", currencytype=3363}, budgetCost=3, size="Medium", verified=true},
+      {decorID=22920, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274527, currency="2", currencytype=3363}, budgetCost=1, size="Tiny", verified=true},
+      {decorID=22921, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274529, currency="15", currencytype=3363}, budgetCost=1, size="Medium", verified=true},
+      {decorID=22922, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274531, currency="10", currencytype=3363}, budgetCost=1, size="Medium", verified=true},
+      {decorID=22927, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274505, currency="30", currencytype=3363}, budgetCost=5, size="Huge", verified=true},
+      {decorID=23188, source={type="vendor", name="Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5427:5605", itemID=274539, currency="30", currencytype=3363}, budgetCost=5, size="Huge", verified=true},
     }
   },
 
@@ -776,8 +764,8 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=8987, source={type="vendor", itemID=252039, currency="5", currencytype=3363}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
       {decorID=8988, source={type="vendor", itemID=252040, currency="5", currencytype=3363}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
       {decorID=8989, source={type="vendor", itemID=252041, currency="15", currencytype=3363}, colors={"Bronze","Dark Gray","Light Brown"}, budgetCost=3, size="Medium"},
-      {decorID=26492, source={type="vendor", itemID=278696}, budgetCost=1, size="Small"},
-      {decorID=26494, source={type="vendor", itemID=278701}, budgetCost=1, size="Small"},
+      {decorID=26492, source={type="vendor", itemID=278696, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
+      {decorID=26494, source={type="vendor", itemID=278701, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -790,7 +778,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5515:6194"
     },
     items={
-      {decorID=4426, source={type="vendor", itemID=248404}, colors={"Dark Gray","Gray","Silver"}, size="Small"},
+      {decorID=4426, source={type="vendor", itemID=248404, currency="10", currencytype=3363}, colors={"Dark Gray","Gray","Silver"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -803,21 +791,21 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5420:5597"
     },
     items={
-      {decorID=23176, source={type="vendor", itemID=276650}, budgetCost=5, size="Huge"},
-      {decorID=23177, source={type="vendor", itemID=276626}, budgetCost=5, size="Huge"},
-      {decorID=23178, source={type="vendor", itemID=276669}, budgetCost=1, size="Medium"},
-      {decorID=23179, source={type="vendor", itemID=276671}, budgetCost=1, size="Medium"},
-      {decorID=23180, source={type="vendor", itemID=276656}, budgetCost=5, size="Large"},
-      {decorID=23181, source={type="vendor", itemID=276658}, budgetCost=5, size="Large"},
-      {decorID=23182, source={type="vendor", itemID=276663}, budgetCost=3, size="Large"},
-      {decorID=23183, source={type="vendor", itemID=276665}, budgetCost=3, size="Large"},
-      {decorID=23184, source={type="vendor", itemID=276667}, budgetCost=5, size="Large"},
-      {decorID=23185, source={type="vendor", itemID=276661}, budgetCost=3, size="Large"},
-      {decorID=23186, source={type="vendor", itemID=276652}, budgetCost=5, size="Huge"},
-      {decorID=23548, source={type="vendor", itemID=276654}, size="Small"},
-      {decorID=23549, source={type="vendor", itemID=276677}, size="Small"},
-      {decorID=23550, source={type="vendor", itemID=276673}, budgetCost=1, size="Small"},
-      {decorID=23551, source={type="vendor", itemID=276675}, budgetCost=1, size="Small"},
+      {decorID=23176, source={type="vendor", itemID=276650, currency="10", currencytype=3363}, budgetCost=5, size="Huge"},
+      {decorID=23177, source={type="vendor", itemID=276626, currency="10", currencytype=3363}, budgetCost=5, size="Huge"},
+      {decorID=23178, source={type="vendor", itemID=276669, currency="5", currencytype=3363}, budgetCost=1, size="Medium"},
+      {decorID=23179, source={type="vendor", itemID=276671, currency="5", currencytype=3363}, budgetCost=1, size="Medium"},
+      {decorID=23180, source={type="vendor", itemID=276656, currency="10", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=23181, source={type="vendor", itemID=276658, currency="10", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=23182, source={type="vendor", itemID=276663, currency="10", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=23183, source={type="vendor", itemID=276665, currency="10", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=23184, source={type="vendor", itemID=276667, currency="10", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=23185, source={type="vendor", itemID=276661, currency="15", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=23186, source={type="vendor", itemID=276652, currency="10", currencytype=3363}, budgetCost=5, size="Huge"},
+      {decorID=23548, source={type="vendor", itemID=276654, currency="5", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=23549, source={type="vendor", itemID=276677, currency="10", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=23550, source={type="vendor", itemID=276673, currency="5", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=23551, source={type="vendor", itemID=276675, currency="5", currencytype=3363}, budgetCost=1, size="Small"},
     }
   },
 
@@ -830,7 +818,7 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5363:5444"
     },
     items={
-      {decorID=15290, source={type="vendor", itemID=263880}, colors={"Copper","Dark Brown","Royal Blue"}, budgetCost=5, size="Large"},
+      {decorID=15290, source={type="vendor", itemID=263880, currency="500000", currencytype="money"}, colors={"Copper","Dark Brown","Royal Blue"}, budgetCost=5, size="Large"},
       {decorID=25101, source={type="vendor", itemID=277142, currency="500000", currencytype="money"}, budgetCost=5, size="Small"},
       {decorID=25102, source={type="vendor", itemID=277144, currency="500000", currencytype="money"}, budgetCost=5, size="Small"},
       {decorID=25103, source={type="vendor", itemID=277149, currency="500000", currencytype="money"}, budgetCost=5, size="Small"},
@@ -838,7 +826,8 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=25106, source={type="vendor", itemID=277160, currency="500000", currencytype="money"}, budgetCost=5, size="Medium"},
       {decorID=25121, source={type="vendor", itemID=277121, currency="500000", currencytype="money"}, budgetCost=5, size="Small"},
       {decorID=25122, source={type="vendor", itemID=277163, currency="500000", currencytype="money"}, budgetCost=5, size="Small"},
---       {decorID=25546, source={type="vendor", itemID=276230}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=25546, source={type="vendor", name="Agratha", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5362:5448", itemID=276246, currency="10", currencytype=3363}, budgetCost=1, size="Small", verified=true},
+      --       {decorID=25546, source={type="vendor", itemID=276230}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
     }
   },
 
@@ -852,21 +841,21 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5487:5730"
     },
     items={
-      {decorID=26364, source={type="vendor", itemID=280244}, budgetCost=1, size="Tiny"},
-      {decorID=26365, source={type="vendor", itemID=280240}, budgetCost=3, size="Medium"},
---       {decorID=26367, source={type="vendor", itemID=280873}, budgetCost=1, size="Medium"}, -- HIDDENCATALOG
-      {decorID=26370, source={type="vendor", itemID=280230}, budgetCost=3, size="Large"},
-      {decorID=26371, source={type="vendor", itemID=280234}, budgetCost=3, size="Medium"},
-      {decorID=26373, source={type="vendor", itemID=280242}, budgetCost=3, size="Medium"},
-      {decorID=26386, source={type="vendor", itemID=280238}, budgetCost=3, size="Medium"},
-      {decorID=26387, source={type="vendor", itemID=280232}, budgetCost=3, size="Large"},
-      {decorID=26389, source={type="vendor", itemID=280227}, budgetCost=5, size="Medium"},
-      {decorID=26478, source={type="vendor", itemID=280236}, budgetCost=5, size="Large"},
-      {decorID=26482, source={type="vendor", itemID=280221}, budgetCost=3, size="Medium"},
-      {decorID=26483, source={type="vendor", itemID=280223}, budgetCost=5, size="Large"},
-      {decorID=26564, source={type="vendor", itemID=280225}, budgetCost=5, size="Large"},
-      {decorID=26871, source={type="vendor", itemID=280215}, budgetCost=5, size="Large"},
---       {decorID=27044, source={type="vendor", itemID=280846}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
+      {decorID=26364, source={type="vendor", itemID=280244, currency="5", currencytype=3363}, budgetCost=1, size="Tiny"},
+      {decorID=26365, source={type="vendor", itemID=280240, currency="20", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26370, source={type="vendor", itemID=280230, currency="20", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=26371, source={type="vendor", itemID=280234, currency="15", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26373, source={type="vendor", itemID=280242, currency="15", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26386, source={type="vendor", itemID=280238, currency="10", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26387, source={type="vendor", itemID=280232, currency="15", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=26389, source={type="vendor", itemID=280227, currency="25", currencytype=3363}, budgetCost=5, size="Medium"},
+      {decorID=26478, source={type="vendor", itemID=280236, currency="30", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26482, source={type="vendor", itemID=280221, currency="10", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26483, source={type="vendor", itemID=280223, currency="25", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26564, source={type="vendor", itemID=280225, currency="25", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26871, source={type="vendor", itemID=280215, currency="20", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26367, source={type="vendor", name="Taifa", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5487:5730", itemID=280873, currency="5", currencytype=3363}, budgetCost=1, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=27044, source={type="vendor", name="Taifa", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5487:5730", itemID=280846, currency="30", currencytype=3363}, budgetCost=5, size="Large", expansion="Cataclysm", verified=true},
     }
   },
 
@@ -879,22 +868,22 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5489:5728"
     },
     items={
-      {decorID=26613, source={type="vendor", itemID=280246}, budgetCost=5, size="Large"},
-      {decorID=26614, source={type="vendor", itemID=280249}, budgetCost=1, size="Small"},
-      {decorID=26617, source={type="vendor", itemID=280253}, budgetCost=3, size="Large"},
-      {decorID=26618, source={type="vendor", itemID=280255}, budgetCost=1, size="Small"},
-      {decorID=26619, source={type="vendor", itemID=280251}, budgetCost=1, size="Small"},
-      {decorID=26621, source={type="vendor", itemID=280257}, budgetCost=1, size="Medium"},
-      {decorID=26785, source={type="vendor", itemID=280259}, budgetCost=1, size="Small"},
-      {decorID=26786, source={type="vendor", itemID=280261}, budgetCost=5, size="Large"},
-      {decorID=26787, source={type="vendor", itemID=280263}, budgetCost=3, size="Medium"},
-      {decorID=26788, source={type="vendor", itemID=280267}, budgetCost=5, size="Large"},
-      {decorID=26789, source={type="vendor", itemID=280265}, budgetCost=3, size="Medium"},
-      {decorID=26936, source={type="vendor", itemID=280273}, budgetCost=3, size="Large"},
-      {decorID=26937, source={type="vendor", itemID=280271}, budgetCost=3, size="Large"},
-      {decorID=26938, source={type="vendor", itemID=280269}, budgetCost=1, size="Small"},
-      {decorID=26939, source={type="vendor", itemID=280275}, budgetCost=3, size="Large"},
---       {decorID=27167, source={type="vendor", itemID=280513}, dyeable=true, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
+      {decorID=26613, source={type="vendor", itemID=280246, currency="30", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26614, source={type="vendor", itemID=280249, currency="10", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=26617, source={type="vendor", itemID=280253, currency="20", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=26618, source={type="vendor", itemID=280255, currency="10", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=26619, source={type="vendor", itemID=280251, currency="10", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=26621, source={type="vendor", itemID=280257, currency="15", currencytype=3363}, budgetCost=1, size="Medium"},
+      {decorID=26785, source={type="vendor", itemID=280259, currency="20", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=26786, source={type="vendor", itemID=280261, currency="25", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26787, source={type="vendor", itemID=280263, currency="20", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26788, source={type="vendor", itemID=280267, currency="30", currencytype=3363}, budgetCost=5, size="Large"},
+      {decorID=26789, source={type="vendor", itemID=280265, currency="25", currencytype=3363}, budgetCost=3, size="Medium"},
+      {decorID=26936, source={type="vendor", itemID=280273, currency="10", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=26937, source={type="vendor", itemID=280271, currency="10", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=26938, source={type="vendor", itemID=280269, currency="10", currencytype=3363}, budgetCost=1, size="Small"},
+      {decorID=26939, source={type="vendor", itemID=280275, currency="10", currencytype=3363}, budgetCost=3, size="Large"},
+      {decorID=27167, source={type="vendor", name="Timicky", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5489:5728", itemID=280513, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", expansion="The War Within", verified=true},
     }
   },
 
@@ -907,9 +896,8 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       worldmap="2351:5238:5428"
     },
     items={
-      {decorID=4157, source={type="vendor", itemID=248101}, colors={"Dark Gray","Gray","Tan"}, budgetCost=1, size="Tiny"},
---       {decorID=17298, source={type="vendor", itemID=265636, currency="5000000", currencytype="money"}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
-      {decorID=25675, source={type="vendor", itemID=280335}, budgetCost=3, size="Medium"},
+      {decorID=4157, source={type="vendor", itemID=248101, currency="1000000", currencytype="money"}, colors={"Dark Gray","Gray","Tan"}, budgetCost=1, size="Tiny"},
+      {decorID=25675, source={type="vendor", itemID=280335, currency="1000000", currencytype="money"}, budgetCost=3, size="Medium"},
       {decorID=26009, source={type="vendor", itemID=282051, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=26010, source={type="vendor", itemID=282081, currency="5000000", currencytype="money"}, budgetCost=3, size="Medium"},
       {decorID=26018, source={type="vendor", itemID=282090, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
@@ -922,14 +910,15 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=26887, source={type="vendor", itemID=282098, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=26888, source={type="vendor", itemID=282100, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
       {decorID=26889, source={type="vendor", itemID=282075, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"},
-      {decorID=31353, source={type="vendor", itemID=287995, currency="1000000", currencytype="money"}, dyeable=true, budgetCost=1, size="Small"},
---       {decorID=31434, source={type="vendor", itemID=287997, currency="2000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31574, source={type="vendor", itemID=287093, currency="1000000", currencytype="money"}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
---       {decorID=31581, source={type="vendor", itemID=288003, currency="2000000", currencytype="money"}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31582, source={type="vendor", itemID=288005, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31584, source={type="vendor", itemID=288499, currency="1000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31620, source={type="vendor", itemID=288014, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31622, source={type="vendor", itemID=288019, currency="2000000", currencytype="money"}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
+      {decorID=31434, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=287997, currency="2000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=31581, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=288003, currency="2000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=31582, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=288005, currency="2000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31584, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=288499, currency="1000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31620, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=288014, currency="2000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31622, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=288019, currency="2000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=17298, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=265636, currency="5000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=5, size="Large", verified=true},
+      {decorID=31353, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=287995, currency="1000000", currencytype="money"}, note="Feast of Winter Veil", dyeable=true, budgetCost=1, size="Small", verified=true},
+      {decorID=31574, source={type="vendor", name="Jolli Maxiboom", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5237:5430", itemID=287093, currency="1000000", currencytype="money"}, note="Feast of Winter Veil", budgetCost=1, size="Tiny", verified=true},
     }
   },
 
@@ -956,48 +945,134 @@ NS.Data.Vendors["Midnight"]["RazorShore"] = {
       {decorID=26885, source={type="vendor", itemID=282204}, budgetCost=5, size="Large"},
     }
   },
-
-  {
-    source={
-      id=271372,
-      type="vendor",
-      faction="Neutral",
-      zone="Razorwind Shores",
-      worldmap="2351:5238:5437"
-    },
-    items={
---       {decorID=25666, source={type="vendor", itemID=280337}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=25672, source={type="vendor", itemID=280339}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=25673, source={type="vendor", itemID=280341}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=25674, source={type="vendor", itemID=280343}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
-    }
-  },
-
   {
     source={
       id=277592,
       type="vendor",
       faction="Neutral",
       zone="Razorwind Shores",
-      worldmap="2351:5239:5439"
+      worldmap="2351:5240:5440"
     },
     items={
---       {decorID=17297, source={type="vendor", itemID=265635}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---       {decorID=17299, source={type="vendor", itemID=265637}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---       {decorID=31570, source={type="vendor", itemID=288000}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---       {decorID=31580, source={type="vendor", itemID=288063}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31583, source={type="vendor", itemID=288007}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
---       {decorID=31618, source={type="vendor", itemID=288010}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31619, source={type="vendor", itemID=288012}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31621, source={type="vendor", itemID=288017}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31623, source={type="vendor", itemID=288042}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31624, source={type="vendor", itemID=288046}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31625, source={type="vendor", itemID=288048}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31626, source={type="vendor", itemID=288050}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31627, source={type="vendor", itemID=288044}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31824, source={type="vendor", itemID=288055}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31825, source={type="vendor", itemID=288057}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31826, source={type="vendor", itemID=288059}, budgetCost=1, size="Tiny"}, -- HIDDENCATALOG
+      {decorID=31580, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288063, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31583, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288007, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Tiny", expansion="Dragonflight", verified=true},
+      {decorID=31618, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288010, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31619, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288012, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31621, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288017, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31623, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288042, costs={{currency="20", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=31624, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288046, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", expansion="Dragonflight", verified=true},
+      {decorID=31625, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288048, costs={{currency="75", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=31626, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288050, costs={{currency="20", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=31627, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288044, costs={{currency="20", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=3, size="Medium", expansion="Dragonflight", verified=true},
+      {decorID=17297, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=265635, costs={{currency="40", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=5, size="Large", verified=true},
+      {decorID=17299, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=265637, costs={{currency="40", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=5, size="Large", verified=true},
+      {decorID=31570, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288000, costs={{currency="40", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=5, size="Large", verified=true},
+      {decorID=31824, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288055, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", verified=true},
+      {decorID=31825, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288057, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Small", verified=true},
+      {decorID=31826, source={type="vendor", name="Roz Copperpinch", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=288059, costs={{currency="10", currencytype="item", itemID=264162}}}, note="Feast of Winter Veil", budgetCost=1, size="Tiny", verified=true},
+    }
+  },
+  {
+    source={
+      id=255949,
+      type="vendor",
+      faction="Neutral",
+      zone="Razorwind Shores",
+      worldmap="2351:4134:7910"
+    },
+    items={
+      {decorID=30929, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288027, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=30930, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288029, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=30931, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288035, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=30932, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288021, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31435, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288025, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31436, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288031, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31437, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288039, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31438, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288037, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31439, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288023, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=31511, source={type="vendor", name="Zin'nin", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4134:7910", itemID=288033, currency="15", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    }
+  },
+  {
+    source={
+      id=257303,
+      type="vendor",
+      faction="Neutral",
+      zone="Razorwind Shores",
+      worldmap="2351:3947:7023"
+    },
+    items={
+      {decorID=25765, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280625, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Medium", verified=true},
+      {decorID=25895, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280627, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small", verified=true},
+      {decorID=25896, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280639, currency="10", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=26703, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280629, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=26704, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280631, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=26705, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280642, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small", verified=true},
+      {decorID=26706, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280644, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=26707, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280646, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Large", verified=true},
+      {decorID=26708, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280650, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=26875, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280633, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small", verified=true},
+      {decorID=26876, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280652, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=26877, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280654, currency="20", currencytype=3363}, dyeable=true, budgetCost=1, size="Small", verified=true},
+      {decorID=26940, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280635, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=27045, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=280637, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large", verified=true},
+      {decorID=27973, source={type="vendor", name="\"Den\" Nightshade", zone="Razorwind Shores", faction="Neutral", worldmap="2351:3947:7023", itemID=282347, currency="20", currencytype=3363}, dyeable=true, budgetCost=1, size="Small", verified=true},
+    }
+  },
+  {
+    source={
+      id=267870,
+      type="vendor",
+      faction="Neutral",
+      zone="Razorwind Shores",
+      worldmap="2351:4020:7292"
+    },
+    items={
+      {decorID=1427, source={type="vendor", name="Unquestionably Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4020:7292", itemID=244344, currency="10", currencytype=3363}, colors={"Black","Dark Gray"}, budgetCost=1, size="Small", verified=true},
+      {decorID=15285, source={type="vendor", name="Unquestionably Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4020:7292", itemID=263875, currency="10", currencytype=3363}, colors={"Dark Gray","Olive"}, budgetCost=1, size="Small", verified=true},
+      {decorID=25128, source={type="vendor", name="Unquestionably Griftah", zone="Razorwind Shores", faction="Neutral", worldmap="2351:4020:7292", itemID=276312, currency="10", currencytype=3363}, budgetCost=3, size="Medium", verified=true},
+    }
+  },
+  {
+    source={
+      id=271372,
+      type="vendor",
+      faction="Neutral",
+      zone="Razorwind Shores",
+      worldmap="2351:5240:5440"
+    },
+    items={
+      {decorID=25666, source={type="vendor", name="Fizz Alechux", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=280337, costs={{currency="125", currencytype="item", itemID=37829}}}, note="Brewfest", budgetCost=3, size="Medium", verified=true},
+      {decorID=25672, source={type="vendor", name="Fizz Alechux", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=280339, costs={{currency="50", currencytype="item", itemID=37829}}}, note="Brewfest", budgetCost=3, size="Medium", verified=true},
+      {decorID=25673, source={type="vendor", name="Fizz Alechux", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=280341, costs={{currency="50", currencytype="item", itemID=37829}}}, note="Brewfest", budgetCost=3, size="Medium", verified=true},
+      {decorID=25674, source={type="vendor", name="Fizz Alechux", zone="Razorwind Shores", faction="Neutral", worldmap="2351:5240:5440", itemID=280343, costs={{currency="75", currencytype="item", itemID=37829}}}, note="Brewfest", budgetCost=3, size="Medium", verified=true},
+    }
+  },
+
+  {
+    source={
+      id=257307,
+      type="vendor",
+      faction="Neutral",
+      zone="Razorwind Shores",
+      worldmap=""
+    },
+    items={
+      {decorID=25765, source={type="vendor", itemID=280625, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Medium"},
+      {decorID=25895, source={type="vendor", itemID=280627, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small"},
+      {decorID=25896, source={type="vendor", itemID=280639, currency="10", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium"},
+      {decorID=26703, source={type="vendor", itemID=280629, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium"},
+      {decorID=26704, source={type="vendor", itemID=280631, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium"},
+      {decorID=26705, source={type="vendor", itemID=280642, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small"},
+      {decorID=26706, source={type="vendor", itemID=280644, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium"},
+      {decorID=26707, source={type="vendor", itemID=280646, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Large"},
+      {decorID=26708, source={type="vendor", itemID=280650, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large"},
+      {decorID=26875, source={type="vendor", itemID=280633, currency="10", currencytype=3363}, dyeable=true, budgetCost=1, size="Small"},
+      {decorID=26876, source={type="vendor", itemID=280652, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large"},
+      {decorID=26877, source={type="vendor", itemID=280654, currency="20", currencytype=3363}, dyeable=true, budgetCost=1, size="Small"},
+      {decorID=26940, source={type="vendor", itemID=280635, currency="20", currencytype=3363}, dyeable=true, budgetCost=3, size="Medium"},
+      {decorID=27045, source={type="vendor", itemID=280637, currency="30", currencytype=3363}, dyeable=true, budgetCost=5, size="Large"},
+      {decorID=27973, source={type="vendor", itemID=282347, currency="20", currencytype=3363}, dyeable=true, budgetCost=1, size="Small"},
     }
   },
 

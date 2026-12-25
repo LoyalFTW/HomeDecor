@@ -212,6 +212,76 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
       {decorID=11489, source={type="vendor", itemID=257399, currency="300", currencytype=1560}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
     }
   },
+  {
+    source={
+      id=239840,
+      type="vendor",
+      faction="Horde",
+      zone="Dazar'alor",
+      worldmap="1165:4600:9490"
+    },
+    items={
+      {decorID=31700, source={type="vendor", name="Churbro", zone="Dazar'alor", faction="Horde", worldmap="1165:4600:9490", itemID=287734, currency="60", currencytype=1166}, note="Battle for Azeroth Timewalking", budgetCost=1, size="Small", expansion="Battle for Azeroth", verified=true},
+      {decorID=31708, source={type="vendor", name="Churbro", zone="Dazar'alor", faction="Horde", worldmap="1165:4600:9490", itemID=287720, currency="60", currencytype=1166}, note="Battle for Azeroth Timewalking", budgetCost=5, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=31709, source={type="vendor", name="Churbro", zone="Dazar'alor", faction="Horde", worldmap="1165:4600:9490", itemID=287739, currency="60", currencytype=1166}, note="Battle for Azeroth Timewalking", budgetCost=5, size="Large", expansion="Battle for Azeroth", verified=true},
+      {decorID=31720, source={type="vendor", name="Churbro", zone="Dazar'alor", faction="Horde", worldmap="1165:4600:9490", itemID=287736, currency="150", currencytype=1166}, note="Battle for Azeroth Timewalking", budgetCost=3, size="Huge", expansion="Battle for Azeroth", verified=true},
+    }
+  },
+  {
+    source={
+      id=276134,
+      type="vendor",
+      faction="Horde",
+      zone="Dazar'alor",
+      worldmap="1165:4219:3529"
+    },
+    items={
+      {decorID=20878, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=269526, currency="50", currencytype=1560}, colors={"Dark Brown","Forest Green","Olive"}, budgetCost=1, size="Small", expansion="Battle for Azeroth", verified=true},
+      {decorID=20879, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=269527, currency="150", currencytype=1560}, colors={"Dark Brown","Forest Green","Olive"}, budgetCost=5, size="Large", expansion="Battle for Azeroth", verified=true},
+      {decorID=20880, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=269528, currency="150", currencytype=1560}, colors={"Dark Brown","Forest Green","Light Brown"}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=27611, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286392, currency="150", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28455, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286396, currency="25", currencytype=1560}, budgetCost=1, size="Small", expansion="Battle for Azeroth", verified=true},
+      {decorID=28459, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286390, currency="150", currencytype=1560}, budgetCost=5, size="Huge", expansion="Battle for Azeroth", verified=true},
+      {decorID=28460, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286388, currency="150", currencytype=1560}, budgetCost=5, size="Huge", expansion="Battle for Azeroth", verified=true},
+      {decorID=28461, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286377, currency="50", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28462, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286373, currency="50", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28500, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286394, currency="150", currencytype=1560}, budgetCost=5, size="Large", expansion="Battle for Azeroth", verified=true},
+      {decorID=28501, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286367, currency="50", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28502, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286379, currency="150", currencytype=1560}, budgetCost=1, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28503, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286369, currency="50", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28504, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286375, currency="150", currencytype=1560}, budgetCost=5, size="Huge", expansion="Battle for Azeroth", verified=true},
+      {decorID=28505, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286381, currency="150", currencytype=1560}, budgetCost=3, size="Medium", expansion="Battle for Azeroth", verified=true},
+      {decorID=28506, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286371, currency="150", currencytype=1560}, budgetCost=5, size="Large", expansion="Battle for Azeroth", verified=true},
+      {decorID=28507, source={type="vendor", name="Ayan'wu", zone="Dazar'alor", faction="Horde", worldmap="1165:4219:3529", itemID=286383, currency="150", currencytype=1560}, budgetCost=5, size="Huge", expansion="Battle for Azeroth", verified=true},
+    }
+  },
+
+  {
+    source={
+      id=103030,
+      type="vendor",
+      faction="Neutral",
+      zone="Zuldazar",
+      worldmap=""
+    },
+    items={
+      {decorID=837, source={type="vendor", itemID=245467, currency="150", currencytype=1560}, requirements={achievement={id=12869}}, colors={"Black","Dark Brown","Dark Gray"}, budgetCost=1, size="Small"},
+      {decorID=838, source={type="vendor", itemID=245463, currency="150", currencytype=1560}, requirements={achievement={id=12867}}, colors={"Dark Gray","Gray"}, budgetCost=1, size="Small"},
+      {decorID=862, source={type="vendor", itemID=245473, currency="300", currencytype=1560}, requirements={quest={id=51986}}, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=5, size="Large"},
+      {decorID=863, source={type="vendor", itemID=245465, currency="200", currencytype=1560}, requirements={quest={id=51984}}, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=1, size="Small"},
+      {decorID=864, source={type="vendor", itemID=245466, currency="200", currencytype=1560}, requirements={quest={id=51601}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=865, source={type="vendor", itemID=239606, currency="200", currencytype=1560}, requirements={quest={id=46931}}, colors={"Gray","Purple","Teal"}, budgetCost=3, size="Medium"},
+      {decorID=933, source={type="vendor", itemID=245483, currency="200", currencytype=1560}, requirements={achievement={id=12870}}, colors={"Black","Purple"}, budgetCost=3, size="Medium"},
+      {decorID=934, source={type="vendor", itemID=245469, currency="300", currencytype=1560}, requirements={quest={id=52122}}, colors={"Beige","Copper","Dark Gray"}, budgetCost=1, size="Small"},
+      {decorID=935, source={type="vendor", itemID=245475, currency="300", currencytype=1560}, requirements={quest={id=51985}}, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=5, size="Large"},
+      {decorID=936, source={type="vendor", itemID=245470, currency="300", currencytype=1560}, requirements={quest={id=52978}}, colors={"Amber","Dark Gray","Gray"}, budgetCost=1, size="Small"},
+      {decorID=941, source={type="vendor", itemID=245478, currency="200", currencytype=1560}, colors={"Dark Gray","Deep Red","Red"}, budgetCost=1, size="Small"},
+      {decorID=942, source={type="vendor", itemID=245479, currency="300", currencytype=1560}, requirements={reputation={name="The Honorbound", standing="Revered"}}, colors={"Dark Gray","Forest Green","Green"}, budgetCost=1, size="Small"},
+      {decorID=944, source={type="vendor", itemID=241062, currency="200", currencytype=1560}, requirements={achievement={id=12509}}, colors={"Dark Purple","Navy Blue","Royal Blue"}, budgetCost=3, size="Medium"},
+      {decorID=945, source={type="vendor", itemID=245480, currency="200", currencytype=1560}, requirements={reputation={name="The Honorbound", standing="Honored"}}, colors={"Bronze","Deep Red","Yellow"}, budgetCost=3, size="Medium"},
+      {decorID=946, source={type="vendor", itemID=245481, currency="300", currencytype=1560}, requirements={reputation={name="The Honorbound", standing="Revered"}}, colors={"Dark Brown","Gray","Green"}, budgetCost=3, size="Medium"},
+    }
+  },
 
   {
     source={
@@ -260,22 +330,6 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
       {decorID=28482, source={type="vendor", itemID=283335, currency="50", currencytype=1560}, budgetCost=1, size="Small"},
       {decorID=28483, source={type="vendor", itemID=283337, currency="50", currencytype=1560}, budgetCost=1, size="Small"},
       {decorID=28484, source={type="vendor", itemID=283295, currency="100", currencytype=1560}, budgetCost=1, size="Small"},
-    }
-  },
-
-  {
-    source={
-      id=239840,
-      type="vendor",
-      faction="Neutral",
-      zone="Zuldazar",
-      worldmap="862:5667:6070"
-    },
-    items={
---       {decorID=31700, source={type="vendor", itemID=287734, currency="60", currencytype=1166}, budgetCost=1, size="Small"}, -- HIDDENCATALOG
---       {decorID=31708, source={type="vendor", itemID=287720, currency="60", currencytype=1166}, budgetCost=5, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31709, source={type="vendor", itemID=287739, currency="60", currencytype=1166}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---       {decorID=31720, source={type="vendor", itemID=287736, currency="150", currencytype=1166}, budgetCost=3, size="Huge"}, -- HIDDENCATALOG
     }
   },
 

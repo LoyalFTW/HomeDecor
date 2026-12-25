@@ -29,6 +29,7 @@ NS.Data.Vendors["Midnight"]["VoidStorm"] = {
       {decorID=15584, source={type="vendor", itemID=264344, currency="250", currencytype=3316}, colors={"Navy Blue","Royal Blue","Tan"}, budgetCost=1, size="Small"},
       {decorID=15597, source={type="vendor", itemID=264351, currency="250", currencytype=3316}, colors={"Navy Blue","Royal Blue"}, budgetCost=5, size="Large"},
       {decorID=15769, source={type="vendor", itemID=264509, currency="150", currencytype=3316}, colors={"Dark Gray","Navy Blue","Royal Blue"}, budgetCost=3, size="Medium"},
+      {decorID=18800, source={type="vendor", itemID=267209, currency="250", currencytype=3316}, colors={"Light Purple","Navy Blue","Royal Blue"}, budgetCost=3, size="Medium"},
     }
   },
 

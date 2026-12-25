@@ -51,12 +51,6 @@ NS.Data.Shops["Midnight"]["QuelThalas"] = {
     {decorID=15547, source={type="shop", zone="Roofus charity pet (The Roofus Pack)", itemID=264275, name="Roofus charity pet (The Roofus Pack)"}, dyeable=true, colors={"Copper","Dark Gray","Deep Red"}, budgetCost=1, size="Medium"},
     {decorID=15548, source={type="shop", zone="Roofus charity pet (The Roofus Pack)", itemID=264276, name="Roofus charity pet (The Roofus Pack)"}, dyeable=true, colors={"Dark Gray","Deep Red","Tan"}, budgetCost=1, size="Medium"},
     {decorID=15549, source={type="shop", zone="Roofus charity pet (The Roofus Pack)", itemID=264277, name="Roofus charity pet (The Roofus Pack)"}, dyeable=true, colors={"Copper","Deep Red","Purple"}, budgetCost=1, size="Medium"},
-    {decorID=9270, source={type="shop", zone="Shop", itemID=253254, name="Shop"}, dyeable=true, colors={"Beige","Dark Brown","Dark Gray"}, budgetCost=5, size="Large"},
-    {decorID=9274, source={type="shop", zone="Shop", itemID=253290, name="Shop"}, dyeable=true, budgetCost=3, size="Medium"},
---     {decorID=26878, source={type="shop", zone="Shop", itemID=280523, name="Shop"}, dyeable=true, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---     {decorID=26879, source={type="shop", zone="Shop", itemID=280525, name="Shop"}, dyeable=true, budgetCost=3, size="Large"}, -- HIDDENCATALOG
---     {decorID=27046, source={type="shop", zone="Shop", itemID=280527, name="Shop"}, dyeable=true, budgetCost=5, size="Large"}, -- HIDDENCATALOG
-    {decorID=29999, source={type="shop", zone="Shop", itemID=285216, name="Shop"}, budgetCost=3, size="Small"},
     {decorID=14432, source={type="shop", zone="Small Starter Decor Pack", itemID=260727, name="Small Starter Decor Pack"}, colors={"Copper","Dark Gray","Royal Blue"}, budgetCost=1, size="Small"},
     {decorID=14433, source={type="shop", zone="Small Starter Decor Pack", itemID=260728, name="Small Starter Decor Pack"}, colors={"Brown","Deep Red"}, budgetCost=1, size="Small"},
     {decorID=7829, source={type="shop", zone="Spring Blossom Decor Pack", itemID=250797, name="Spring Blossom Decor Pack"}, colors={"Dark Gray","Gray","Tan"}, budgetCost=1, size="Small"},
@@ -106,47 +100,57 @@ NS.Data.Shops["Midnight"]["QuelThalas"] = {
 --     {decorID=24630, source={type="shop", zone="Unknown Promo/Shop item", itemID=274909, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
 --     {decorID=24753, source={type="shop", zone="Unknown Promo/Shop item", itemID=274988, name="Unknown Promo/Shop item"}, budgetCost=5, size="Huge"}, -- UNKNOWN PROMO/SHOP ITEM
 --     {decorID=24755, source={type="shop", zone="Unknown Promo/Shop item", itemID=274991, name="Unknown Promo/Shop item"}, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=26890, source={type="shop", zone="Unknown Promo/Shop item", itemID=281372, name="Unknown Promo/Shop item"}, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27913, source={type="shop", zone="Unknown Promo/Shop item", itemID=285120, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27914, source={type="shop", zone="Unknown Promo/Shop item", itemID=285109, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27915, source={type="shop", zone="Unknown Promo/Shop item", itemID=285138, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27975, source={type="shop", zone="Unknown Promo/Shop item", itemID=285118, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27976, source={type="shop", zone="Unknown Promo/Shop item", itemID=285116, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=27977, source={type="shop", zone="Unknown Promo/Shop item", itemID=285107, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=28403, source={type="shop", zone="Unknown Promo/Shop item", itemID=285126, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=28404, source={type="shop", zone="Unknown Promo/Shop item", itemID=285128, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=28718, source={type="shop", zone="Unknown Promo/Shop item", itemID=285105, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29099, source={type="shop", zone="Unknown Promo/Shop item", itemID=285122, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29100, source={type="shop", zone="Unknown Promo/Shop item", itemID=285136, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29506, source={type="shop", zone="Unknown Promo/Shop item", itemID=285114, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29507, source={type="shop", zone="Unknown Promo/Shop item", itemID=285124, name="Unknown Promo/Shop item"}, budgetCost=5, size="Huge"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29508, source={type="shop", zone="Unknown Promo/Shop item", itemID=285132, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29509, source={type="shop", zone="Unknown Promo/Shop item", itemID=285134, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29525, source={type="shop", zone="Unknown Promo/Shop item", itemID=285130, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
 --     {decorID=29820, source={type="shop", zone="Unknown Promo/Shop item", itemID=284278, name="Unknown Promo/Shop item"}, budgetCost=3, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29976, source={type="shop", zone="Unknown Promo/Shop item", itemID=285142, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29977, source={type="shop", zone="Unknown Promo/Shop item", itemID=285144, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=29978, source={type="shop", zone="Unknown Promo/Shop item", itemID=285140, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30791, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30792, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30793, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=3, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30794, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30834, source={type="shop", zone="Unknown Promo/Shop item", itemID=286002, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30835, source={type="shop", zone="Unknown Promo/Shop item", itemID=286004, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=30896, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31105, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31106, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31441, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31442, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31443, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31444, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31512, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31571, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31572, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31573, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31577, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31578, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31651, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
---     {decorID=31652, source={type="shop", zone="Unknown Promo/Shop item", name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=30791, source={type="shop", zone="Unknown Promo/Shop item", itemID=287120, name="Unknown Promo/Shop item"}, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=30792, source={type="shop", zone="Unknown Promo/Shop item", itemID=287122, name="Unknown Promo/Shop item"}, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=30793, source={type="shop", zone="Unknown Promo/Shop item", itemID=287124, name="Unknown Promo/Shop item"}, budgetCost=3, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=30794, source={type="shop", zone="Unknown Promo/Shop item", itemID=287110, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=30896, source={type="shop", zone="Unknown Promo/Shop item", itemID=287116, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31105, source={type="shop", zone="Unknown Promo/Shop item", itemID=287112, name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31106, source={type="shop", zone="Unknown Promo/Shop item", itemID=287100, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=1, size="Tiny"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31441, source={type="shop", zone="Unknown Promo/Shop item", itemID=287118, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31442, source={type="shop", zone="Unknown Promo/Shop item", itemID=287126, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31443, source={type="shop", zone="Unknown Promo/Shop item", itemID=287104, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31444, source={type="shop", zone="Unknown Promo/Shop item", itemID=287106, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=5, size="Small"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31512, source={type="shop", zone="Unknown Promo/Shop item", itemID=287128, name="Unknown Promo/Shop item"}, budgetCost=5, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31571, source={type="shop", zone="Unknown Promo/Shop item", itemID=287114, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31572, source={type="shop", zone="Unknown Promo/Shop item", itemID=287108, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31573, source={type="shop", zone="Unknown Promo/Shop item", itemID=287095, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31577, source={type="shop", zone="Unknown Promo/Shop item", itemID=287130, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31578, source={type="shop", zone="Unknown Promo/Shop item", itemID=287132, name="Unknown Promo/Shop item"}, dyeable=true, budgetCost=3, size="Large"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31651, source={type="shop", zone="Unknown Promo/Shop item", itemID=287426, name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+--     {decorID=31652, source={type="shop", zone="Unknown Promo/Shop item", itemID=287428, name="Unknown Promo/Shop item"}, budgetCost=1, size="Medium"}, -- UNKNOWN PROMO/SHOP ITEM
+    {decorID=9270, source={type="shop", zone="Shop", itemID=253254, name="Shop"}, dyeable=true, colors={"Beige","Dark Brown","Dark Gray"}, budgetCost=5, size="Large"},
+    {decorID=9274, source={type="shop", zone="Shop", itemID=253290, name="Shop"}, dyeable=true, budgetCost=3, size="Medium"},
+    {decorID=19688, source={type="shop", itemID=268337, name="Skyborne Heroic or Epic Pack", zone="World of Warcraft: Forever"}, colors={"Cyan","Dark Gray","Tan"}, budgetCost=5, size="Huge", verified=true},
+    {decorID=19689, source={type="shop", itemID=268338, name="Skyborne Heroic or Epic Pack", zone="World of Warcraft: Forever"}, colors={"Dark Gray","Gray","Royal Blue"}, budgetCost=1, size="Small", verified=true},
+    {decorID=19690, source={type="shop", itemID=268339, name="Skyborne Heroic or Epic Pack", zone="World of Warcraft: Forever"}, colors={"Blue","Dark Gray","Tan"}, budgetCost=5, size="Large", verified=true},
+    {decorID=19691, source={type="shop", itemID=268340, name="Skyborne Heroic or Epic Pack", zone="World of Warcraft: Forever"}, colors={"Dark Gray","Gray","Royal Blue"}, budgetCost=5, size="Large", verified=true},
+    {decorID=20166, source={type="shop", itemID=268722, name="Skyborne Heroic or Epic Pack", zone="World of Warcraft: Forever"}, colors={"Cyan","Dark Gray","Tan"}, budgetCost=1, size="Small", verified=true},
+    {decorID=26890, source={type="shop", itemID=281372, name="Blizzard Shop", zone="Blizzard Shop"}, budgetCost=5, size="Large", verified=true},
+    {decorID=27076, source={type="shop", itemID=280554, name="Warcraft III: Reforged", zone="Forsaken Kingdom"}, budgetCost=1, size="Small", verified=true},
+    {decorID=27077, source={type="shop", itemID=280556, name="Warcraft III: Reforged", zone="Forsaken Kingdom"}, budgetCost=1, size="Small", verified=true},
+    {decorID=27913, source={type="shop", itemID=285120, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=27914, source={type="shop", itemID=285109, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=27915, source={type="shop", itemID=285138, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=27975, source={type="shop", itemID=285118, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    {decorID=27976, source={type="shop", itemID=285116, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=27977, source={type="shop", itemID=285107, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Small", verified=true},
+    {decorID=28403, source={type="shop", itemID=285126, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    {decorID=28404, source={type="shop", itemID=285128, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Tiny", verified=true},
+    {decorID=28718, source={type="shop", itemID=285105, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=29099, source={type="shop", itemID=285122, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    {decorID=29100, source={type="shop", itemID=285136, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    {decorID=29506, source={type="shop", itemID=285114, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=29507, source={type="shop", itemID=285124, name="Grimtide", zone="Blizzard Shop"}, budgetCost=5, size="Huge", verified=true},
+    {decorID=29508, source={type="shop", itemID=285132, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Tiny", verified=true},
+    {decorID=29509, source={type="shop", itemID=285134, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Small", verified=true},
+    {decorID=29525, source={type="shop", itemID=285130, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=5, size="Large", verified=true},
+    {decorID=29976, source={type="shop", itemID=285142, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Tiny", verified=true},
+    {decorID=29977, source={type="shop", itemID=285144, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Tiny", verified=true},
+    {decorID=29978, source={type="shop", itemID=285140, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=1, size="Tiny", verified=true},
+    {decorID=29999, source={type="shop", itemID=285216, name="Dungeons & Dragons x World of Warcraft", zone="Promotion"}, budgetCost=3, size="Small", verified=true},
+    {decorID=30834, source={type="shop", itemID=286002, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+    {decorID=30835, source={type="shop", itemID=286004, name="Grimtide", zone="Blizzard Shop"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
 }
 

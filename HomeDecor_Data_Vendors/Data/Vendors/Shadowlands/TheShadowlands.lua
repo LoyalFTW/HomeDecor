@@ -150,7 +150,7 @@ NS.Data.Vendors["Shadowlands"]["TheShadowlands"] = {
       {decorID=28526, source={type="vendor", itemID=284516, currency="200", currencytype=1813}, budgetCost=3, size="Medium"},
       {decorID=28527, source={type="vendor", itemID=284508, currency="500", currencytype=1813}, budgetCost=1, size="Small"},
       {decorID=28528, source={type="vendor", itemID=284518, currency="200", currencytype=1813}, budgetCost=3, size="Medium"},
-      {decorID=28529, source={type="vendor", itemID=284524, currency="200", currencytype=1813}, budgetCost=3, size="Medium"},
+      {decorID=28529, source={type="vendor", itemID=284524, currency="200", currencytype=1813}, budgetCost=1, size="Medium"},
       {decorID=28536, source={type="vendor", itemID=284544, currency="200", currencytype=1813}, budgetCost=5, size="Huge"},
       {decorID=28553, source={type="vendor", itemID=284532, currency="200", currencytype=1813}, budgetCost=1, size="Small"},
       {decorID=28554, source={type="vendor", itemID=284530, currency="200", currencytype=1813}, budgetCost=1, size="Small"},
@@ -227,20 +227,59 @@ NS.Data.Vendors["Shadowlands"]["TheShadowlands"] = {
       {decorID=28563, source={type="vendor", itemID=282675, currency="500", currencytype=1813}, budgetCost=3, size="Large"},
     }
   },
-
   {
     source={
       id=156822,
       type="vendor",
       faction="Neutral",
       zone="Revendreth",
-      worldmap="1525:6120:6360"
+      worldmap="1525:6137:6381"
     },
     items={
-      {decorID=28341, source={type="vendor", itemID=284570, currency="300", currencytype=1813}, budgetCost=3, size="Large"},
-      {decorID=28343, source={type="vendor", itemID=284562, currency="300", currencytype=1813}, budgetCost=3, size="Medium"},
-      {decorID=28531, source={type="vendor", itemID=284558, currency="500", currencytype=1813}, budgetCost=5, size="Large"},
-      {decorID=28532, source={type="vendor", itemID=284560, currency="500", currencytype=1813}, budgetCost=5, size="Large"},
+      {decorID=28341, source={type="vendor", name="Mistress Mihaela", zone="Revendreth", faction="Neutral", worldmap="1525:6137:6381", itemID=284570, currency="300", currencytype=1813}, budgetCost=3, size="Large", verified=true},
+      {decorID=28343, source={type="vendor", name="Mistress Mihaela", zone="Revendreth", faction="Neutral", worldmap="1525:6137:6381", itemID=284562, currency="300", currencytype=1813}, budgetCost=3, size="Medium", verified=true},
+      {decorID=28531, source={type="vendor", name="Mistress Mihaela", zone="Revendreth", faction="Neutral", worldmap="1525:6137:6381", itemID=284558, currency="500", currencytype=1813}, budgetCost=5, size="Large", verified=true},
+      {decorID=28532, source={type="vendor", name="Mistress Mihaela", zone="Revendreth", faction="Neutral", worldmap="1525:6137:6381", itemID=284560, currency="500", currencytype=1813}, budgetCost=5, size="Large", verified=true},
+    }
+  },
+  {
+    source={
+      id=169524,
+      type="vendor",
+      faction="Neutral",
+      zone="Oribos",
+      worldmap="1670:6169:7193"
+    },
+    items={
+      {decorID=28110, source={type="vendor", name="Acquirer Ta'gosh", zone="Oribos", faction="Neutral", worldmap="1670:6169:7193", itemID=284216, currency="300", currencytype=1813}, budgetCost=1, size="Small", verified=true},
+    }
+  },
+  {
+    source={
+      id=173003,
+      type="vendor",
+      faction="Neutral",
+      zone="Maldraxxus",
+      worldmap="1536:5076:5332"
+    },
+    items={
+      {decorID=28546, source={type="vendor", name="Nalcorn Talsen", zone="Maldraxxus", faction="Neutral", worldmap="1536:5076:5332", itemID=284506, currency="300", currencytype=1813}, budgetCost=3, size="Medium", verified=true},
+      {decorID=28559, source={type="vendor", name="Nalcorn Talsen", zone="Maldraxxus", faction="Neutral", worldmap="1536:5076:5332", itemID=284498, currency="300", currencytype=1813}, budgetCost=5, size="Large", verified=true},
+    }
+  },
+  {
+    source={
+      id=252687,
+      type="vendor",
+      faction="Neutral",
+      zone="Oribos",
+      worldmap="1670:5624:6413"
+    },
+    items={
+      {decorID=31701, source={type="vendor", name="Collector Ta'steld", zone="Oribos", faction="Neutral", worldmap="1670:5624:6413", itemID=287741, currency="150", currencytype=1166}, note="Shadowlands Timewalking", budgetCost=5, size="Large", verified=true},
+      {decorID=31710, source={type="vendor", name="Collector Ta'steld", zone="Oribos", faction="Neutral", worldmap="1670:5624:6413", itemID=287743, currency="150", currencytype=1166}, note="Shadowlands Timewalking", budgetCost=5, size="Huge", verified=true},
+      {decorID=31711, source={type="vendor", name="Collector Ta'steld", zone="Oribos", faction="Neutral", worldmap="1670:5624:6413", itemID=287745, currency="60", currencytype=1166}, note="Shadowlands Timewalking", budgetCost=3, size="Medium", verified=true},
+      {decorID=31712, source={type="vendor", name="Collector Ta'steld", zone="Oribos", faction="Neutral", worldmap="1670:5624:6413", itemID=287747, currency="60", currencytype=1166}, note="Shadowlands Timewalking", budgetCost=5, size="Large", verified=true},
     }
   },
 
@@ -260,49 +299,6 @@ NS.Data.Vendors["Shadowlands"]["TheShadowlands"] = {
       {decorID=28565, source={type="vendor", itemID=283275, currency="200", currencytype=1813}, budgetCost=1, size="Medium"},
       {decorID=28570, source={type="vendor", itemID=283283, currency="500", currencytype=1813}, budgetCost=5, size="Large"},
       {decorID=28634, source={type="vendor", itemID=283271, currency="200", currencytype=1813}, budgetCost=1, size="Small"},
-    }
-  },
-
-  {
-    source={
-      id=169524,
-      type="vendor",
-      faction="Neutral",
-      zone="Revendreth",
-      worldmap="1525:6140:7080"
-    },
-    items={
-      {decorID=28110, source={type="vendor", itemID=284216, currency="300", currencytype=1813}, budgetCost=1, size="Small"},
-    }
-  },
-
-  {
-    source={
-      id=173003,
-      type="vendor",
-      faction="Neutral",
-      zone="Maldraxxus",
-      worldmap="1536:5060:5320"
-    },
-    items={
-      {decorID=28546, source={type="vendor", itemID=284506, currency="300", currencytype=1813}, budgetCost=3, size="Medium"},
-      {decorID=28559, source={type="vendor", itemID=284498, currency="300", currencytype=1813}, budgetCost=5, size="Large"},
-    }
-  },
-
-  {
-    source={
-      id=252687,
-      type="vendor",
-      faction="Neutral",
-      zone="Oribos",
-      worldmap="1550:4686:5116"
-    },
-    items={
---       {decorID=31701, source={type="vendor", itemID=287741}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
---       {decorID=31710, source={type="vendor", itemID=287743}, budgetCost=5, size="Huge"}, -- HIDDENCATALOG
---       {decorID=31711, source={type="vendor", itemID=287745}, budgetCost=3, size="Medium"}, -- HIDDENCATALOG
---       {decorID=31712, source={type="vendor", itemID=287747}, budgetCost=5, size="Large"}, -- HIDDENCATALOG
     }
   },
 

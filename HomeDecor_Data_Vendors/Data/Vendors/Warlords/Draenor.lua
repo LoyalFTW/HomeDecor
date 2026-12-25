@@ -28,13 +28,13 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       worldmap="582:3850:3140"
     },
     items={
-      {decorID=4403, source={type="vendor", itemID=248334, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=36404}}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
-      {decorID=4404, source={type="vendor", itemID=248335, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=36202}}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
-      {decorID=4485, source={type="vendor", itemID=248660, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=34192}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
-      {decorID=4486, source={type="vendor", itemID=248661, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Large"},
-      {decorID=4816, source={type="vendor", itemID=248799, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=34586}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4403, source={type="vendor", itemID=248334, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36404}}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
+      {decorID=4404, source={type="vendor", itemID=248335, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=36202}}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4485, source={type="vendor", itemID=248660, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34192}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=4486, source={type="vendor", itemID=248661, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Large"},
+      {decorID=4816, source={type="vendor", itemID=248799, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=34586}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
       {decorID=4818, source={type="vendor", itemID=248800, currency="1500", currencytype=824}, requirements={quest={id=36615}}, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"},
-      {decorID=4844, source={type="vendor", itemID=248810, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=35176}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
+      {decorID=4844, source={type="vendor", itemID=248810, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=35176}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -47,12 +47,12 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       worldmap="590:4380:4740"
     },
     items={
-      {decorID=1318, source={type="vendor", itemID=245438, costs={{currency="2400000", currencytype="money"},{currency="500", currencytype=824}}}, colors={"Dark Brown","Tan"}, budgetCost=3, size="Medium"},
-      {decorID=1353, source={type="vendor", itemID=245443, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=34586}}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=1318, source={type="vendor", itemID=245438, costs={{currency="2400000", currencytype="money"},{currency="500", currencytype=824},{currency="3000000", currencytype="money"}}}, colors={"Dark Brown","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=1353, source={type="vendor", itemID=245443, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34586}}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
       {decorID=1407, source={type="vendor", itemID=244315, currency="1500", currencytype=824}, requirements={quest={id=36614}}, colors={"Dark Brown","Dark Gray","Olive"}, budgetCost=3, size="Large"},
-      {decorID=1408, source={type="vendor", itemID=244316, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=34192}}, colors={"Copper","Dark Brown"}, budgetCost=3, size="Medium"},
-      {decorID=1412, source={type="vendor", itemID=244320, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, colors={"Dark Gray","Navy Blue","Silver"}, budgetCost=1, size="Tiny"},
-      {decorID=1443, source={type="vendor", itemID=244653, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=1408, source={type="vendor", itemID=244316, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34192}}, colors={"Copper","Dark Brown"}, budgetCost=3, size="Medium"},
+      {decorID=1412, source={type="vendor", itemID=244320, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, colors={"Dark Gray","Navy Blue","Silver"}, budgetCost=1, size="Tiny"},
+      {decorID=1443, source={type="vendor", itemID=244653, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
     }
   },
 
@@ -145,7 +145,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       {decorID=928, source={type="vendor", itemID=245425, costs={{currency="3000000", currencytype="money"},{currency="500", currencytype=823}}}, requirements={quest={id=35396}}, colors={"Dark Purple","Magenta","Purple"}, budgetCost=1, size="Small"},
       {decorID=8177, source={type="vendor", itemID=251330, costs={{currency="1000000", currencytype="money"},{currency="300", currencytype=823}}}, requirements={quest={id=34792}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Medium"},
       {decorID=8186, source={type="vendor", itemID=251477, costs={{currency="5000000", currencytype="money"},{currency="1000", currencytype=824}}}, requirements={quest={id=36169}}, colors={"Dark Brown","Tan"}, budgetCost=5, size="Large"},
-      {decorID=8187, source={type="vendor", itemID=251478}, requirements={quest={id=35196}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Large"},
+      {decorID=8187, source={type="vendor", itemID=251478, costs={{currency="5000000", currencytype="money"},{currency="1000", currencytype=823}}}, requirements={quest={id=35196}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Large"},
       {decorID=8239, source={type="vendor", itemID=251548, costs={{currency="3000000", currencytype="money"},{currency="500", currencytype=823}}}, requirements={quest={id=34792}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Medium"},
       {decorID=8240, source={type="vendor", itemID=251549, currency="2000", currencytype=824}, requirements={quest={id=37322}}, colors={"Dark Brown","Dark Purple","Purple"}, budgetCost=5, size="Large"},
       {decorID=8772, source={type="vendor", itemID=251640, costs={{currency="5000000", currencytype="money"},{currency="1000", currencytype=823}}}, requirements={quest={id=34099}}, colors={"Dark Brown","Gray","Red"}, budgetCost=3, size="Medium"},
@@ -221,11 +221,11 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       worldmap="542:4670:4496"
     },
     items={
-      {decorID=12200, source={type="vendor", itemID=258740, currency="80000", currencytype="money"}, requirements={achievement={id=9415}}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Medium"},
-      {decorID=12201, source={type="vendor", itemID=258741, currency="80000", currencytype="money"}, requirements={quest={id=35671}}, colors={"Dark Brown","Light Brown","Purple"}, budgetCost=1, size="Tiny"},
-      {decorID=12205, source={type="vendor", itemID=258745, currency="80000", currencytype="money"}, requirements={quest={id=35704}}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
-      {decorID=12208, source={type="vendor", itemID=258748, currency="80000", currencytype="money"}, requirements={quest={id=35273}}, colors={"Bronze","Copper","Dark Brown"}, budgetCost=5, size="Large"},
-      {decorID=12209, source={type="vendor", itemID=258749, currency="80000", currencytype="money"}, requirements={quest={id=35896}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
+      {decorID=12200, source={type="vendor", itemID=258740, currency="100000", currencytype="money"}, requirements={achievement={id=9415}}, colors={"Copper","Dark Brown","Gold"}, budgetCost=1, size="Medium"},
+      {decorID=12201, source={type="vendor", itemID=258741, costs={{currency="4000000", currencytype="money"},{currency="800", currencytype=823}}}, requirements={quest={id=35671}}, colors={"Dark Brown","Light Brown","Purple"}, budgetCost=1, size="Tiny"},
+      {decorID=12205, source={type="vendor", itemID=258745, costs={{currency="7500000", currencytype="money"},{currency="1500", currencytype=823}}}, requirements={quest={id=35704}}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=12208, source={type="vendor", itemID=258748, costs={{currency="10000000", currencytype="money"},{currency="2000", currencytype=823}}}, requirements={quest={id=35273}}, colors={"Bronze","Copper","Dark Brown"}, budgetCost=5, size="Large"},
+      {decorID=12209, source={type="vendor", itemID=258749, costs={{currency="6000000", currencytype="money"},{currency="1200", currencytype=823}}}, requirements={quest={id=35896}}, colors={"Copper","Dark Brown","Dark Purple"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -251,13 +251,13 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       worldmap="582:3773:3589"
     },
     items={
-      {decorID=126, source={type="vendor", itemID=245275}, colors={"Dark Gray","Light Purple","Tan"}, budgetCost=1, size="Tiny"},
-      {decorID=4403, source={type="vendor", itemID=248334, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=36404}}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
-      {decorID=4404, source={type="vendor", itemID=248335, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=36202}}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
-      {decorID=4485, source={type="vendor", itemID=248660, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=34192}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
-      {decorID=4486, source={type="vendor", itemID=248661, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Large"},
-      {decorID=4816, source={type="vendor", itemID=248799, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=34586}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
-      {decorID=4844, source={type="vendor", itemID=248810, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824}}}, requirements={quest={id=35176}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
+      {decorID=126, source={type="vendor", itemID=245275, costs={{currency="500000", currencytype="money"},{currency="100", currencytype=824}}}, colors={"Dark Gray","Light Purple","Tan"}, budgetCost=1, size="Tiny"},
+      {decorID=4403, source={type="vendor", itemID=248334, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36404}}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
+      {decorID=4404, source={type="vendor", itemID=248335, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=36202}}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4485, source={type="vendor", itemID=248660, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34192}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=4486, source={type="vendor", itemID=248661, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Large"},
+      {decorID=4816, source={type="vendor", itemID=248799, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=34586}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4844, source={type="vendor", itemID=248810, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=35176}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
     }
   },
 
@@ -270,7 +270,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       worldmap="535:7041:5754"
     },
     items={
-      {decorID=12202, source={type="vendor", itemID=258742, currency="100000", currencytype="money"}, requirements={quest={id=33582}}, colors={"Dark Gray","Tan"}, budgetCost=1, size="Tiny"},
+      {decorID=12202, source={type="vendor", itemID=258742, currency="500000", currencytype="money"}, requirements={quest={id=33582}}, colors={"Dark Gray","Tan"}, budgetCost=1, size="Tiny"},
     }
   },
 
@@ -325,6 +325,95 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
       {decorID=28338, source={type="vendor", itemID=284130, costs={{currency="2000000", currencytype="money"},{currency="200", currencytype=824}}}, budgetCost=3, size="Medium"},
       {decorID=28450, source={type="vendor", itemID=284132, costs={{currency="4000000", currencytype="money"},{currency="400", currencytype=824}}}, budgetCost=5, size="Huge"},
       {decorID=28693, source={type="vendor", itemID=284134, costs={{currency="2000000", currencytype="money"},{currency="200", currencytype=824}}}, budgetCost=1, size="Small"},
+    }
+  },
+  {
+    source={
+      id=76198,
+      type="vendor",
+      faction="Neutral",
+      zone="Shadowmoon Valley",
+      worldmap="539:4570:2650"
+    },
+    items={
+      {decorID=27218, source={type="vendor", name="Mokarg", zone="Shadowmoon Valley", faction="Neutral", worldmap="539:4570:2650", itemID=285069, costs={{currency="2000000", currencytype="money"},{currency="150", currencytype=824}}}, budgetCost=1, size="Large", expansion="Burning Crusade", verified=true},
+      {decorID=28342, source={type="vendor", name="Mokarg", zone="Shadowmoon Valley", faction="Neutral", worldmap="539:4570:2650", itemID=285067, costs={{currency="2000000", currencytype="money"},{currency="150", currencytype=824}}}, budgetCost=1, size="Large", expansion="Burning Crusade", verified=true},
+    }
+  },
+  {
+    source={
+      id=77354,
+      type="vendor",
+      faction="Alliance",
+      zone="Lunarfall",
+      worldmap="582:4620:5940"
+    },
+    items={
+      {decorID=28449, source={type="vendor", name="Ayada the White", zone="Lunarfall", faction="Alliance", worldmap="582:4620:5940", itemID=284602, costs={{currency="3", currencytype="item", itemID=119293}}}, budgetCost=3, size="Medium", expansion="Warlords of Draenor", verified=true},
+      {decorID=28630, source={type="vendor", name="Ayada the White", zone="Lunarfall", faction="Alliance", worldmap="582:4620:5940", itemID=285174, costs={{currency="3", currencytype="item", itemID=119293}}}, budgetCost=3, size="Medium", expansion="Warlords of Draenor", verified=true},
+    }
+  },
+  {
+    source={
+      id=88126,
+      type="vendor",
+      faction="Alliance",
+      zone="Lunarfall (Alliance Garrison)",
+      worldmap="582:2960:1620"
+    },
+    items={
+      {decorID=9424, source={type="vendor", name="Maybell Maclure-Stonefield", zone="Lunarfall (Alliance Garrison)", faction="Alliance", worldmap="582:2960:1620", itemID=253527, costs={{currency="3000000", currencytype="money"},{currency="250", currencytype=824}}}, requirements={quest={id=114}}, colors={"Dark Brown","Dark Gray"}, budgetCost=5, size="Large", expansion="Warlords of Draenor", verified=true},
+    }
+  },
+
+  {
+    source={
+      id=87300,
+      type="vendor",
+      faction="Neutral",
+      zone="Frostwall",
+      worldmap=""
+    },
+    items={
+      {decorID=751, source={type="vendor", itemID=239162, costs={{currency="500000", currencytype="money"},{currency="100", currencytype=824}}}, colors={"Dark Brown","Olive"}, budgetCost=1, size="Tiny"},
+    }
+  },
+
+  {
+    source={
+      id=108705,
+      type="vendor",
+      faction="Neutral",
+      zone="Lunarfall",
+      worldmap=""
+    },
+    items={
+      {decorID=126, source={type="vendor", itemID=245275, costs={{currency="500000", currencytype="money"},{currency="100", currencytype=824}}}, colors={"Dark Gray","Light Purple","Tan"}, budgetCost=1, size="Tiny"},
+      {decorID=4403, source={type="vendor", itemID=248334, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36404}}, colors={"Dark Brown","Dark Gray"}, budgetCost=1, size="Medium"},
+      {decorID=4404, source={type="vendor", itemID=248335, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=36202}}, colors={"Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4485, source={type="vendor", itemID=248660, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34192}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
+      {decorID=4486, source={type="vendor", itemID=248661, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Olive"}, budgetCost=3, size="Large"},
+      {decorID=4816, source={type="vendor", itemID=248799, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=34586}}, colors={"Copper","Dark Brown"}, budgetCost=1, size="Small"},
+      {decorID=4818, source={type="vendor", itemID=248800, currency="1500", currencytype=824}, requirements={quest={id=36615}}, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=4844, source={type="vendor", itemID=248810, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, requirements={quest={id=35176}}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
+    }
+  },
+
+  {
+    source={
+      id=114106,
+      type="vendor",
+      faction="Neutral",
+      zone="Frostwall",
+      worldmap=""
+    },
+    items={
+      {decorID=1318, source={type="vendor", itemID=245438, costs={{currency="2400000", currencytype="money"},{currency="500", currencytype=824},{currency="3000000", currencytype="money"}}}, colors={"Dark Brown","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=1353, source={type="vendor", itemID=245443, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34586}}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
+      {decorID=1407, source={type="vendor", itemID=244315, currency="1500", currencytype=824}, requirements={quest={id=36614}}, colors={"Dark Brown","Dark Gray","Olive"}, budgetCost=3, size="Large"},
+      {decorID=1408, source={type="vendor", itemID=244316, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=34192}}, colors={"Copper","Dark Brown"}, budgetCost=3, size="Medium"},
+      {decorID=1412, source={type="vendor", itemID=244320, costs={{currency="400000", currencytype="money"},{currency="100", currencytype=824},{currency="500000", currencytype="money"}}}, colors={"Dark Gray","Navy Blue","Silver"}, budgetCost=1, size="Tiny"},
+      {decorID=1443, source={type="vendor", itemID=244653, costs={{currency="1600000", currencytype="money"},{currency="300", currencytype=824},{currency="2000000", currencytype="money"}}}, requirements={quest={id=36592}}, colors={"Dark Brown","Dark Gray"}, budgetCost=3, size="Medium"},
     }
   },
 

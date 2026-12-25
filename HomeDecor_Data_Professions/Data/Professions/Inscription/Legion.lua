@@ -6,6 +6,7 @@ NS.Data.Professions = NS.Data.Professions or {}
 NS.Data.Professions["Inscription"] = NS.Data.Professions["Inscription"] or {}
 
 NS.Data.Professions["Inscription"]["Legion"] = {
+  {decorID=27219, source={type="profession", skillID=1317428, itemID=284644}, decorType="Wall Hangings", budgetCost=5, size="Large", verified=true},
   {decorID=1219, decorType="Storage", source={type="profession", skillID=1260737, itemID=245396}, colors={"Light Purple","Navy Blue","Royal Blue"}, budgetCost=3, size="Medium"},
   {decorID=1308, decorType="Storage", source={type="profession", skillID=1260704, itemID=245459}, colors={"Copper","Dark Brown","Deep Red"}, budgetCost=1, size="Medium"},
   {decorID=4030, decorType="Tables and Desks", source={type="profession", skillID=1260711, itemID=247916}, colors={"Gray","Navy Blue","Teal"}, budgetCost=3, size="Large"},

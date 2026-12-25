@@ -15,9 +15,9 @@ NS.Data.Professions["Enchanting"]["Midnight"] = {
   {decorID=14598, decorType="Utility", source={type="profession", skillID=1246903, itemID=262468}, colors={"Light Purple","Navy Blue","Royal Blue"}, budgetCost=5, size="Medium"},
   {decorID=14600, decorType="Ornamental", source={type="profession", skillID=1246907, itemID=262470}, colors={"Dark Brown","Tan"}, budgetCost=1, size="Small"},
   {decorID=14616, decorType="Ornamental", source={type="profession", skillID=1246908, itemID=262590}, colors={"Light Brown","Red","Tan"}, budgetCost=3, size="Medium"},
-  {decorID=19229, decorType="Ornamental", source={type="profession", skillID=1281342, itemID=268038}, colors={"Blue","Dark Brown","Gold"}, budgetCost=3, size="Small"},
-  {decorID=19231, decorType="Ornamental", source={type="profession", skillID=1281348, itemID=268039}, colors={"Black","Cyan","Olive"}, budgetCost=3, size="Small"},
-  {decorID=19234, decorType="Ornamental", source={type="profession", skillID=1281349, itemID=268041}, colors={"Blue","Dark Brown","Tan"}, budgetCost=3, size="Small"},
+  {decorID=19229, decorType="Uncategorized", source={type="profession", skillID=1281342, itemID=268038}, colors={"Blue","Dark Brown","Gold"}, budgetCost=3, size="Small"},
+  {decorID=19231, decorType="Uncategorized", source={type="profession", skillID=1281348, itemID=268039}, colors={"Black","Cyan","Olive"}, budgetCost=3, size="Small"},
+  {decorID=19234, decorType="Uncategorized", source={type="profession", skillID=1281349, itemID=268041}, colors={"Blue","Dark Brown","Tan"}, budgetCost=3, size="Small"},
   {decorID=26379, decorType="Wall Hangings", source={type="profession", skillID=1296498, itemID=279332}, budgetCost=3, size="Medium"},
   {decorID=26496, decorType="Ornamental", source={type="profession", skillID=1296500, itemID=279335}, budgetCost=5, size="Large"},
 }
