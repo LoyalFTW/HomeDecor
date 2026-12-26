@@ -286,26 +286,20 @@ local function OptionDropdown(panel, label, y, width, entries, read, write)
   local text = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
   text:SetPoint("TOPLEFT", 32, y)
   text:SetText(label)
-  local dropdown = CreateFrame("Frame", nil, panel, "UIDropDownMenuTemplate")
-  dropdown:SetPoint("LEFT", text, "RIGHT", 0, -3)
-  _G.UIDropDownMenu_SetWidth(dropdown, width or 120)
-  _G.UIDropDownMenu_Initialize(dropdown, function()
-    local current = read()
-    for _, entry in ipairs(entries) do
-      local info = _G.UIDropDownMenu_CreateInfo()
-      info.text = entry.label
-      info.value = entry.value
-      info.checked = current == entry.value
-      info.func = function() write(entry.value) dropdown:Sync() end
-      _G.UIDropDownMenu_AddButton(info)
-    end
+  local dropdown = NS.UI.Controls:CreateButton(panel, entries[1].label, width or 120, 24)
+  dropdown:SetPoint("LEFT", text, "RIGHT", 12, 0)
+  dropdown:SetScript("OnClick", function(self)
+    NS.UI.Dropdown:Show(self, entries, read(), function(value)
+      write(value)
+      self:Sync()
+    end)
   end)
   dropdown.Sync = function(self)
     local current = read()
     for _, entry in ipairs(entries) do
-      if entry.value == current then _G.UIDropDownMenu_SetText(self, entry.label) return end
+      if entry.value == current then self:SetText(entry.label) return end
     end
-    _G.UIDropDownMenu_SetText(self, entries[1].label)
+    self:SetText(entries[1].label)
   end
   return dropdown
 end
@@ -332,6 +326,7 @@ local function OptionSlider(panel, label, y, minimum, maximum, step, read, write
   slider.Sync = function(self)
     self.syncing = true
     self:SetValue(read())
+    self.value:SetText(string.format("%.1fx", self:GetValue()))
     self.syncing = nil
   end
   return slider
@@ -453,10 +448,11 @@ function AddonSettings:EnsureOptions()
     OptionDropdown(badgePanel, "Corner", -198, 145, { { label = "Top left", value = "left" }, { label = "Top right", value = "right" } }, function() return Value("decorBadgeSide", "right") end, function(value) UpdateBadge("decorBadgeSide", value) end),
     OptionSlider(badgePanel, "Badge size", -256, 0.6, 1.4, 0.1, function() return tonumber(Value("decorBadgeSize", 1)) or 1 end, function(value) UpdateBadge("decorBadgeSize", value) end),
   }
-  badgePanel:HookScript("OnShow", function()
+  local function SyncBadges()
     for _, control in ipairs(badgeControls) do control:Sync() end
     badges:Preview(sample, preview)
-  end)
+  end
+  badgePanel:HookScript("OnShow", function() C_Timer.After(0, SyncBadges) end)
   RegisterPanel(badgePanel, rootCategory)
   self.optionsPanel = panel
 
@@ -537,6 +533,7 @@ function AddonSettings:EnsureOptions()
   RegisterPanel(editor, rootCategory)
   self.editorPanel = editor
   SyncMain()
+  SyncBadges()
   SyncVendor()
   SyncGather()
   SyncEditor()
