@@ -162,8 +162,9 @@ function Lists:Create(name)
   return store.entries[id], id
 end
 
-function Lists:Rename(name)
-  local entry = self:GetActive()
+function Lists:Rename(name, id)
+  local entry
+  if id then entry = self:Get(id) else entry = self:GetActive() end
   if not entry then return false end
   name = tostring(name or ""):gsub("^%s+", ""):gsub("%s+$", "")
   if name == "" then return false end
@@ -173,15 +174,20 @@ function Lists:Rename(name)
 end
 
 function Lists:DeleteActive()
+  local _, id = self:GetActive()
+  return self:Delete(id)
+end
+
+function Lists:Delete(id)
   local store, profile = self:GetStore()
-  local entry, id = self:GetActive()
-  if not store or not id then return false end
+  local entry = store and store.entries[id]
+  if not entry then return false end
   store.entries[id] = nil
   for index = #store.order, 1, -1 do
     if store.order[index] == id then table.remove(store.order, index) end
   end
-  profile.ui.activeListID = store.order[1]
-  if entry then self:ReconcileTracking(entry.keys) end
+  if profile.ui.activeListID == id then profile.ui.activeListID = store.order[1] end
+  self:ReconcileTracking(entry.keys)
   self:Touch()
   return true
 end

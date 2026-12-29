@@ -3,7 +3,7 @@ local _, NS = ...
 local ShoppingBuyQueue = { running = false, purchased = 0, total = 0, generation = 0 }
 NS.Systems.ShoppingBuyQueue = ShoppingBuyQueue
 
-local MAX_PURCHASES = 500
+ShoppingBuyQueue.MAX_PURCHASES = 500
 
 local function BagCount(itemID)
   if not itemID or not _G.C_Item or not _G.C_Item.GetItemCount then return 0 end
@@ -145,7 +145,7 @@ function ShoppingBuyQueue:Start(rows, listID)
         total.amount = total.amount + amount
       end
       for _ = 1, quantity do
-        if #units >= MAX_PURCHASES then return false, "Buy All is limited to 500 items at a time." end
+        if #units >= self.MAX_PURCHASES then return false, "Buy All is limited to 500 items at a time." end
         units[#units + 1] = { index = tonumber(row.index), itemID = tonumber(row.itemID), record = row.record }
       end
     end

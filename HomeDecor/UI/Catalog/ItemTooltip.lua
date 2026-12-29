@@ -57,6 +57,9 @@ function ItemTooltip:Show(owner, record, mode)
     tooltip:AddLine("Left-click: Details / Preview", 0.65, 0.8, 1)
     tooltip:AddLine(sourceCount > 1 and ("Right-click: Choose " .. sourceLabel:lower()) or "Right-click: Open map", 0.65, 0.8, 1)
     tooltip:AddLine("Shift-click: Add to list", 0.65, 0.8, 1)
+  elseif mode == "vendorGrid" then
+    tooltip:AddLine(NS.LT("Click to select. Click again to preview."), 0.65, 0.8, 1)
+    tooltip:AddLine(NS.LT("Right-click: Map waypoint"), 0.65, 0.8, 1)
   elseif mode == "pricing" then
     tooltip:AddLine("Click: Preview decor", 0.65, 0.8, 1)
   else
