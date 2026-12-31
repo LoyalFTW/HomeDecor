@@ -207,7 +207,7 @@ local function LoadViewerModel(frame, record)
   local info = record and record.decorID and NS.Systems.Housing:GetEntry(record)
   if not info or not info.asset then
     frame.largeIcon:Show()
-    frame.fallback:SetText("A 3D preview is not available for this item.")
+    frame.fallback:SetText(NS.LT("A 3D preview is not available for this item."))
     frame.fallback:Show()
     return false
   end
@@ -216,21 +216,67 @@ local function LoadViewerModel(frame, record)
   local actor = frame.scene.GetActorByTag and frame.scene:GetActorByTag("decor")
   if not transitioned or not actor then
     frame.largeIcon:Show()
-    frame.fallback:SetText("A 3D preview is not available for this item.")
+    frame.fallback:SetText(NS.LT("A 3D preview is not available for this item."))
     frame.fallback:Show()
     return false
   end
   pcall(actor.SetPreferModelCollisionBounds, actor, true)
-  local modeled = pcall(actor.SetModelByFileID, actor, info.asset)
-  if not modeled then
+  local modeled, result = pcall(actor.SetModelByFileID, actor, info.asset)
+  if not modeled or result == false then
     frame.largeIcon:Show()
-    frame.fallback:SetText("A 3D preview is not available for this item.")
+    frame.fallback:SetText(NS.LT("A 3D preview is not available for this item."))
     frame.fallback:Show()
     return false
   end
   frame.scene:Show()
   if frame.sceneControls then frame.sceneControls:Show() end
   return true
+end
+
+function Inspector:ShowCompactPreview(parent, record, onClose)
+  local frame = parent.compactPreview
+  local controls = NS.UI.Controls
+  if not frame then
+    frame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    frame:SetSize(222, 240)
+    frame:SetClampedToScreen(true)
+    frame:EnableMouse(true)
+    controls:Backdrop(frame, controls.colors.background, controls.colors.border)
+    local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    title:SetPoint("TOPLEFT", 10, -10)
+    title:SetText(NS.LT("Item Preview"))
+    controls:TextColor(title, "accent")
+    local close = controls:CreateCloseButton(frame, onClose, 22, 22)
+    close:SetPoint("TOPRIGHT", -6, -5)
+    frame.modelHost = CreateFrame("Frame", nil, frame, "BackdropTemplate")
+    frame.modelHost:SetPoint("TOPLEFT", 7, -33)
+    frame.modelHost:SetPoint("BOTTOMRIGHT", -7, 35)
+    frame.modelHost:SetClipsChildren(true)
+    controls:Backdrop(frame.modelHost, controls.colors.panel, controls.colors.border)
+    frame.scene = CreateFrame("ModelScene", nil, frame.modelHost, "PanningModelSceneMixinTemplate")
+    frame.scene:SetPoint("TOPLEFT", 3, -3)
+    frame.scene:SetPoint("BOTTOMRIGHT", -3, 3)
+    frame.largeIcon = frame.modelHost:CreateTexture(nil, "ARTWORK")
+    frame.largeIcon:SetSize(68, 68)
+    frame.largeIcon:SetPoint("CENTER", 0, 10)
+    frame.fallback = frame.modelHost:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    frame.fallback:SetPoint("TOP", frame.largeIcon, "BOTTOM", 0, -10)
+    frame.fallback:SetWidth(174)
+    frame.fallback:SetWordWrap(true)
+    controls:TextColor(frame.fallback, "muted")
+    frame.name = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    frame.name:SetPoint("TOPLEFT", frame.modelHost, "BOTTOMLEFT", 3, -3)
+    frame.name:SetPoint("BOTTOMRIGHT", -10, 5)
+    frame.name:SetMaxLines(2)
+    frame:SetScript("OnHide", function() ClearViewerModel(frame) end)
+    parent.compactPreview = frame
+  end
+  local name, icon = NS.Systems.Housing:GetDisplay(record)
+  frame.name:SetText(name or record.title)
+  frame.largeIcon:SetTexture(icon or record.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
+  frame:Show()
+  LoadViewerModel(frame, record)
+  return frame
 end
 
 function Inspector:CreateItemViewer()

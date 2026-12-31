@@ -45,6 +45,9 @@ local requirements = { "All", "Quest", "Achievement", "Reputation" }
 local dyeability = { "All", "Dyeable", "Not Dyeable" }
 local views = { "grid", "list", "text" }
 local optionCache = {}
+QueryState.lookFields = { "material", "palette", "shape", "style", "motif", "mood", "finish", "glow", "culture", "place" }
+local lookFields = {}
+for _, field in ipairs(QueryState.lookFields) do lookFields[field] = true end
 
 local expansionAliases = {
   vanilla = "Classic", classic = "Classic", jewelcrafting = "Classic", leatherworking = "Classic", tailoring = "Classic",
@@ -82,8 +85,13 @@ local function OptionValue(option)
   return type(option) == "table" and option.value or option
 end
 
-local function DynamicOptions(field, allLabel)
+local function DynamicOptions(field, allLabel, looks)
   local values, seen = { { value = "All", label = allLabel } }, {}
+  local function AddOption(value)
+    if type(value) ~= "string" or value == "" or value == "All" or seen[value] then return end
+    seen[value] = true
+    values[#values + 1] = { value = value, label = value }
+  end
   local profile = NS.Systems.Database:GetProfile()
   local category = profile and ((profile.filters and profile.filters.category) or (profile.ui and profile.ui.category))
   local expansion = profile and profile.filters and profile.filters.expansion
@@ -91,14 +99,20 @@ local function DynamicOptions(field, allLabel)
     local categoryMatch = field ~= "subcategory" or not category or category == "All" or record.category == category
     local expansionMatch = field ~= "zone" or not expansion or NormalizeExpansion(record.expansion) == NormalizeExpansion(expansion)
     if categoryMatch and expansionMatch then
-      local value = record[field]
+      local value
+      if looks then
+        value = type(record.looks) == "table" and record.looks[field] or nil
+      else
+        value = record[field]
+      end
       if field == "expansion" then
         value = NormalizeExpansion(value)
         if not expansionRanks[value] then value = nil end
       end
-      if type(value) == "string" and value ~= "" and not seen[value] then
-        seen[value] = true
-        values[#values + 1] = { value = value, label = value }
+      if looks and type(value) == "table" then
+        for _, option in ipairs(value) do AddOption(option) end
+      else
+        AddOption(value)
       end
     end
   end
@@ -173,6 +187,7 @@ function QueryState:GetOptions(kind)
   if kind == "subcategory" then options = DynamicOptions("subcategory", "All Subcategories") end
   if kind == "class" then options = ClassOptions() end
   if kind == "color" then options = ColorOptions() end
+  if lookFields[kind] then options = DynamicOptions(kind, "All", true) end
   if options then
     optionCache[kind] = { key = cacheKey, options = options }
     return options
@@ -185,6 +200,7 @@ function QueryState:SetFilter(field, value)
   if not profile then return nil end
   if field == "category" then
     profile.filters.subcategory = nil
+    if profile.ui.catalogOnly and (value == nil or value == "All") then profile.ui.category = "All" end
   end
   if value == nil or value == "All" then
     profile.filters[field] = nil
@@ -242,6 +258,7 @@ function QueryState:GetFilter(field, default)
   local fallback = default == nil and "All" or default
   if not profile then return fallback end
   local value = profile.filters[field]
+  if value == nil and field == "category" and profile.ui.catalogOnly then value = profile.ui.category end
   if value == nil then return fallback end
   return value
 end
@@ -255,14 +272,21 @@ function QueryState:GetOptionLabel(field, value)
   return tostring(value or "All")
 end
 
-function QueryState:GetActiveFilterCount()
+function QueryState:GetActiveFilterCount(facetsOnly)
   local profile = self:GetProfile()
   if not profile then return 0 end
   local count = 0
-  if profile.ui.ownership and profile.ui.ownership ~= "All" then count = count + 1 end
-  for _, value in pairs(profile.filters or {}) do
+  if not facetsOnly and profile.ui.ownership and profile.ui.ownership ~= "All" then count = count + 1 end
+  if facetsOnly and not profile.filters.category and self:GetFilter("category") ~= "All" then count = count + 1 end
+  for field, value in pairs(profile.filters or {}) do
     if type(value) == "table" then
-      if next(value) then count = count + 1 end
+      if facetsOnly and field == "colors" then
+        for _, selected in pairs(value) do
+          if selected == true then count = count + 1 end
+        end
+      elseif next(value) then
+        count = count + 1
+      end
     elseif value ~= nil and value ~= false and value ~= "All" then
       count = count + 1
     end
@@ -411,6 +435,12 @@ function QueryState:Fill(target)
   target.dyeability = filters.dyeability
   target.subcategory = filters.subcategory
   target.colors = filters.colors
+  for _, field in ipairs(self.lookFields) do
+    if type(filters[field]) == "string" and filters[field] ~= "All" then
+      target.looks = target.looks or {}
+      target.looks[field] = filters[field]
+    end
+  end
   target.hidePvp = filters.hidePvp == true
   target.requiresReputation = filters.requiresReputation == true
   target.requiresRenown = filters.requiresRenown == true
@@ -436,6 +466,13 @@ function QueryState:ResetFilters()
   profile.ui.ownership = "All"
   profile.ui.sort = "name"
   if needsSort and NS.Systems.Catalog then NS.Systems.Catalog:Sort("name") end
+end
+
+function QueryState:ClearFacets()
+  local profile = self:GetProfile()
+  if not profile then return end
+  wipe(profile.filters)
+  if profile.ui.catalogOnly then profile.ui.category = "All" end
 end
 
 function QueryState:GetRoute()

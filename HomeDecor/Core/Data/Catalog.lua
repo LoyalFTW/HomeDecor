@@ -44,6 +44,7 @@ local function CopyRecord(source)
     raceRestriction = source.raceRestriction,
     size = source.size,
     colors = source.colors,
+    looks = source.looks,
     note = source.note,
     dyeable = source.dyeable,
     storageKey = source.storageKey,

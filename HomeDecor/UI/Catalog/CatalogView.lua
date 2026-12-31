@@ -254,14 +254,49 @@ function CatalogView:GetLayout()
   return 1, self:GetRowHeight(), width
 end
 
-function CatalogView:RefreshCompactExpansions()
+function CatalogView:DockCompactWindows()
   local frame = self.frame
-  if not frame or not frame.compactExpansionSelect then return end
-  local profile = NS.Systems.Database:GetProfile()
-  local selected = profile and profile.filters and profile.filters.expansion or "All"
-  local label = selected == "All" and "All" or NS.Systems.QueryState:GetOptionLabel("expansion", selected)
-  frame.compactExpansionSelect:SetText("Expansion: " .. tostring(label) .. "  v")
-  frame.compactExpansionSelect.selectedValue = selected
+  if not frame then return end
+  local scale = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
+  local left = (frame:GetLeft() or 0) * scale
+  local right = UIParent:GetWidth() - (frame:GetRight() or 0) * scale
+  local sidebar, preview = frame.compactFilters, frame.compactPreview
+  local leftHost, rightHost = frame, frame
+  if sidebar and sidebar:IsShown() then
+    local width = (sidebar:GetWidth() + 6) * scale
+    sidebar:ClearAllPoints()
+    sidebar:SetHeight(frame:GetHeight())
+    if left >= width or left >= right then
+      sidebar:SetPoint("TOPRIGHT", frame, "TOPLEFT", -6, 0)
+      leftHost, left = sidebar, left - width
+    else
+      sidebar:SetPoint("TOPLEFT", frame, "TOPRIGHT", 6, 0)
+      rightHost, right = sidebar, right - width
+    end
+  end
+  if preview and preview:IsShown() then
+    local width = (preview:GetWidth() + 6) * scale
+    preview:ClearAllPoints()
+    if right >= width or right >= left then
+      preview:SetPoint("TOPLEFT", rightHost, "TOPRIGHT", 6, -104)
+    else
+      preview:SetPoint("TOPRIGHT", leftHost, "TOPLEFT", -6, -104)
+    end
+  end
+end
+
+function CatalogView:SetCompactFiltersShown(shown)
+  local frame = self.frame
+  local sidebar = frame.compactFilters
+  if shown and not sidebar then
+    sidebar = NS.UI.CompactFilters:Create(frame, function() self:Refresh(true) end, frame.resolveFilterColor,
+      function() self:SetCompactFiltersShown(false) end)
+    frame.compactFilters = sidebar
+  end
+  if sidebar then sidebar:SetShown(shown) end
+  if shown then sidebar:Refresh() end
+  NS.UI.Controls:SetButtonSelected(frame.filtersTop, shown or NS.Systems.QueryState:GetActiveFilterCount(true) > 0)
+  self:DockCompactWindows()
 end
 
 function CatalogView:UpdateResponsiveLayout()
@@ -309,7 +344,6 @@ function CatalogView:ApplyShellLayout()
   frame.sidebar:SetShown(not catalogOnly)
   frame.footer:SetShown(not catalogOnly)
   frame.logo:SetShown(not catalogOnly)
-  frame.headerLine:SetShown(not catalogOnly)
   frame.scaleLabel:SetShown(not catalogOnly)
   frame.scaleSlider:SetShown(not catalogOnly)
   frame.scaleValue:SetShown(not catalogOnly)
@@ -319,12 +353,22 @@ function CatalogView:ApplyShellLayout()
   frame.viewButtons[1]:SetShown(not catalogOnly)
   frame.viewButtons[2]:SetShown(not catalogOnly)
   frame.viewButtons[3]:SetShown(not catalogOnly)
-  frame.compactSourceSelect:SetShown(catalogOnly)
-  frame.compactExpansionSelect:SetShown(catalogOnly)
+  if catalogOnly then
+    frame.filterPanel:Hide()
+  else
+    if frame.compactFilters then frame.compactFilters:Hide() end
+    if frame.compactPreview then frame.compactPreview:Hide() end
+    frame.compactEmpty:Hide()
+  end
   frame.compactColumnHeader:SetShown(catalogOnly)
   frame.catalogTitle:SetShown(catalogOnly)
-  frame.compactTop:SetText(catalogOnly and "Full View" or "Compact")
-  frame.compactTop:SetWidth(catalogOnly and 82 or 72)
+  frame.compactTop:SetText(NS.LT(catalogOnly and "Full View" or "Compact"))
+  local accent = COLOR.accent
+  frame.closeButton.icon:SetVertexColor(accent[1], accent[2], accent[3], 1)
+  frame.settingsButton.icon:SetVertexColor(accent[1], accent[2], accent[3], 1)
+  frame.galleryTop.icon:SetVertexColor(accent[1], accent[2], accent[3], 0.95)
+  frame.scaleSlider.thumb:SetColorTexture(accent[1], accent[2], accent[3], 1)
+  frame.scaleSlider.fill:SetColorTexture(accent[1], accent[2], accent[3], 0.55)
   frame.filtersTop:SetWidth(catalogOnly and 94 or 82)
   frame.toolbar:ClearAllPoints()
   if catalogOnly then
@@ -333,16 +377,15 @@ function CatalogView:ApplyShellLayout()
     frame.toolbar:SetPoint("TOPLEFT", frame.sidebar, "TOPRIGHT", 8, 0)
   end
   frame.toolbar:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -7, catalogOnly and -46 or -70)
-  frame.toolbar:SetHeight(catalogOnly and 98 or 72)
+  frame.toolbar:SetHeight(catalogOnly and 60 or 72)
   frame.search:ClearAllPoints()
   frame.panelTop:ClearAllPoints()
   frame.modeTop:ClearAllPoints()
   frame.filtersTop:ClearAllPoints()
   if catalogOnly then
-    frame.search:SetPoint("TOPLEFT", frame.toolbar, "TOPLEFT", 10, -38)
-    frame.search:SetPoint("TOPRIGHT", frame.toolbar, "TOPRIGHT", -166, -38)
-    frame.filtersTop:SetPoint("TOPRIGHT", frame.toolbar, "TOPRIGHT", -10, -38)
-    frame.modeTop:SetPoint("RIGHT", frame.filtersTop, "LEFT", -4, 0)
+    frame.filtersTop:SetPoint("TOPLEFT", frame.toolbar, "TOPLEFT", 10, -7)
+    frame.search:SetPoint("TOPLEFT", frame.filtersTop, "TOPRIGHT", 6, 0)
+    frame.search:SetPoint("TOPRIGHT", frame.toolbar, "TOPRIGHT", -170, -7)
   else
     frame.search:SetPoint("TOPLEFT", frame.toolbar, "TOPLEFT", 10, -9)
     frame.search:SetPoint("TOPRIGHT", frame.toolbar, "TOPRIGHT", -226, -9)
@@ -353,7 +396,7 @@ function CatalogView:ApplyShellLayout()
   for index = 1, #frame.ownershipButtons do frame.ownershipButtons[index]:ClearAllPoints() end
   if catalogOnly then
     for index = 1, #frame.ownershipButtons do frame.ownershipButtons[index]:SetWidth(110) end
-    frame.ownershipButtons[1]:SetPoint("TOPLEFT", frame.toolbar, "TOPLEFT", 10, -67)
+    frame.ownershipButtons[1]:SetPoint("TOPLEFT", frame.toolbar, "TOPLEFT", 10, -33)
   else
     frame.ownershipButtons[1]:SetWidth(54)
     frame.ownershipButtons[2]:SetWidth(66)
@@ -362,15 +405,20 @@ function CatalogView:ApplyShellLayout()
   end
   for index = 2, #frame.ownershipButtons do frame.ownershipButtons[index]:SetPoint("LEFT", frame.ownershipButtons[index - 1], "RIGHT", 0, 0) end
   frame.sortTop:ClearAllPoints()
-  frame.sortTop:SetPoint("LEFT", frame.ownershipButtons[#frame.ownershipButtons], "RIGHT", 8, 0)
+  if catalogOnly then
+    frame.sortTop:SetPoint("TOPRIGHT", frame.toolbar, "TOPRIGHT", -10, -7)
+    frame.modeTop:SetPoint("RIGHT", frame.toolbar, "RIGHT", -10, -14)
+  else
+    frame.sortTop:SetPoint("LEFT", frame.ownershipButtons[#frame.ownershipButtons], "RIGHT", 8, 0)
+  end
   frame.compactTop:ClearAllPoints()
   if catalogOnly then
-    frame.compactTop:SetPoint("RIGHT", frame.closeButton, "LEFT", -6, 0)
+    frame.compactTop:SetPoint("RIGHT", frame.closeButton, "LEFT", -10, 0)
   else
-    frame.compactTop:SetPoint("RIGHT", frame.settingsButton, "LEFT", -6, 0)
+    frame.compactTop:SetPoint("RIGHT", frame.settingsButton, "LEFT", -10, 0)
   end
-  self:RefreshCompactExpansions()
   self:UpdateResponsiveLayout()
+  if catalogOnly then self:DockCompactWindows() end
   frame._applyingShellLayout = nil
 end
 
@@ -480,6 +528,10 @@ function CatalogView:EnsureRowPool(count)
 end
 
 function CatalogView:GetFilterSignature(query)
+  local looks = {}
+  if query.looks then
+    for index, field in ipairs(NS.Systems.QueryState.lookFields) do looks[index] = query.looks[field] or "" end
+  end
   return table.concat({
     tostring(NS.Systems.Catalog.revision or 0),
     tostring(NS.Systems.Collection.revision or 0),
@@ -505,6 +557,7 @@ function CatalogView:GetFilterSignature(query)
     tostring(query.dyeability or ""),
     tostring(query.subcategory or ""),
     NS.Systems.QueryState:GetColorSignature(),
+    table.concat(looks, "\030"),
     tostring(query.hidePvp == true),
     tostring(query.requiresReputation == true),
     tostring(query.requiresRenown == true),
@@ -702,7 +755,14 @@ function CatalogView:CreateRow(parent, scroll)
       CatalogView.selected = button.record
       local profile = NS.Systems.Database:GetProfile()
       local panelOpen = profile.ui.panelVisible ~= false and CatalogView.frame:GetWidth() >= 1080
-      if panelOpen then
+      if profile.ui.catalogOnly then
+        NS.UI.Inspector:ShowCompactPreview(CatalogView.frame, button.record, function()
+          CatalogView.frame.compactPreview:Hide()
+          CatalogView:RefreshViewport()
+        end)
+        CatalogView:DockCompactWindows()
+        CatalogView:RefreshViewport()
+      elseif panelOpen then
         NS.UI.Inspector:Show(button.record)
       else
         NS.UI.ItemInteractions:Preview(button.record)
@@ -720,7 +780,7 @@ function CatalogView:CreateRow(parent, scroll)
     self:SetBackdropColor(COLOR.hover[1], COLOR.hover[2], COLOR.hover[3], COLOR.hover[4])
   end)
   row:HookScript("OnLeave", function(self)
-    local color = self.groupKey and COLOR.header or COLOR.panel
+    local color = self.groupKey and COLOR.header or self._compactSelected and COLOR.hover or COLOR.panel
     self:SetBackdropColor(color[1], color[2], color[3], color[4])
   end)
   return row
@@ -905,12 +965,15 @@ function CatalogView:BindItemRow(row, record, columns, rowWidth, lightweight)
   if columns > 1 then row.attributes:Show() end
   local profile = NS.Systems.Database:GetProfile()
   row.meta:SetShown(profile.ui.catalogOnly == true or (profile.ui.view ~= "text" and profile.ui.compact ~= true))
-  Backdrop(row, COLOR.panel, COLOR.border)
+  local preview = self.frame.compactPreview
+  row._compactSelected = profile.ui.catalogOnly == true and preview and preview:IsShown() and self.selected == record
+  Backdrop(row, row._compactSelected and COLOR.hover or COLOR.panel, row._compactSelected and COLOR.accent or COLOR.border)
   row:Show()
 end
 
 function CatalogView:BindGroupRow(row, entry)
   row.record = nil
+  row._compactSelected = nil
   row.requirement.record = nil
   row.sources.record = nil
   row.groupKey = entry.key
@@ -1113,6 +1176,7 @@ function CatalogView:RenderFlat(query, columns, rowHeight, rowWidth, scrollOffse
   local frame = self.frame
   local filtered = self:GetFilteredRecords(query)
   local total = #filtered
+  frame.compactEmpty:SetShown(total == 0 and frame.compactColumnHeader:IsShown())
   frame.count:SetText(tostring(total) .. " items")
   frame.catalogTitle:SetText("Decor Catalog  -  " .. tostring(total) .. " items")
   if frame.filterPanel and frame.filterPanel.summary then frame.filterPanel.summary:SetText(tostring(total) .. " matching items - drag header to move") end
@@ -1185,6 +1249,7 @@ function CatalogView:RenderGrouped(query, columns, rowHeight, scrollOffset, ligh
   local entries = frame.groupEntries or {}
   local height = frame.groupHeight or 1
   local total = frame.groupTotal or 0
+  frame.compactEmpty:SetShown(total == 0 and frame.compactColumnHeader:IsShown())
   frame.count:SetText(tostring(total) .. " items")
   frame.catalogTitle:SetText("Decor Catalog  -  " .. tostring(total) .. " items")
   if frame.filterPanel and frame.filterPanel.summary then
@@ -1295,7 +1360,7 @@ function CatalogView:Create()
   frame:SetClampedToScreen(false)
   frame:SetSize(1320, 760)
   Backdrop(frame, COLOR.background, COLOR.border)
-  NS.UI.Controls:MakeMovable(frame, frame, "catalog")
+  NS.UI.Controls:MakeMovable(frame, frame, "catalog", function() CatalogView:DockCompactWindows() end)
   frame:Hide()
 
   local header = CreateFrame("Frame", nil, frame, "BackdropTemplate")
@@ -1305,49 +1370,34 @@ function CatalogView:Create()
   Backdrop(header, COLOR.header, COLOR.border)
   frame.header = header
 
-  local headerLine = header:CreateTexture(nil, "ARTWORK")
-  headerLine:SetPoint("BOTTOMLEFT", 8, 5)
-  headerLine:SetPoint("BOTTOMRIGHT", -8, 5)
-  headerLine:SetHeight(1)
-  headerLine:SetColorTexture(COLOR.accent[1], COLOR.accent[2], COLOR.accent[3], 0.55)
-  frame.headerLine = headerLine
-
   local logo = header:CreateTexture(nil, "ARTWORK")
   logo:SetTexture("Interface\\AddOns\\HomeDecor\\Media\\UI\\logo.tga")
-  logo:SetSize(360, 46)
-  logo:SetPoint("TOP", 0, -4)
+  logo:SetSize(376, 48)
+  logo:SetPoint("CENTER")
   frame.logo = logo
 
   local scaleLabel = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  scaleLabel:SetPoint("TOPLEFT", 10, -15)
-  scaleLabel:SetText("Scale")
-  SetTextColor(scaleLabel, COLOR.accent)
+  scaleLabel:SetPoint("TOPLEFT", 16, -13)
+  scaleLabel:SetText(NS.LT("Scale"))
+  SetTextColor(scaleLabel, COLOR.muted)
   frame.scaleLabel = scaleLabel
 
-  local scale = CreateFrame("Slider", nil, header, "BackdropTemplate")
-  scale:SetPoint("LEFT", scaleLabel, "RIGHT", 10, 0)
-  scale:SetSize(128, 14)
-  scale:SetOrientation("HORIZONTAL")
-  scale:SetMinMaxValues(0, 200)
-  scale:SetValueStep(5)
-  scale:SetObeyStepOnDrag(true)
-  Backdrop(scale, COLOR.background, COLOR.border)
-  frame.scaleSlider = scale
-  local thumb = scale:CreateTexture(nil, "OVERLAY")
-  thumb:SetSize(10, 14)
-  thumb:SetColorTexture(COLOR.accent[1], COLOR.accent[2], COLOR.accent[3], 1)
-  scale:SetThumbTexture(thumb)
-  thumb:Hide()
-  local scaleFill = scale:CreateTexture(nil, "ARTWORK")
-  scaleFill:SetPoint("LEFT", scale, "LEFT", 3, 0)
-  scaleFill:SetHeight(8)
-  scaleFill:SetColorTexture(COLOR.accent[1], COLOR.accent[2], COLOR.accent[3], 1)
-
   local scaleValue = header:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  scaleValue:SetPoint("LEFT", scale, "RIGHT", 8, 0)
-  scaleValue:SetWidth(32)
   SetTextColor(scaleValue, COLOR.text)
   frame.scaleValue = scaleValue
+  local scale = NS.UI.Controls:CreateSlider(header, {
+    width = 156,
+    height = 12,
+    maximum = 200,
+    step = 5,
+    thumbWidth = 8,
+    thumbHeight = 16,
+    fillHeight = 6,
+    fillAlpha = 0.55,
+    onDisplay = function(_, value) scaleValue:SetText(tostring(math.floor(value + 0.5))) end,
+  })
+  scale:SetPoint("TOPLEFT", 16, -34)
+  scaleValue:SetPoint("TOPRIGHT", scale, "TOPRIGHT", 0, 21)
   local profile = NS.Systems.Database:GetProfile()
   local function Clamp(value, low, high)
     return math.max(low, math.min(high, value))
@@ -1371,11 +1421,6 @@ function CatalogView:Create()
   local function DisplayToWidth(value)
     return 880 + (DisplayToEffective(value) / 200) * 820
   end
-  local function SetScaleVisual(value)
-    value = Clamp(math.floor((value or 0) / 5 + 0.5) * 5, 0, 200)
-    scaleFill:SetWidth(math.max(2, 122 * value / 200))
-    scaleValue:SetText(tostring(value))
-  end
   local function ApplyScale(value)
     value = Clamp(math.floor((value or 0) / 5 + 0.5) * 5, 0, 200)
     local width = math.floor(DisplayToWidth(value) + 0.5)
@@ -1383,18 +1428,14 @@ function CatalogView:Create()
     NS.Systems.QueryState:SetWindowMetrics(width, math.floor(760 * rootScale + 0.5), rootScale)
     frame:SetSize(1320, 760)
     frame:SetScale(rootScale)
-    SetScaleVisual(value)
+    scale:SetValueSilently(value)
   end
   frame.ApplyWindowScale = ApplyScale
   frame.GetWindowScaleDisplay = function() return scale:GetValue() end
   frame.scaleSlider = scale
   local initialWidth = profile and tonumber(profile.ui.width)
   local initialDisplay = initialWidth and WidthToDisplay(initialWidth) or Clamp(math.floor(((profile and tonumber(profile.ui.scale)) or 0.87) * 100 + 0.5), 0, 200)
-  scale:SetValue(initialDisplay)
   ApplyScale(initialDisplay)
-  scale:SetScript("OnValueChanged", function(_, value)
-    SetScaleVisual(value)
-  end)
   scale:SetScript("OnMouseUp", function(self)
     ApplyScale(self:GetValue())
   end)
@@ -1413,16 +1454,6 @@ function CatalogView:Create()
   Backdrop(toolbar, COLOR.header, COLOR.border)
   frame.toolbar = toolbar
 
-  local compactSourceSelect = NS.UI.Controls:CreateButton(toolbar, "Source: All Sources  v", 258, 22)
-  compactSourceSelect:SetPoint("TOPLEFT", toolbar, "TOPLEFT", 9, -7)
-  compactSourceSelect:Hide()
-  frame.compactSourceSelect = compactSourceSelect
-
-  local compactExpansionSelect = NS.UI.Controls:CreateButton(toolbar, "Expansion: All  v", 258, 22)
-  compactExpansionSelect:SetPoint("TOPRIGHT", toolbar, "TOPRIGHT", -9, -7)
-  compactExpansionSelect:Hide()
-  frame.compactExpansionSelect = compactExpansionSelect
-
   local compactColumnHeader = CreateFrame("Frame", nil, frame, "BackdropTemplate")
   compactColumnHeader:SetPoint("TOPLEFT", toolbar, "BOTTOMLEFT", 9, -5)
   compactColumnHeader:SetPoint("TOPRIGHT", toolbar, "BOTTOMRIGHT", -9, -5)
@@ -1438,6 +1469,12 @@ function CatalogView:Create()
   SetTextColor(compactColumnHeader.source, COLOR.accent)
   compactColumnHeader:Hide()
   frame.compactColumnHeader = compactColumnHeader
+  local compactEmpty = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  compactEmpty:SetPoint("TOP", compactColumnHeader, "BOTTOM", 0, -34)
+  compactEmpty:SetText(NS.LT("No matching decor"))
+  SetTextColor(compactEmpty, COLOR.muted)
+  compactEmpty:Hide()
+  frame.compactEmpty = compactEmpty
 
   local groupBar = CreateFrame("Frame", nil, frame, "BackdropTemplate")
   groupBar:SetPoint("TOPLEFT", toolbar, "BOTTOMLEFT", 0, -5)
@@ -1561,29 +1598,31 @@ function CatalogView:Create()
   end)
 
   local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  title:SetPoint("TOPLEFT", header, "TOPLEFT", 12, -10)
-  title:SetText("Decor Catalog")
+  title:SetPoint("LEFT", header, "LEFT", 16, 0)
+  title:SetText(NS.LT("Decor Catalog"))
   title:Hide()
   frame.catalogTitle = title
 
-  local close = NS.UI.Controls:CreateCloseButton(header, function() frame:Hide() end)
-  close:SetPoint("RIGHT", header, "RIGHT", -8, 0)
+  local close = NS.UI.Controls:CreateCloseButton(header, function() frame:Hide() end, 30, 28)
+  close:SetPoint("RIGHT", header, "RIGHT", -12, 0)
   frame.closeButton = close
-  local settings = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate,BackdropTemplate")
-  settings:SetSize(30, 22)
-  settings:SetPoint("RIGHT", close, "LEFT", -2, -1)
-  settings:SetText("Opt")
-  SkinButton(settings)
-  settings:SetText("")
+  local settings = NS.UI.Controls:CreateButton(header, "", 30, 28)
+  settings:SetPoint("RIGHT", close, "LEFT", -6, 0)
   settings.icon = settings:CreateTexture(nil, "OVERLAY")
   settings.icon:SetSize(15, 15)
   settings.icon:SetPoint("CENTER")
   settings.icon:SetTexture("Interface\\Buttons\\UI-OptionsButton")
   settings.icon:SetVertexColor(COLOR.accent[1], COLOR.accent[2], COLOR.accent[3], 1)
   settings:SetScript("OnClick", function() NS.UI.Settings:Toggle() end)
+  settings:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    GameTooltip:SetText(NS.LT("HomeDecor Settings"), 1, 1, 1)
+    GameTooltip:Show()
+  end)
+  settings:SetScript("OnLeave", function() GameTooltip:Hide() end)
   frame.settingsButton = settings
-  local compactTop = NS.UI.Controls:CreateButton(header, "Compact", 72, 22)
-  compactTop:SetPoint("RIGHT", settings, "LEFT", -6, 0)
+  local compactTop = NS.UI.Controls:CreateButton(header, NS.LT("Compact"), 96, 28)
+  compactTop:SetPoint("RIGHT", settings, "LEFT", -10, 0)
   compactTop:SetScript("OnClick", function()
     local profile = NS.Systems.Database:GetProfile()
     NS.Systems.QueryState:SetCatalogOnly(not profile.ui.catalogOnly)
@@ -1594,17 +1633,17 @@ function CatalogView:Create()
   frame.compactTop = compactTop
 
   local theme = NS.UI.Theme
-  local galleryTop = NS.UI.Controls:CreateButton(header, theme and theme:GetDesignPresetLabel() or "Gallery", 94, 22)
-  galleryTop:SetPoint("RIGHT", compactTop, "LEFT", -7, 0)
+  local galleryTop = NS.UI.Controls:CreateButton(header, theme and theme:GetDesignPresetLabel() or "Gallery", 108, 28)
+  galleryTop:SetPoint("RIGHT", compactTop, "LEFT", -6, 0)
   AddSidebarIcon(galleryTop, "Gallery")
   galleryTop:SetScript("OnClick", function()
     if NS.UI.Theme then NS.UI.Theme:CycleDesignPreset() end
   end)
   galleryTop:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-    GameTooltip:SetText("Design Preset", 1, 1, 1)
-    GameTooltip:AddLine("Cycle through Classic, Gallery, Workshop, and Arcane.", 0.7, 0.7, 0.7, true)
-    if NS.UI.Theme then GameTooltip:AddLine("Current: " .. NS.UI.Theme:GetDesignPresetLabel(), 1, 0.82, 0.2, true) end
+    GameTooltip:SetText(NS.LT("Design Preset"), 1, 1, 1)
+    GameTooltip:AddLine(NS.LT("Cycle through Classic, Gallery, Workshop, and Arcane."), 0.7, 0.7, 0.7, true)
+    if NS.UI.Theme then GameTooltip:AddLine(NS.LF("Current: %s", NS.UI.Theme:GetDesignPresetLabel()), 1, 0.82, 0.2, true) end
     GameTooltip:Show()
   end)
   galleryTop:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -1628,23 +1667,6 @@ function CatalogView:Create()
     CatalogView:Refresh(true)
     collectgarbage("step", 256)
   end
-  local compactSourceOptions = {}
-  for index = 1, #categories do compactSourceOptions[index] = { value = index, label = categories[index].label } end
-  compactSourceSelect:SetScript("OnClick", function(self)
-    NS.UI.Dropdown:Show(self, compactSourceOptions, self.selectedIndex or 1, function(index)
-      local option = categories[tonumber(index)]
-      if option then SelectCatalogSource({ category = option.key, option = option }) end
-    end)
-  end)
-  compactExpansionSelect:SetScript("OnClick", function(self)
-    local current = NS.Systems.QueryState:GetFilter("expansion", "All")
-    NS.UI.Dropdown:Show(self, NS.Systems.QueryState:GetOptions("expansion"), current, function(value)
-      CatalogView:ReleaseQueryView()
-      NS.Systems.QueryState:SetFilter("expansion", value)
-      CatalogView:Refresh(true)
-      collectgarbage("step", 256)
-    end)
-  end)
   for index = 1, #categories do
     local option = categories[index]
     local button = NS.UI.Controls:CreateButton(sidebar, option.label, 184, 22)
@@ -1952,7 +1974,11 @@ function CatalogView:Create()
   NS.UI.Controls:MakeMovable(filterPanel, filterHeader, "filterStudio")
   NS.Systems.Layout:Restore(filterPanel, "filterStudio")
   filtersTop:SetScript("OnClick", function()
-    filterPanel:SetShown(not filterPanel:IsShown())
+    if NS.Systems.Database:GetProfile().ui.catalogOnly then
+      CatalogView:SetCompactFiltersShown(not frame.compactFilters or not frame.compactFilters:IsShown())
+    else
+      filterPanel:SetShown(not filterPanel:IsShown())
+    end
   end)
 
   local favorites = NS.UI.Controls:CreateCheckButton(frame, "Favorites")
@@ -2114,6 +2140,7 @@ function CatalogView:Create()
     end
     return 0.45, 0.45, 0.45
   end
+  frame.resolveFilterColor = ResolveColor
 
   local colorButtons = {}
   local acquisitionSection
@@ -2333,6 +2360,8 @@ function CatalogView:Create()
       end
       CatalogView:UpdateResponsiveLayout()
       CatalogView:Refresh(true)
+    elseif frame.compactPreview and CatalogView.selected then
+      CatalogView:RefreshViewport()
     end
     if NS.Systems.Changelog then NS.Systems.Changelog:TryAutoOpen(frame.whatsNewButton) end
   end)
@@ -2342,6 +2371,7 @@ function CatalogView:Create()
     CatalogView:Refresh(false)
   end)
   frame:SetScript("OnHide", function()
+    if frame.compactPreview then frame.compactPreview:Hide() end
     NS.UI.Controls:CloseTransientPopups()
     if CatalogView.scrollDetailTimer then CatalogView.scrollDetailTimer:Cancel() CatalogView.scrollDetailTimer = nil end
     if CatalogView.itemDisplayTimer then CatalogView.itemDisplayTimer:Cancel() CatalogView.itemDisplayTimer = nil end
@@ -2412,7 +2442,6 @@ function CatalogView:Refresh(resetScroll)
       NS.Systems.SourceAdapter:LoadAll()
     end
     self:RefreshCategoryCounts()
-    if profile.ui.catalogOnly == true then self:RefreshCompactExpansions() end
   end
   if specialOpen then
     self:ReleaseCatalogPage()
@@ -2554,25 +2583,32 @@ function CatalogView:Refresh(resetScroll)
     if control.ApplyText then control:ApplyText() end
   end
   if frame.filterPanel and frame.filterPanel.RefreshColors then frame.filterPanel:RefreshColors() end
-  local activeFilters = NS.Systems.QueryState:GetActiveFilterCount()
-  frame.filtersTop:SetText(activeFilters > 0 and ("Filters " .. tostring(activeFilters)) or "Filters")
-  NS.UI.Controls:SetButtonSelected(frame.filtersTop, activeFilters > 0)
+  local activeFilters = NS.Systems.QueryState:GetActiveFilterCount(profile.ui.catalogOnly == true)
+  local compactFiltersOpen = profile.ui.catalogOnly and frame.compactFilters and frame.compactFilters:IsShown()
+  if compactFiltersOpen then frame.compactFilters:Refresh() end
+  if profile.ui.catalogOnly then
+    frame.filtersTop:SetText(activeFilters > 0 and NS.LF("Filters (%d)", activeFilters) or NS.LT("Filters"))
+  else
+    frame.filtersTop:SetText(activeFilters > 0 and ("Filters " .. tostring(activeFilters)) or "Filters")
+  end
+  NS.UI.Controls:SetButtonSelected(frame.filtersTop, activeFilters > 0 or compactFiltersOpen)
   if frame.filterPanel and frame.filterPanel.badge then
     frame.filterPanel.badge.text:SetText(activeFilters == 1 and "1 active" or tostring(activeFilters) .. " active")
     local border = activeFilters > 0 and COLOR.accent or COLOR.border
     frame.filterPanel.badge:SetBackdropBorderColor(border[1], border[2], border[3], 1)
   end
-  frame.modeTop:SetText(profile.ui.catalogMode == "Sections" and "Groups" or "All")
+  local sections = profile.ui.catalogMode == "Sections"
+  if profile.ui.catalogOnly then
+    frame.modeTop:SetText(NS.LT(sections and "Grouped" or "Group"))
+  else
+    frame.modeTop:SetText(sections and "Groups" or "All")
+  end
   NS.UI.Controls:SetButtonSelected(frame.modeTop, profile.ui.catalogMode == "Sections")
   NS.UI.Controls:SetButtonSelected(frame.panelTop, profile.ui.panelVisible ~= false)
   NS.UI.Controls:SetButtonSelected(frame.compactTop, profile.ui.catalogOnly == true)
   NS.UI.Controls:SetButtonSelected(frame.galleryTop, false)
   if NS.UI.Theme then
     frame.galleryTop:SetText(NS.UI.Theme:GetDesignPresetLabel())
-    if frame.galleryTop.icon then
-      local accent = NS.UI.Controls.colors.accent
-      frame.galleryTop.icon:SetVertexColor(accent[1], accent[2], accent[3], 0.95)
-    end
   end
   NS.UI.Controls:SetButtonSelected(frame.eventsButton, route == "catalog" and profile.ui.category == "Events")
   local ownership = profile.ui.ownership or "All"
@@ -2581,14 +2617,12 @@ function CatalogView:Refresh(resetScroll)
     button:SetEnabled(true)
     NS.UI.Controls:SetButtonSelected(button, button.ownership == ownership)
   end
-  frame.sortTop:SetText("Sort: " .. NS.Systems.QueryState:GetOptionLabel("sort", NS.Systems.QueryState:GetSort()))
+  frame.sortTop:SetText((profile.ui.catalogOnly and "" or "Sort: ") .. NS.Systems.QueryState:GetOptionLabel("sort", NS.Systems.QueryState:GetSort()))
   for index = 1, #frame.viewButtons do
     local button = frame.viewButtons[index]
     button:SetEnabled(true)
     NS.UI.Controls:SetButtonSelected(button, button.view == profile.ui.view)
   end
-  frame.compactSourceSelect.selectedIndex = 1
-  frame.compactSourceSelect:SetText("Source: All Sources  v")
   for index = 1, #frame.categoryButtons do
     local button = frame.categoryButtons[index]
     local option = button.option or {}
@@ -2602,10 +2636,6 @@ function CatalogView:Refresh(resetScroll)
     end
     button:SetEnabled(true)
     NS.UI.Controls:SetButtonSelected(button, selected)
-    if selected then
-      frame.compactSourceSelect.selectedIndex = index
-      frame.compactSourceSelect:SetText("Source: " .. tostring(option.label or "All Sources") .. "  v")
-    end
   end
   for index = 1, #frame.routeButtons do
     local button = frame.routeButtons[index]

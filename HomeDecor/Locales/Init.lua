@@ -4,7 +4,10 @@ local locales = NS.Locales or {}
 local english = locales.enUS or {}
 local active = locales[GetLocale()] or english
 
-NS.L = setmetatable(active, { __index = english })
+NS.L = active
+if active ~= english then
+  setmetatable(active, { __index = english })
+end
 
 function NS.LT(value)
   if type(value) ~= "string" then return value end

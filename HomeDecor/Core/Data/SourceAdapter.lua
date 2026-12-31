@@ -196,6 +196,7 @@ local function AddLeaf(leaf, context)
     raceRestriction = leaf.race or leaf.raceRestriction or source.race or source.raceRestriction,
     size = leaf.size or source.size,
     colors = leaf.colors or source.colors,
+    looks = leaf.looks or source.looks,
     note = leaf.note or source.note,
     dyeable = leaf.dyeable == true or source.dyeable == true,
     dropLocations = DropLocations(source),

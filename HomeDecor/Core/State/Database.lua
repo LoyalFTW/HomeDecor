@@ -79,6 +79,7 @@ function Database:Load()
   local hadTrackerTransparency = type(profile.settings) == "table" and profile.settings.trackerTransparency ~= nil
   MergeDefaults(profile, defaults.profile)
   if type(profile.ui) ~= "table" then profile.ui = CopyDefaults(defaults.profile.ui) end
+  if profile.ui.route == "decorSets" then profile.ui.route = defaults.profile.ui.route end
   if type(profile.ui.frames) ~= "table" then profile.ui.frames = {} end
   if type(profile.ui.groupOpen) ~= "table" then profile.ui.groupOpen = {} end
   if type(profile.ui.appearance) ~= "table" then profile.ui.appearance = CopyDefaults(defaults.profile.ui.appearance) end

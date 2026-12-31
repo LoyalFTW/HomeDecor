@@ -34,6 +34,18 @@ local function Matches(record, query, search)
   end
   if query.dyeability == "Dyeable" and not NS.Systems.Housing:IsDyeable(record) then return false end
   if query.dyeability == "Not Dyeable" and NS.Systems.Housing:IsDyeable(record) then return false end
+  if query.looks then
+    for field, selected in pairs(query.looks) do
+      local value = type(record.looks) == "table" and record.looks[field]
+      local matches = value == selected
+      if type(value) == "table" then
+        for _, tag in ipairs(value) do
+          if tag == selected then matches = true break end
+        end
+      end
+      if not matches then return false end
+    end
+  end
   if type(query.colors) == "table" and next(query.colors) then
     local found = false
     for _, color in ipairs(type(record.colors) == "table" and record.colors or {}) do

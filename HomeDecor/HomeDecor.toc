@@ -94,6 +94,7 @@ UI\Pricing\Pricing.lua
 UI\Alts\AltProfessions.lua
 UI\Endeavors\Endeavors.lua
 UI\Catalog\Inspector.lua
+UI\Catalog\CompactFilters.lua
 UI\Catalog\CatalogView.lua
 UI\Shell\QuickBar.lua
 UI\Tracker\TrackerData.lua
