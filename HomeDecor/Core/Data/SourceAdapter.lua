@@ -181,6 +181,7 @@ local function AddLeaf(leaf, context)
     mapX = mapX,
     mapY = mapY,
     faction = leaf.faction or source.faction or (vendor and vendor.faction) or vendorSource.faction,
+    sourceFaction = sourceType == "vendor" and (source.faction or vendorSource.faction or (vendor and vendor.faction)) or nil,
     sourceType = sourceType,
     sourceID = sourceID,
     sourceName = source.name or source.npc or source.encounter or source.title or (vendor and (vendor.title or vendor.name)) or vendorSource.name or vendorSource.npc,
@@ -199,7 +200,7 @@ local function AddLeaf(leaf, context)
     looks = leaf.looks or source.looks,
     note = leaf.note or source.note,
     dyeable = leaf.dyeable == true or source.dyeable == true,
-    dropLocations = DropLocations(source),
+    dropLocations = sourceType ~= "vendor" and DropLocations(source) or nil,
   }
   NS.Systems.EventSchedule:Apply(record, leaf, source)
   record.displayMeta = table.concat({ record.category or "", record.zone or "", record.sourceType or "" }, "  -  ")

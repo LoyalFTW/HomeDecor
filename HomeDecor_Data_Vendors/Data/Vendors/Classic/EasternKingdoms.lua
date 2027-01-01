@@ -10,7 +10,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=955,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Elwynn Forest",
       worldmap="37:2408:7320"
     },
@@ -23,7 +23,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=1247,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Dun Morogh",
       worldmap="469:9392:7091"
     },
@@ -36,7 +36,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=2140,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Silverpine Forest",
       worldmap="21:4406:3968"
     },
@@ -49,7 +49,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=3178,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Wetlands",
       worldmap="56:0627:5745"
     },
@@ -62,7 +62,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=13217,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Hillsbrad Foothills",
       worldmap="25:4480:4640"
     },
@@ -89,7 +89,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=44114,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Duskwood",
       worldmap="47:2027:5835"
     },
@@ -129,7 +129,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=49386,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Twilight Highlands",
       worldmap=""
     },
@@ -192,7 +192,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=68363,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Bizmo's Brawlpub",
       worldmap=""
     },
@@ -220,7 +220,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=211065,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormglen Village, Gilneas",
       worldmap="217:6040:9240"
     },
@@ -254,7 +254,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
       id=252312,
       type="vendor",
       faction="Neutral",
-      zone="Stormwind City",
+      zone="Dornogal",
       worldmap="2339:5284:6800"
     },
     items={
@@ -292,7 +292,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=253232,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="The Library, Ironforge",
       worldmap="87:7580:0940"
     },
@@ -307,7 +307,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=253235,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Dun Morogh",
       worldmap="87:2481:4396"
     },
@@ -327,7 +327,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=254603,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormwind City",
       worldmap="84:7783:6577"
     },
@@ -358,7 +358,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=256071,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormwind City",
       worldmap="84:4926:8009"
     },
@@ -376,7 +376,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=261231,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormwind City",
       worldmap="84:4851:6876"
     },
@@ -487,7 +487,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=273402,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Tirisfal Glades",
       worldmap="18:6080:5260"
     },
@@ -510,7 +510,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=273403,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Elwynn Forest",
       worldmap="37:4210:6600"
     },
@@ -587,7 +587,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=50307,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormwind City",
       worldmap="84:5627:1304"
     },
@@ -601,7 +601,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=100012,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Dun Morogh",
       worldmap=""
     },
@@ -614,7 +614,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=152331,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormwind City",
       worldmap=""
     },
@@ -645,7 +645,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=272030,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Dun Morogh",
       worldmap="469:9826:3318"
     },
@@ -663,7 +663,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=273402,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Tirisfal Glades",
       worldmap="90:6848:0793"
     },
@@ -698,7 +698,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=273403,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Elwynn Forest",
       worldmap="84:7460:9561"
     },
@@ -733,7 +733,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=277026,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Ironforge",
       worldmap="87:3300:6800"
     },
@@ -752,7 +752,7 @@ NS.Data.Vendors["Classic"]["EasternKingdoms"] = {
     source={
       id=277026,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Gates of Ironforge",
       worldmap="87:3300:6800"
     },

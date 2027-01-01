@@ -27,7 +27,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=142115,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Boralus Harbor",
       worldmap="1161:6760:4080"
     },
@@ -94,7 +94,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=246721,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap="1161:5629:4582"
     },
@@ -111,7 +111,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=246721,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap="895:7096:3086"
     },
@@ -128,7 +128,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=252313,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormsong Valley",
       worldmap="942:5953:6962"
     },
@@ -148,7 +148,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=252316,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap="895:5340:3120"
     },
@@ -162,7 +162,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=252345,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap="1161:7074:1566"
     },
@@ -182,7 +182,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=252345,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap="895:7446:2356"
     },
@@ -202,7 +202,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=274690,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Drustvar",
       worldmap="896:3777:4894"
     },
@@ -256,7 +256,7 @@ NS.Data.Vendors["BattleForAzeroth"]["KulTiras"] = {
     source={
       id=150947,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Tiragarde Sound",
       worldmap=""
     },

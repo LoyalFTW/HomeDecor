@@ -59,10 +59,15 @@ end
 local function profile()
   local p = NS.Systems.Database:GetProfile()
   if not p then return nil end
-  p.blueprints = p.blueprints or { nextID = 1, saved = {} }
-  p.blueprints.nextID = tonumber(p.blueprints.nextID) or 1
-  p.blueprints.saved = p.blueprints.saved or {}
-  return p.blueprints
+  local db = NS.Systems.Database:RestoreSection("blueprints")
+  if not db then
+    if p.blueprintsArchive then return nil end
+    db = { nextID = 1, saved = {} }
+    p.blueprints = db
+  end
+  db.nextID = tonumber(db.nextID) or 1
+  db.saved = db.saved or {}
+  return db
 end
 
 local function notify(rec)

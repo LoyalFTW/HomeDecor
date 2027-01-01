@@ -37,7 +37,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=50304,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Undercity, Orgrimmar",
       worldmap="85:5660:9020"
     },
@@ -51,7 +51,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=50307,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Darnassus",
       worldmap="89:3716:4743"
     },
@@ -80,7 +80,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=50488,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:5020:5840"
     },
@@ -93,7 +93,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=68364,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Brawl'gar Arena",
       worldmap=""
     },
@@ -108,7 +108,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=145695,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Brawl'gar Arena",
       worldmap="503:5084:2913"
     },
@@ -123,7 +123,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=216888,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Ruins of Gilneas",
       worldmap="218:6199:3672"
     },
@@ -141,7 +141,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=224353,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:5303:8040"
     },
@@ -154,7 +154,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=252312,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:5284:8917"
     },
@@ -178,7 +178,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=252520,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Teldrassil",
       worldmap="57:5520:8917"
     },
@@ -194,7 +194,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=254606,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:3880:7193"
     },
@@ -226,7 +226,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=256119,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:5860:5033"
     },
@@ -245,7 +245,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=256119,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="86:9987:1210"
     },
@@ -263,7 +263,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=261262,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:4837:8115"
     },
@@ -429,8 +429,8 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=50307,
       type="vendor",
-      faction="Neutral",
-      zone="Darnassus",
+      faction="Alliance",
+      zone="Stormwind City",
       worldmap="84:5627:1304"
     },
     items={
@@ -443,7 +443,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=277030,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="85:5277:7750"
     },
@@ -480,7 +480,7 @@ NS.Data.Vendors["Classic"]["Kalimdor"] = {
     source={
       id=277030,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Orgrimmar",
       worldmap="1535:3533:0873"
     },

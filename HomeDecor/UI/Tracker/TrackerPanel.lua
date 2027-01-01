@@ -617,11 +617,17 @@ function TrackerPanel:Create()
   frame:SetScript("OnHide", function()
     NS.UI.Controls:CloseTransientPopups()
     transfer:Hide()
+    frame.viewSignature = nil
+    frame.viewModel = {}
+    frame.areaGroups = {}
+    frame.areaGroupPool = {}
     if NS.UI.CatalogView and NS.UI.CatalogView.frame then NS.UI.Controls:SetButtonSelected(NS.UI.CatalogView.frame.trackerButton, false) end
     for index = 1, #frame.rows do
       frame.rows[index].record = nil
       frame.rows[index]:Hide()
     end
+    NS.Systems.SearchIndex:Invalidate()
+    NS.UI.Controls:CollectGarbageIncrementally()
   end)
   frame.empty = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   frame.empty:SetPoint("CENTER", frame.scroll)
@@ -825,7 +831,7 @@ function TrackerPanel:Refresh(resetScroll)
   if trackCurrentZone or not frame.areaMaps then frame.areaName, frame.areaMapID, frame.areaMaps = currentName, currentMapID, currentMaps end
   local areaName, areaMapID, areaMaps = frame.areaName, frame.areaMapID, frame.areaMaps
   local hideCompleted = NS.Systems.Settings:GetValue("trackerHideCompleted", false) == true
-  local signature = table.concat({ tab, search or "", tostring(hideCompleted), tostring(areaMapID or ""), tostring(NS.Systems.Catalog.revision or 0), tostring(NS.Systems.Tracker.revision or 0), tostring(NS.Systems.Favorites.revision or 0), tostring(NS.Systems.Lists.revision or 0), tostring(NS.Systems.BlueprintList.revision or 0), tostring(activeListID or ""), tostring(activeBlueprint and activeBlueprint.name or "") }, "|")
+  local signature = table.concat({ tab, search or "", tostring(hideCompleted), tostring(areaMapID or ""), tostring(NS.Systems.Catalog.revision or 0), tostring(NS.Systems.Collection.revision or 0), tostring(NS.Systems.Tracker.revision or 0), tostring(NS.Systems.Favorites.revision or 0), tostring(NS.Systems.Lists.revision or 0), tostring(NS.Systems.BlueprintList.revision or 0), tostring(activeListID or ""), tostring(activeBlueprint and activeBlueprint.name or "") }, "|")
   if frame.viewSignature ~= signature then
     wipe(frame.viewModel)
     if tab == "area" then

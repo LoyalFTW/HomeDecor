@@ -187,27 +187,18 @@ local function SourceLabel(record)
   return name and (tostring(source) .. " · " .. tostring(name)) or tostring(source)
 end
 
-local function CardContextText(record)
-  if tostring(record.sourceType or ""):lower() == "profession" then
+local function CardSourceText(record, grid)
+  if grid and tostring(record.sourceType or ""):lower() == "profession" then
     local trade = {}
     if record.expansion and record.expansion ~= "" then trade[#trade + 1] = tostring(record.expansion) end
     if record.profession and record.profession ~= "" then trade[#trade + 1] = tostring(record.profession) end
     if #trade > 0 then return "Profession: " .. table.concat(trade, " ") end
   end
-  return NS.Systems.Housing:GetCategoryPath(record) or ""
-end
-
-local function CardAttributeText(record)
-  local context = CardContextText(record)
-  local values = {}
-  if record.size then values[#values + 1] = tostring(record.size) end
-  if record.budgetCost then values[#values + 1] = "Budget " .. tostring(record.budgetCost) end
-  if record.raceRestriction then values[#values + 1] = tostring(record.raceRestriction) end
-  local faction = FactionName(record.faction)
-  if faction and faction ~= "Neutral" then values[#values + 1] = faction end
-  local attributes = table.concat(values, "  ·  ")
-  if context ~= "" and attributes ~= "" then return context .. "\n" .. attributes end
-  return context ~= "" and context or attributes
+  local values = { SourceLabel(record) }
+  if record.zone and record.zone ~= record.sourceName then values[#values + 1] = tostring(record.zone) end
+  local dateLabel = NS.Systems.EventSchedule:DateLabel(record)
+  if dateLabel then values[#values + 1] = dateLabel end
+  return table.concat(values, "  ·  ")
 end
 
 local function CardMediaLabel(record)
@@ -219,12 +210,51 @@ local function CardMediaLabel(record)
   return nil, false
 end
 
-local function CardSourceText(record)
-  local values = { SourceLabel(record) }
-  if record.zone and record.zone ~= record.sourceName then values[#values + 1] = tostring(record.zone) end
-  local dateLabel = NS.Systems.EventSchedule:DateLabel(record)
-  if dateLabel then values[#values + 1] = dateLabel end
-  return table.concat(values, "  ·  ")
+local function CreateCardText(parent, top, color, right)
+  local text = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  text:SetPoint("TOPLEFT", 0, top)
+  text:SetPoint("TOPRIGHT", right or 0, top)
+  text:SetJustifyH("LEFT")
+  text:SetWordWrap(false)
+  if text.SetMaxLines then text:SetMaxLines(1) end
+  SetTextColor(text, color)
+  return text
+end
+
+local function CreateCardSource(row, scroll)
+  local button = CreateFrame("Button", nil, row)
+  button:SetPoint("TOPLEFT", 10, -228)
+  button:SetPoint("TOPRIGHT", -10, -228)
+  button:SetHeight(42)
+  button:SetFrameLevel(row:GetFrameLevel() + 10)
+  button:RegisterForClicks("LeftButtonUp")
+  button.label = CreateCardText(button, -1, COLOR.accent, -16)
+  button.name = CreateCardText(button, -15, COLOR.text)
+  button.zone = CreateCardText(button, -29, COLOR.muted)
+  button.indicator = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  button.indicator:SetPoint("TOPRIGHT", -2, -1)
+  SetTextColor(button.indicator, COLOR.accent)
+  button:SetScript("OnClick", function()
+    if row.record then NS.UI.ItemInteractions:OpenSource(button, row.record, true) end
+  end)
+  button:SetScript("OnEnter", function()
+    SetTextColor(button.label, COLOR.text)
+    if not _G.GameTooltip then return end
+    _G.GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+    _G.GameTooltip:SetText(button.label:GetText())
+    for _, text in ipairs({ button.name:GetText() or "", button.zone:GetText() or "" }) do
+      if text ~= "" then _G.GameTooltip:AddLine(text, 0.93, 0.91, 0.85, true) end
+    end
+    _G.GameTooltip:AddLine(NS.LT(button.actionHint), 0.65, 0.8, 1, true)
+    _G.GameTooltip:Show()
+  end)
+  button:SetScript("OnLeave", function()
+    SetTextColor(button.label, COLOR.accent)
+    if _G.GameTooltip then _G.GameTooltip:Hide() end
+  end)
+  NS.UI.Controls:ForwardScrollWheel(button, scroll)
+  button:Hide()
+  return button
 end
 
 local function CreateBadge(parent, fontObject, clickable)
@@ -655,6 +685,10 @@ function CatalogView:CreateRow(parent, scroll)
   row.requirement = CreateBadge(row, "GameFontNormalSmall", true)
   row.requirement:SetBackdrop(nil)
   NS.UI.Controls.backdrops[row.requirement] = nil
+  row.requirement.lines = {}
+  for index = 1, 3 do
+    row.requirement.lines[index] = CreateCardText(row.requirement, -(index - 1) * 15, COLOR.text)
+  end
   row.requirement:SetFrameLevel(row:GetFrameLevel() + 10)
   row.requirement:RegisterForClicks("LeftButtonUp")
   row.requirement:SetScript("OnClick", function(button)
@@ -670,6 +704,7 @@ function CatalogView:CreateRow(parent, scroll)
     _G.GameTooltip:Show()
   end)
   row.requirement:SetScript("OnLeave", function() if _G.GameTooltip then _G.GameTooltip:Hide() end end)
+  NS.UI.Controls:ForwardScrollWheel(row.requirement, scroll)
   row.sources = CreateFrame("Button", nil, row, "BackdropTemplate")
   Backdrop(row.sources, COLOR.row, COLOR.border)
   row.sources:SetHighlightTexture("Interface\\Buttons\\UI-Listbox-Highlight2")
@@ -693,6 +728,22 @@ function CatalogView:CreateRow(parent, scroll)
     _G.GameTooltip:Show()
   end)
   row.sources:SetScript("OnLeave", function() if _G.GameTooltip then _G.GameTooltip:Hide() end end)
+  row.cardSource = CreateCardSource(row, scroll)
+  row.cardDivider = row:CreateTexture(nil, "ARTWORK")
+  row.cardDivider:SetPoint("TOPLEFT", 10, -206)
+  row.cardDivider:SetPoint("TOPRIGHT", -10, -206)
+  row.cardDivider:SetHeight(1)
+  row.cardDivider:SetColorTexture(COLOR.border[1], COLOR.border[2], COLOR.border[3], 0.8)
+  row.cardDivider:Hide()
+  row.budgetIcon = row:CreateTexture(nil, "OVERLAY")
+  row.budgetIcon:SetTexture(NS.UI.DecorBadges.DefaultTexture)
+  row.budgetIcon:SetSize(18, 18)
+  row.budgetIcon:SetPoint("TOPLEFT", 12, -12)
+  row.budgetIcon:Hide()
+  row.budget = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  row.budget:SetPoint("LEFT", row.budgetIcon, "RIGHT", 3, 0)
+  SetTextColor(row.budget, COLOR.accent)
+  row.budget:Hide()
   row.faction = row:CreateTexture(nil, "OVERLAY")
   row.faction:SetSize(24, 24)
   row.faction:Hide()
@@ -719,8 +770,8 @@ function CatalogView:CreateRow(parent, scroll)
   SetTextColor(row.meta, COLOR.muted)
   row.attributes = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   row.attributes:SetJustifyH("LEFT")
-  row.attributes:SetWordWrap(true)
-  if row.attributes.SetMaxLines then row.attributes:SetMaxLines(2) end
+  row.attributes:SetWordWrap(false)
+  if row.attributes.SetMaxLines then row.attributes:SetMaxLines(1) end
   SetTextColor(row.attributes, COLOR.muted)
   row.groupBar = CreateFrame("Frame", nil, row, "BackdropTemplate")
   row.groupBar:SetSize(140, 8)
@@ -817,12 +868,40 @@ function CatalogView:BindItemRow(row, record, columns, rowWidth, lightweight)
     row.dye.text:SetText(row._dyeLabel or "")
     if row._dyeAccent then row.dye.text:SetTextColor(0.4, 0.9, 1, 1) else row.dye.text:SetTextColor(0.58, 0.61, 0.65, 1) end
     local requirementValues = lightweight and {} or NS.Systems.Requirements:Get(record)
-    row._requirementLabel, row._requirementState = NS.Systems.Requirements:Badge(record, requirementValues)
-    row.requirement.text:SetText(NS.Systems.Requirements:Display(record, requirementValues))
     row._requirementCount = #requirementValues
-    row._sourceCount, row._sourceLabel = NS.UI.ItemInteractions:GetSourceInfo(record)
-    row.sources.text:SetText(tostring(row._sourceLabel) .. " (" .. tostring(row._sourceCount) .. ")")
-    row.attributes:SetText(CardAttributeText(record))
+    for index, line in ipairs(row.requirement.lines) do
+      local value = requirementValues[index]
+      line:SetText(value and NS.Systems.Requirements:DisplayLine(value, true) or "")
+      line:SetShown(value ~= nil)
+    end
+    local interactions = NS.UI.ItemInteractions
+    local count, label, locations = interactions:GetSourceInfo(record)
+    row._sourceCount = count
+    row.sources.text:SetText(label .. " (" .. tostring(count) .. ")")
+    local cardSource = row.cardSource
+    local primary = locations[1] or record
+    local vendor = primary.sourceType == "vendor"
+    local sourceTitle, sourceName, sourceZone
+    if count > 1 then
+      sourceTitle = NS.LT(label == "Vendors" and "Vendor locations" or label) .. " (" .. tostring(count) .. ")"
+    elseif vendor then
+      sourceTitle, sourceName, sourceZone = interactions:GetVendorSourceText(primary)
+    else
+      sourceTitle = CardSourceText(record, true)
+    end
+    local clickable = count > 1 or (vendor and primary.mapID ~= nil)
+    cardSource.label:SetText(sourceTitle)
+    SetTextColor(cardSource.label, clickable and COLOR.accent or COLOR.text)
+    cardSource.name:SetText(sourceName or "")
+    cardSource.zone:SetText(sourceZone or "")
+    cardSource.indicator:SetText(count > 1 and "v" or ">")
+    cardSource.indicator:SetShown(clickable)
+    cardSource.label:SetPoint("TOPRIGHT", clickable and -16 or 0, -1)
+    cardSource:SetHeight(sourceZone and sourceZone ~= "" and 42 or sourceName and sourceName ~= "" and 28 or 16)
+    cardSource:EnableMouse(clickable)
+    cardSource.actionHint = count > 1 and "Click to choose a location and open its map" or "Click: Open Map"
+    row.attributes:SetText(NS.Systems.Housing:GetCategoryPath(record) or "")
+    row.budget:SetText(record.budgetCost and tostring(record.budgetCost) or "")
     local factionTexture = FactionTexture(record.faction)
     row._factionTexture = factionTexture
     row.faction:SetTexture(factionTexture)
@@ -844,7 +923,14 @@ function CatalogView:BindItemRow(row, record, columns, rowWidth, lightweight)
   row.tracked:ClearAllPoints()
   row.faction:ClearAllPoints()
   row.imageBG:ClearAllPoints()
-  if columns > 1 then
+  local grid = columns > 1
+  row.cardSource:SetShown(grid)
+  row.cardDivider:SetShown(grid)
+  local showBudget = grid and record.budgetCost ~= nil
+  row.budgetIcon:SetShown(showBudget)
+  row.budget:SetShown(showBudget)
+  if grid then
+    row.cardDivider:SetColorTexture(COLOR.border[1], COLOR.border[2], COLOR.border[3], 0.8)
     row.imageBG:SetPoint("TOPLEFT", 8, -8)
     row.imageBG:SetPoint("TOPRIGHT", -8, -8)
     row.imageBG:SetHeight(158)
@@ -862,33 +948,19 @@ function CatalogView:BindItemRow(row, record, columns, rowWidth, lightweight)
     row.dye:SetSize(math.max(58, math.min(rowWidth - 24, 10 + (row.dye.text:GetStringWidth() or 50))), 16)
     row.dye:SetPoint("BOTTOMLEFT", row.imageBG, "BOTTOMLEFT", 2, 2)
     row.dye:SetShown(row._dyeLabel ~= nil)
-    row.requirement:SetHeight((row._requirementCount or 0) > 1 and 34 or 18)
-    row.requirement:SetPoint("TOPLEFT", 10, -245)
-    row.requirement:SetPoint("TOPRIGHT", -10, -245)
-    row.requirement:SetShown(row._requirementLabel ~= nil)
-    row.requirement.text:ClearAllPoints()
-    row.requirement.text:SetPoint("LEFT", 3, 0)
-    row.requirement.text:SetPoint("RIGHT", -3, 0)
-    row.requirement.text:SetJustifyH("LEFT")
-    row.requirement.text:SetWordWrap(false)
-    row.title:SetPoint("TOPLEFT", 10, -177)
-    row.title:SetPoint("TOPRIGHT", -10, -177)
+    row.requirement:SetHeight(math.max(1, row._requirementCount) * 15)
+    row.requirement:SetPoint("TOPLEFT", row.cardSource, "BOTTOMLEFT", 0, -2)
+    row.requirement:SetPoint("TOPRIGHT", row.cardSource, "BOTTOMRIGHT", 0, -2)
+    row.requirement:SetShown(row._requirementCount > 0)
+    row.title:SetPoint("TOPLEFT", 10, -170)
+    row.title:SetPoint("TOPRIGHT", -10, -170)
     row.title:SetJustifyH("LEFT")
     row.title:SetWordWrap(true)
-    row.attributes:SetPoint("TOPLEFT", 10, -213)
-    row.attributes:SetPoint("TOPRIGHT", -10, -213)
-    row.meta:SetPoint("BOTTOMLEFT", 10, 10)
-    row.meta:SetPoint("BOTTOMRIGHT", (row._sourceCount or 0) > 1 and -90 or -10, 10)
-    row.meta:SetJustifyH("LEFT")
-    row.meta:SetWordWrap(true)
-    row.favorite:SetPoint("TOPLEFT", 13, -13)
-    row.faction:SetSize(24, 24)
-    row.faction:SetPoint("TOPRIGHT", row.imageBG, "TOPRIGHT", -8, -8)
-    row.faction:SetShown(row._factionTexture ~= nil)
-    row.tracked:SetPoint("TOPRIGHT", -12, -42)
-    row.sources:SetSize(76, 17)
-    row.sources:SetPoint("BOTTOMRIGHT", -8, 7)
-    row.sources:SetShown((row._sourceCount or 0) > 1)
+    row.attributes:SetPoint("TOPLEFT", 10, -211)
+    row.attributes:SetPoint("TOPRIGHT", -10, -211)
+    row.favorite:SetPoint("TOPRIGHT", -13, -13)
+    row.faction:Hide()
+    row.sources:Hide()
   elseif NS.Systems.Database:GetProfile().ui.view == "text" then
     local catalogOnly = NS.Systems.Database:GetProfile().ui.catalogOnly == true
     row.imageBG:Hide()
@@ -962,9 +1034,9 @@ function CatalogView:BindItemRow(row, record, columns, rowWidth, lightweight)
     row.faction:SetPoint("RIGHT", row.tracked, "LEFT", -7, 0)
     row.faction:SetShown(row._factionTexture ~= nil)
   end
-  if columns > 1 then row.attributes:Show() end
+  if grid then row.attributes:Show() end
   local profile = NS.Systems.Database:GetProfile()
-  row.meta:SetShown(profile.ui.catalogOnly == true or (profile.ui.view ~= "text" and profile.ui.compact ~= true))
+  row.meta:SetShown(not grid and (profile.ui.catalogOnly == true or (profile.ui.view ~= "text" and profile.ui.compact ~= true)))
   local preview = self.frame.compactPreview
   row._compactSelected = profile.ui.catalogOnly == true and preview and preview:IsShown() and self.selected == record
   Backdrop(row, row._compactSelected and COLOR.hover or COLOR.panel, row._compactSelected and COLOR.accent or COLOR.border)
@@ -989,6 +1061,10 @@ function CatalogView:BindGroupRow(row, entry)
   row.requirement:Hide()
   row.sources:Hide()
   row.attributes:Hide()
+  row.cardSource:Hide()
+  row.cardDivider:Hide()
+  row.budgetIcon:Hide()
+  row.budget:Hide()
   row.favorite:SetRecord(nil)
   row.tracked:Hide()
   row.faction:Hide()
@@ -2389,6 +2465,8 @@ function CatalogView:Create()
       if frame:IsShown() then return end
       CatalogView:ReleaseCatalogPage()
       CatalogView.selected = nil
+      NS.Systems.SearchIndex:Invalidate()
+      NS.UI.Controls:CollectGarbageIncrementally()
     end)
   end)
   self.frame = frame
@@ -2400,6 +2478,9 @@ function CatalogView:ReleaseCatalogPage()
   if not frame or frame._catalogReleased then return end
   frame._catalogReleased = true
   frame.catalogScrollOffset = frame.scroll and frame.scroll:GetVerticalScroll() or 0
+  self:ReleaseQueryView()
+  frame.filteredRecords = nil
+  frame.groupEntries = nil
   for index = 1, #(frame.rows or {}) do
     local row = frame.rows[index]
     row.record = nil

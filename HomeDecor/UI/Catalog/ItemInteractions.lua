@@ -139,16 +139,80 @@ local function SourceName(record)
   return table.concat(values, "  ·  ")
 end
 
+local function VendorFaction(record)
+  local faction = record.sourceFaction or record.faction
+  local alliance, horde, neutral
+  for _, value in pairs(type(faction) == "table" and faction or { faction }) do
+    local name = tostring(value):lower()
+    alliance = alliance or name == "alliance"
+    horde = horde or name == "horde"
+    neutral = neutral or name == "neutral"
+    if name == "both" then alliance, horde = true, true end
+  end
+  if neutral then return "Neutral" end
+  if alliance and horde then return "Both" end
+  if alliance then return "Alliance" end
+  if horde then return "Horde" end
+end
+
+local function IsVendorSource(record)
+  return record.sourceType == "vendor" or record.sourceType == "pvp"
+end
+
+local function VendorName(record)
+  local name = record.sourceName or record.vendorName
+  if not name and record.sourceID and NS.Systems.NPCNames then name = NS.Systems.NPCNames:Get(record.sourceID) end
+  return name and tostring(name):lower() or nil
+end
+
+-- One vendor can be stored several times: phased NPC IDs, parent-map coordinates, or a PvP copy.
+local function SameVendor(left, right)
+  if not IsVendorSource(left) or not IsVendorSource(right) then return false end
+  if tostring(left.zone or ""):lower() ~= tostring(right.zone or ""):lower() then return false end
+  local leftFaction, rightFaction = VendorFaction(left), VendorFaction(right)
+  if (leftFaction == "Alliance" and rightFaction == "Horde") or (leftFaction == "Horde" and rightFaction == "Alliance") then return false end
+  local index = NS.Systems.VendorIndex
+  local leftID, rightID = index:GetCanonicalID(left.sourceID), index:GetCanonicalID(right.sourceID)
+  if leftID and leftID == rightID then return true end
+  local leftName = VendorName(left)
+  return leftName ~= nil and leftName == VendorName(right)
+end
+
+local function VendorSourceScore(record)
+  local faction = VendorFaction(record)
+  return (record.mapID and 4 or 0) + (record.sourceType == "vendor" and 2 or 0) + (faction and faction ~= "Neutral" and 1 or 0)
+end
+
+function ItemInteractions:GetVendorSourceText(record)
+  local faction = VendorFaction(record)
+  local title = NS.LT("Vendor")
+  if faction == "Both" then
+    title = NS.LT("Alliance") .. " / " .. NS.LT("Horde") .. "  ·  " .. title
+  elseif faction then
+    title = NS.LT(faction) .. "  ·  " .. title
+  end
+  local name = record.sourceName or record.vendorName
+  if not name and record.sourceID and NS.Systems.NPCNames then name = NS.Systems.NPCNames:Get(record.sourceID) end
+  local zone = record.zone
+  return title, tostring(name or ""), zone and zone ~= name and tostring(zone) or ""
+end
+
 function ItemInteractions:BuildSources(record)
   if not record then return {} end
   local catalog = NS.Systems.Catalog
   local sources, seen = {}, {}
   local function AddSource(candidate)
-    local key = table.concat({ tostring(candidate.sourceType or ""), tostring(candidate.sourceID or ""), tostring(candidate.sourceName or candidate.vendorName or ""), tostring(candidate.zone or ""), tostring(candidate.mapID or ""), tostring(candidate.mapX or ""), tostring(candidate.mapY or "") }, "\031")
-    if not seen[key] then
-      seen[key] = true
-      sources[#sources + 1] = candidate
+    local faction = candidate.sourceType == "vendor" and VendorFaction(candidate) or nil
+    local key = table.concat({ tostring(candidate.sourceType or ""), tostring(candidate.sourceID or ""), tostring(candidate.sourceName or candidate.vendorName or ""), tostring(candidate.zone or ""), tostring(candidate.mapID or ""), tostring(candidate.mapX or ""), tostring(candidate.mapY or ""), faction or "" }, "\031")
+    if seen[key] then return end
+    seen[key] = true
+    for index = 1, #sources do
+      if SameVendor(sources[index], candidate) then
+        if VendorSourceScore(candidate) > VendorSourceScore(sources[index]) then sources[index] = candidate end
+        return
+      end
     end
+    sources[#sources + 1] = candidate
   end
   local function AddLocations(owner)
     for index = 1, #(owner.dropLocations or {}) do
@@ -171,7 +235,11 @@ function ItemInteractions:BuildSources(record)
     end
   end
   if #sources == 0 then sources[1] = record end
-  table.sort(sources, function(left, right) return SourceName(left) < SourceName(right) end)
+  table.sort(sources, function(left, right)
+    local leftName, rightName = SourceName(left), SourceName(right)
+    if leftName ~= rightName then return leftName < rightName end
+    return (VendorFaction(left) or "") < (VendorFaction(right) or "")
+  end)
   return sources
 end
 
@@ -207,9 +275,22 @@ function ItemInteractions:CreateSourcePopup()
   frame.heading = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   frame.heading:SetPoint("TOPLEFT", 12, -10)
   NS.UI.Controls:TextColor(frame.heading, "accent")
+  local controls = NS.UI.Controls
+  local scroll = controls:CreateScrollFrame(frame)
+  scroll:SetPoint("TOPLEFT", 10, -30)
+  scroll:SetPoint("BOTTOMRIGHT", -24, 8)
+  local content = CreateFrame("Frame", nil, scroll)
+  content:SetSize(226, 1)
+  controls:ConfigureScrollFrame(scroll, content, { step = 36 })
+  frame.scroll = scroll
+  frame.content = content
   frame.rows = {}
   frame:SetPropagateKeyboardInput(true)
   frame:SetScript("OnKeyDown", function(_, key) if key == "ESCAPE" then frame:Hide() end end)
+  frame:SetScript("OnUpdate", function(self)
+    local anchor = self._hdTransientAnchor
+    if self.cardRecord and anchor and anchor:GetParent().record ~= self.cardRecord then self:Hide() end
+  end)
   frame:SetScript("OnLeave", function()
     if _G.C_Timer and _G.C_Timer.After then
       _G.C_Timer.After(0.25, function()
@@ -226,30 +307,39 @@ end
 function ItemInteractions:CreateSourceRow(frame, index)
   local row = frame.rows[index]
   if row then return row end
-  row = CreateFrame("Button", nil, frame)
-  row:SetFrameLevel(frame:GetFrameLevel() + 2)
+  row = CreateFrame("Button", nil, frame.content)
+  row:SetFrameLevel(frame.content:GetFrameLevel() + 2)
   row:EnableMouse(true)
   row:RegisterForClicks("LeftButtonUp")
-  row:SetSize(236, 18)
-  row:SetPoint("TOPLEFT", 12, -30 - (index - 1) * 22)
-  row:SetHighlightTexture("Interface\\Buttons\\UI-Listbox-Highlight2")
-  row.text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  row.text:SetPoint("LEFT")
-  row.text:SetPoint("RIGHT")
+  row.text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  row.text:SetPoint("TOPLEFT", 4, -3)
+  row.text:SetPoint("TOPRIGHT", -4, -3)
   row.text:SetJustifyH("LEFT")
+  row.text:SetWordWrap(false)
+  row.detail = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  row.detail:SetPoint("TOPLEFT", 4, -18)
+  row.detail:SetPoint("TOPRIGHT", -4, -18)
+  row.detail:SetJustifyH("LEFT")
+  row.detail:SetWordWrap(false)
+  NS.UI.Controls:TextColor(row.detail, "muted")
   row:SetScript("OnEnter", function(button)
-    if not button.record or not _G.GameTooltip then return end
+    if not button.record then return end
+    if button.record.mapID then NS.UI.Controls:TextColor(button.text, "accent") end
+    if not _G.GameTooltip then return end
     _G.GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
     _G.GameTooltip:ClearLines()
-    _G.GameTooltip:AddLine(button.record.sourceName or "Drop location", 1, 0.82, 0)
-    _G.GameTooltip:AddLine(" ")
-    _G.GameTooltip:AddLine(button.record.mapID and "Click: Open Map" or "Map location unavailable", 0.8, 0.8, 0.8)
+    _G.GameTooltip:AddLine(SourceName(button.record), 1, 0.82, 0, true)
+    _G.GameTooltip:AddLine(NS.LT(button.record.mapID and "Click: Open Map" or "Map location unavailable"), 0.8, 0.8, 0.8)
     _G.GameTooltip:Show()
   end)
-  row:SetScript("OnLeave", function() if _G.GameTooltip then _G.GameTooltip:Hide() end end)
+  NS.UI.Controls:ForwardScrollWheel(row, frame.scroll)
+  row:SetScript("OnLeave", function(button)
+    NS.UI.Controls:TextColor(button.text, "text")
+    if _G.GameTooltip then _G.GameTooltip:Hide() end
+  end)
   row:SetScript("OnClick", function(button)
     local selected = button.record
-    if not selected then return end
+    if not selected or not selected.mapID then return end
     frame:Hide()
     ItemInteractions:OpenMap(selected)
   end)
@@ -257,24 +347,54 @@ function ItemInteractions:CreateSourceRow(frame, index)
   return row
 end
 
-function ItemInteractions:ShowSources(anchor, record)
+function ItemInteractions:ShowSources(anchor, record, fromCard)
   local count, label, sources = self:GetSourceInfo(record)
   if #sources == 0 then return false end
   if _G.GameTooltip then _G.GameTooltip:Hide() end
   local frame = self:CreateSourcePopup()
-  frame.sources = sources
-  frame.heading:SetText(label .. " (" .. tostring(count) .. ")")
+  if fromCard and frame:IsShown() and frame._hdTransientAnchor == anchor and frame.cardRecord == record then
+    frame:Hide()
+    return true
+  end
+  frame.cardRecord = fromCard and record or nil
+  frame.heading:SetText(NS.LT(label) .. " (" .. tostring(count) .. ")")
   NS.UI.Controls:SetTransientAnchor(frame, anchor)
-  frame:SetHeight(math.max(220, 36 + #sources * 22))
+  local height = 0
   for index = 1, #sources do
     local row = self:CreateSourceRow(frame, index)
-    row.record = sources[index]
-    row.text:SetText("• " .. SourceName(sources[index]))
+    local source = sources[index]
+    row.record = source
+    local title, detail
+    if source.sourceType == "vendor" then
+      local name, zone
+      title, name, zone = self:GetVendorSourceText(source)
+      detail = zone
+      if name ~= "" then title = title .. "  ·  " .. name end
+    else
+      title = SourceName(source)
+    end
+    local hasDetail = detail ~= nil and detail ~= ""
+    local rowHeight = hasDetail and 36 or 22
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", 0, -height)
+    row:SetPoint("TOPRIGHT", 0, -height)
+    row:SetHeight(rowHeight)
+    row.text:SetText(title)
+    row.detail:SetText(detail or "")
+    row.detail:SetShown(hasDetail)
     row:Show()
+    height = height + rowHeight
   end
   for index = #sources + 1, #frame.rows do frame.rows[index]:Hide() end
   frame:ClearAllPoints()
-  frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 10, 0)
+  frame:SetHeight(38 + math.min(height, 252))
+  frame.content:SetHeight(height)
+  NS.UI.Controls:ResetScrollFrame(frame.scroll, false)
+  if fromCard then
+    frame:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -3)
+  else
+    frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 10, 0)
+  end
   frame:Show()
   return true
 end
@@ -294,9 +414,9 @@ function ItemInteractions:OpenMap(record)
   return NS.Systems.MapPins:Open(record)
 end
 
-function ItemInteractions:OpenSource(anchor, record)
+function ItemInteractions:OpenSource(anchor, record, fromCard)
   local count, _, sources = self:GetSourceInfo(record)
-  if count > 1 then return self:ShowSources(anchor, record) end
+  if count > 1 then return self:ShowSources(anchor, record, fromCard) end
   return self:OpenMap(sources[1] or record)
 end
 

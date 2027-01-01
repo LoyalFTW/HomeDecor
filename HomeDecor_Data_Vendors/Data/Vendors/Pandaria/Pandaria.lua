@@ -67,7 +67,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
     source={
       id=59908,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Either Shrine in Vale of Eternal Blossoms",
       worldmap="390:6320:2210"
     },
@@ -164,7 +164,7 @@ NS.Data.Vendors["Pandaria"]["Pandaria"] = {
     source={
       id=64032,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Vale of Eternal Blossoms - Shrine of Seven Stars",
       worldmap="390:8520:6160"
     },

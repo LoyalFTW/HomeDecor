@@ -181,8 +181,9 @@ function AltProfessions:EnsurePrices()
     pricing.invalidated = false
     pricing.scanning = false
     AltProfessions.priceScan = false
-    if pricing.panel and pricing.panel:IsShown() then pricing:UpdateHeader() pricing:UpdateMetrics() pricing:Render() end
+    if pricing.panel and pricing.panel:IsVisible() then pricing:UpdateHeader() pricing:UpdateMetrics() pricing:Render() end
     AltProfessions:Refresh()
+    pricing:ReleasePrices()
   end
   step()
 end
@@ -671,7 +672,7 @@ end
 
 function AltProfessions:Refresh()
   local frame = self.panel
-  if not frame or not frame:IsShown() then return end
+  if not frame or not frame:IsVisible() then return end
   local items = self:GetSettings().mode == "items"
   self:BuildModels(items)
   self:EnsurePrices()
@@ -963,12 +964,25 @@ function AltProfessions:Create(parent)
   frame.trainerButton:SetPoint("TOPRIGHT", -10, -8)
   frame.trainerButton:SetScript("OnClick", function(self) AltProfessions:OpenTrainers(self) end)
   frame:SetScript("OnShow", function() AltProfessions:Refresh() end)
-  frame:SetScript("OnHide", function() NS.UI.Dropdown:Hide() end)
+  frame:SetScript("OnHide", function()
+    NS.UI.Dropdown:Hide()
+    AltProfessions.characterModel = nil
+    AltProfessions.professionModel = nil
+    AltProfessions.recipeModel = nil
+    AltProfessions.accountRecipes = nil
+    AltProfessions.opportunityProfits = nil
+    for _, row in ipairs(frame.characterRows) do row.data = nil end
+    for _, row in ipairs(frame.recipeRows) do row.data = nil end
+    C_Timer.After(0, function()
+      if NS.UI.DecorPricing then NS.UI.DecorPricing:ReleasePrices() end
+      Controls():CollectGarbageIncrementally()
+    end)
+  end)
   NS.OnMessage("HOMEDECOR_ALT_PROFESSIONS_UPDATED", function()
-    if AltProfessions.panel and AltProfessions.panel:IsShown() then AltProfessions:Refresh() end
+    if AltProfessions.panel and AltProfessions.panel:IsVisible() then AltProfessions:Refresh() end
   end)
   NS.Systems.ItemResolver:Subscribe(self, function()
-    if AltProfessions.panel and AltProfessions.panel:IsShown() then RequestRefresh() end
+    if AltProfessions.panel and AltProfessions.panel:IsVisible() then RequestRefresh() end
   end)
   self:SetMode(self:GetSettings().mode)
   return frame

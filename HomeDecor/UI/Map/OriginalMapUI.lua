@@ -204,6 +204,16 @@ function MapDirectory:Create()
   frame.empty:SetText("No HomeDecor decor on this map.")
   TextColor(frame.empty, C.muted)
   frame:SetScript("OnShow", function() MapDirectory:Refresh() end)
+  frame:SetScript("OnHide", function()
+    MapDirectory.records = {}
+    for _, row in ipairs(frame.rows) do
+      row.record = nil
+      row.sourceKey = nil
+      row.header = nil
+      row.icon:SetTexture(nil)
+    end
+    Controls:CollectGarbageIncrementally()
+  end)
   frame:Hide()
   self.frame = frame
   return frame

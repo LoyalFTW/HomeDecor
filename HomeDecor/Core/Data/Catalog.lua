@@ -3,61 +3,16 @@ local _, NS = ...
 local Catalog = {
   byID = {},
   ordered = {},
-  categories = {},
   byIdentity = {},
   revision = 0,
 }
 NS.Systems.Catalog = Catalog
 
-local function CopyRecord(source)
-  return {
-    id = source.id,
-    decorID = source.decorID,
-    itemID = source.itemID,
-    title = source.title,
-    icon = source.icon,
-    category = source.category,
-    subcategory = source.subcategory,
-    profession = source.profession,
-    expansion = source.expansion,
-    zone = source.zone,
-    worldmap = source.worldmap,
-    mapID = source.mapID,
-    mapX = source.mapX,
-    mapY = source.mapY,
-    faction = source.faction,
-    sourceType = source.sourceType,
-    sourceID = source.sourceID,
-    sourceName = source.sourceName,
-    eventStartDate = source.eventStartDate,
-    eventEndDate = source.eventEndDate,
-    skillID = source.skillID,
-    vendorName = source.vendorName,
-    requirements = source.requirements,
-    metadata = source.metadata,
-    searchText = source.searchText,
-    budgetCost = source.budgetCost,
-    currency = source.currency,
-    currencyType = source.currencyType,
-    costs = source.costs,
-    classRestriction = source.classRestriction,
-    raceRestriction = source.raceRestriction,
-    size = source.size,
-    colors = source.colors,
-    looks = source.looks,
-    note = source.note,
-    dyeable = source.dyeable,
-    storageKey = source.storageKey,
-    displayMeta = source.displayMeta,
-    favoriteKey = source.favoriteKey,
-    displayDyeable = source.displayDyeable,
-    alternateSources = source.alternateSources,
-    dropLocations = source.dropLocations,
-  }
-end
-
 local function DistinctSource(left, right)
   local fields = { "sourceType", "sourceID", "sourceName", "vendorName", "zone", "worldmap" }
+  if left.sourceType == "vendor" and right.sourceType == "vendor" and
+    type(left.sourceFaction) == "string" and type(right.sourceFaction) == "string" and
+    left.sourceFaction:lower() ~= right.sourceFaction:lower() then return true end
   for index = 1, #fields do
     local field = fields[index]
     if left[field] ~= nil and right[field] ~= nil and tostring(left[field]) ~= tostring(right[field]) then return true end
@@ -81,7 +36,6 @@ end
 function Catalog:Reset()
   wipe(self.byID)
   wipe(self.ordered)
-  wipe(self.categories)
   wipe(self.byIdentity)
   self.revision = self.revision + 1
 end
@@ -90,7 +44,8 @@ function Catalog:Add(source)
   if type(source) ~= "table" then return nil end
   local key = RecordKey(source)
   if not key then return nil end
-  local record = CopyRecord(source)
+  local record = {}
+  for field, value in pairs(source) do record[field] = value end
   local current = self.byID[key]
   if current then
     if DistinctSource(current, record) then
@@ -110,13 +65,6 @@ function Catalog:Add(source)
   record.storageKey = key
   record.favoriteKey = record.itemID and ("item:" .. tostring(record.itemID)) or record.decorID and ("decor:" .. tostring(record.decorID)) or nil
   self.ordered[#self.ordered + 1] = record
-  local category = record.category or "Uncategorized"
-  local bucket = self.categories[category]
-  if not bucket then
-    bucket = {}
-    self.categories[category] = bucket
-  end
-  bucket[#bucket + 1] = record
   self.revision = self.revision + 1
   return record
 end
@@ -131,8 +79,14 @@ function Catalog:Finalize()
     local record = self.ordered[index]
     local key = IdentityKey(record)
     if key then
-      self.byIdentity[key] = self.byIdentity[key] or {}
-      self.byIdentity[key][#self.byIdentity[key] + 1] = record
+      local matches = self.byIdentity[key]
+      if not matches then
+        self.byIdentity[key] = record
+      elseif matches[1] then
+        matches[#matches + 1] = record
+      else
+        self.byIdentity[key] = { matches, record }
+      end
     end
   end
   self:Sort(NS.Systems.QueryState and NS.Systems.QueryState:GetSort() or "name")
@@ -140,13 +94,21 @@ end
 
 function Catalog:GetMatches(record)
   local key = IdentityKey(record)
-  if key and self.byIdentity[key] then return self.byIdentity[key] end
+  local matches = key and self.byIdentity[key]
+  if matches then return matches[1] and matches or { matches } end
   return record and { record } or {}
 end
 
 function Catalog:Sort(mode)
   local sizeOrder = { Tiny = 1, Small = 2, Medium = 3, Large = 4, Huge = 5 }
-  local keys = {}
+  local field = (mode == "category" or mode == "category_desc") and "category"
+    or (mode == "subcategory" or mode == "subcategory_desc") and "subcategory"
+    or (mode == "source" or mode == "source_desc") and "source"
+    or (mode == "budget" or mode == "size") and mode
+    or "name"
+  local descending = mode == "name_desc" or mode == "category_desc" or mode == "subcategory_desc" or mode == "source_desc"
+  local names = {}
+  local values = field == "name" and names or {}
   local function Name(record)
     local resolved = NS.Systems.Housing and NS.Systems.Housing:GetSearchName(record) or ""
     if resolved ~= "" then return resolved end
@@ -154,36 +116,29 @@ function Catalog:Sort(mode)
   end
   for index = 1, #self.ordered do
     local record = self.ordered[index]
-    local category, subcategory
-    if (mode == "category" or mode == "category_desc" or mode == "subcategory" or mode == "subcategory_desc") and NS.Systems.Housing then
-      category, subcategory = NS.Systems.Housing:GetCategoryNames(record)
+    if field == "category" or field == "subcategory" then
+      local category, subcategory
+      if NS.Systems.Housing then category, subcategory = NS.Systems.Housing:GetCategoryNames(record) end
+      local label = field == "category" and category or subcategory
+      values[record] = tostring(label or subcategory or record.subcategory or ""):lower()
+    elseif field == "source" then
+      values[record] = (tostring(record.sourceType or "") .. "\031" .. tostring(record.sourceName or record.vendorName or "") .. "\031" .. tostring(record.zone or "")):lower()
+    elseif field == "budget" then
+      values[record] = tonumber(record.budgetCost) or math.huge
+    elseif field == "size" then
+      values[record] = sizeOrder[record.size] or math.huge
     end
-    keys[record] = {
-      name = Name(record),
-      category = tostring(category or subcategory or record.subcategory or ""):lower(),
-      subcategory = tostring(subcategory or record.subcategory or ""):lower(),
-      source = table.concat({ tostring(record.sourceType or ""), tostring(record.sourceName or record.vendorName or ""), tostring(record.zone or "") }, "\031"):lower(),
-      id = tonumber(record.decorID or record.itemID or record.id) or 0,
-      budget = tonumber(record.budgetCost) or math.huge,
-      size = sizeOrder[record.size] or math.huge,
-    }
+    names[record] = Name(record)
   end
   table.sort(self.ordered, function(a, b)
-    local left, right = keys[a], keys[b]
-    local field = (mode == "category" or mode == "category_desc") and "category"
-      or (mode == "subcategory" or mode == "subcategory_desc") and "subcategory"
-      or (mode == "source" or mode == "source_desc") and "source"
-      or mode == "budget" and "budget"
-      or mode == "size" and "size"
-      or "name"
-    local leftValue, rightValue = left[field], right[field]
+    local leftValue, rightValue = values[a], values[b]
     if leftValue ~= rightValue then
-      local descending = mode == "name_desc" or mode == "category_desc" or mode == "subcategory_desc" or mode == "source_desc"
       if descending then return leftValue > rightValue end
       return leftValue < rightValue
     end
-    if left.name ~= right.name then return left.name < right.name end
-    return left.id < right.id
+    local leftName, rightName = names[a], names[b]
+    if leftName ~= rightName then return leftName < rightName end
+    return (tonumber(a.decorID or a.itemID or a.id) or 0) < (tonumber(b.decorID or b.itemID or b.id) or 0)
   end)
   self.revision = self.revision + 1
 end

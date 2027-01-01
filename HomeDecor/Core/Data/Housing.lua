@@ -11,6 +11,7 @@ local DISPLAY_CAPACITY = 128
 local searchNames = {}
 local dyeable = {}
 local categoryNames = {}
+local subcategoryNames = {}
 local catalogEntryType = 1
 local catalogDiscoveryAttempted = false
 local vendorClasses = {
@@ -197,9 +198,16 @@ function Housing:GetCategoryNames(record)
   local api = _G.C_HousingCatalog and _G.C_HousingCatalog.GetCatalogCategoryAndSubcategoryNames
   if info and type(info.subcategoryIDs) == "table" and api then
     for index = 1, #info.subcategoryIDs do
-      local ok, category, subcategory = pcall(api, info.subcategoryIDs[index])
-      if ok and Accessible(category) and Accessible(subcategory) and (category ~= "" or subcategory ~= "") then
-        local result = { category = category ~= "" and tostring(category) or nil, subcategory = subcategory ~= "" and tostring(subcategory) or nil }
+      local subcategoryID = info.subcategoryIDs[index]
+      local result = Accessible(subcategoryID) and subcategoryNames[subcategoryID]
+      if not result and Accessible(subcategoryID) then
+        local ok, category, subcategory = pcall(api, subcategoryID)
+        if ok and Accessible(category) and Accessible(subcategory) and (category ~= "" or subcategory ~= "") then
+          result = { category = category ~= "" and tostring(category) or nil, subcategory = subcategory ~= "" and tostring(subcategory) or nil }
+          subcategoryNames[subcategoryID] = result
+        end
+      end
+      if result then
         if key then categoryNames[key] = result end
         return result.category, result.subcategory
       end
@@ -268,14 +276,11 @@ function Housing:GetDyeableLabel(record)
 end
 
 function Housing:GetCatalogDyeableLabel(record)
-  if record and record.displayDyeable ~= nil then return record.displayDyeable or nil end
   local class = self:GetClassRestriction(record)
-  local value
-  if record and record.dyeable == true and class then value = "Dyeable - " .. class
-  elseif record and record.dyeable == true then value = "Dyeable"
-  else value = class end
-  if record then record.displayDyeable = value or false end
-  return value
+  if record and record.dyeable == true then
+    return class and ("Dyeable - " .. class) or "Dyeable"
+  end
+  return class
 end
 
 function Housing:GetClassRestriction(record)
@@ -289,6 +294,7 @@ function Housing:Clear()
   wipe(searchNames)
   wipe(dyeable)
   wipe(categoryNames)
+  wipe(subcategoryNames)
   displayHead = 1
   displaySize = 0
   catalogEntryType = 1

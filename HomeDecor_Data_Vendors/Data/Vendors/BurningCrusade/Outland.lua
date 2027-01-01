@@ -24,7 +24,7 @@ NS.Data.Vendors["BurningCrusade"]["Outland"] = {
     source={
       id=151941,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Deeprun Tram",
       worldmap="499:4178:8467"
     },

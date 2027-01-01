@@ -259,7 +259,7 @@ NS.Data.Vendors["Midnight"]["FoundersPoint"] = {
       {decorID=17358, source={type="vendor", itemID=265653, currency="750000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Tan"}, budgetCost=3, size="Medium"},
       {decorID=17359, source={type="vendor", itemID=265654, currency="750000", currencytype="money"}, dyeable=true, colors={"Copper","Dark Brown","Gray"}, budgetCost=3, size="Medium"},
       {decorID=18614, source={type="vendor", itemID=267075, currency="750000", currencytype="money"}, colors={"Dark Brown","Dark Gray","Tan"}, budgetCost=3, size="Medium"},
-      {decorID=31514, source={type="vendor", name="Balen Starfinder", zone="Founder's Point", faction="Alliance", worldmap="2352:5226:3781", itemID=287524, currency="500000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
+      {decorID=31514, source={type="vendor", name="Balen Starfinder", zone="Founder's Point", faction="Neutral", worldmap="2352:5226:3781", itemID=287524, currency="500000", currencytype="money"}, dyeable=true, budgetCost=3, size="Medium", verified=true},
     }
   },
 

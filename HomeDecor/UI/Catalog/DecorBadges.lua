@@ -12,6 +12,7 @@ local textures = {
   silver = "Interface\\AddOns\\HomeDecor\\Media\\UI\\DecorBadgeSilver",
   outline = "Interface\\AddOns\\HomeDecor\\Media\\UI\\DecorBadgeOutline",
 }
+Badges.DefaultTexture = textures.cottage
 
 Badges.Styles = {
   { label = "Gold Cottage", value = "cottage" },
@@ -25,7 +26,7 @@ local function Render(texture, anchor)
   local size = math.min(16, anchor:GetWidth() * 0.7) * math.max(0.6, math.min(1.4, scale))
   local left = Settings:GetValue("decorBadgeSide", "right") == "left"
   local corner = left and "TOPLEFT" or "TOPRIGHT"
-  texture:SetTexture(textures[style] or textures.cottage)
+  texture:SetTexture(textures[style] or Badges.DefaultTexture)
   texture:SetSize(size, size)
   texture:ClearAllPoints()
   texture:SetPoint(corner, anchor, corner, left and -1 or 1, 1)

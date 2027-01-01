@@ -24,8 +24,6 @@ local candidates
 local candidatesRevision
 local priceCache = {}
 local priceCacheSignature
-local warmToken = 0
-local warmRunning = false
 
 local function PriceKey(candidate)
   if not candidate then return nil end
@@ -42,7 +40,7 @@ end
 local function PreparePriceCache()
   local signature = PriceSignature()
   if priceCacheSignature ~= signature then
-    wipe(priceCache)
+    priceCache = {}
     priceCacheSignature = signature
   end
   return signature
@@ -73,14 +71,12 @@ function MarketData:GetReagents(entry)
 end
 
 function MarketData:InvalidateRecipes()
-  wipe(reagentCache)
+  reagentCache = {}
 end
 
 function MarketData:InvalidatePrices()
-  wipe(priceCache)
+  priceCache = {}
   priceCacheSignature = PriceSignature()
-  warmToken = warmToken + 1
-  warmRunning = false
 end
 
 function MarketData:GetCachedPrice(candidate)
@@ -180,50 +176,5 @@ function MarketData:Price(candidate, result)
   return result
 end
 
-
-function MarketData:WarmPrices()
-  if warmRunning then return end
-  local source = NS.Systems.PriceSource
-  local available = source and source.GetAvailableSources and source.GetAvailableSources() or {}
-  if #available == 0 then return end
-  PreparePriceCache()
-  local list = self:BuildCandidates()
-  warmToken = warmToken + 1
-  local token = warmToken
-  local index = 1
-  warmRunning = true
-  local function step()
-    if token ~= warmToken then return end
-    local started = debugprofilestop and debugprofilestop()
-    local processed = 0
-    while index <= #list do
-      local candidate = list[index]
-      if not MarketData:GetCachedPrice(candidate) then
-        MarketData:Price(candidate, {})
-        processed = processed + 1
-      end
-      index = index + 1
-      if processed >= 4 then break end
-      if started and debugprofilestop() - started >= 2 then break end
-    end
-    if index <= #list then
-      C_Timer.After(0, step)
-    else
-      warmRunning = false
-      NS.SendMessage("HOMEDECOR_PRICE_CACHE_READY")
-    end
-  end
-  step()
-end
-
-local function QueueWarmPrices()
-  C_Timer.After(1, function() MarketData:WarmPrices() end)
-end
-
-NS.SafeRegisterEvent(MarketData, "PLAYER_LOGIN", QueueWarmPrices)
-NS.SafeRegisterEvent(MarketData, "ADDON_LOADED", function(name)
-  if name == "Auctionator" or name == "TradeSkillMaster" or name == "TSM_AppHelper" then QueueWarmPrices() end
-end)
-NS.OnMessage("HOMEDECOR_CATALOG_UPDATED", QueueWarmPrices)
 
 return MarketData

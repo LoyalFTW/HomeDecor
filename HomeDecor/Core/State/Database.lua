@@ -3,6 +3,91 @@ local _, NS = ...
 local Database = {}
 NS.Systems.Database = Database
 
+local packedSections = {
+  architect = "architectArchive",
+  blueprints = "blueprintsArchive",
+  altProfessions = "altProfessionsArchive",
+  decorPricing = "decorPricingArchive",
+  endeavors = "endeavorsArchive",
+}
+
+local function Unpack(value)
+  local encoding = _G.C_EncodingUtil
+  return encoding.DeserializeCBOR(encoding.DecompressString(encoding.DecodeBase64(value)))
+end
+
+local function SectionsEqual(left, right)
+  if type(left) ~= "table" then return left == right end
+  if type(right) ~= "table" then return false end
+  for key, value in pairs(left) do
+    if not SectionsEqual(value, right[key]) then return false end
+  end
+  for key in pairs(right) do
+    if left[key] == nil then return false end
+  end
+  return true
+end
+
+local function RestoreSection(profile, key)
+  local archiveKey = packedSections[key]
+  local value = profile[archiveKey]
+  if type(value) ~= "string" then return profile[key] end
+  local ok, section = pcall(Unpack, value)
+  if not ok or type(section) ~= "table" then return nil end
+  profile[key] = section
+  profile[archiveKey] = nil
+  return section
+end
+
+function Database:RestoreSection(key)
+  local profile = self:GetProfile()
+  if profile then return RestoreSection(profile, key) end
+end
+
+function Database:PackDormantData()
+  local encoding = _G.C_EncodingUtil
+  if not encoding then return end
+  local function Pack(section)
+    return encoding.EncodeBase64(encoding.CompressString(encoding.SerializeCBOR(section)))
+  end
+  local active = self:GetProfile()
+  for _, profile in pairs(HomeDecorDB.profiles or {}) do
+    if type(profile) == "table" then
+      for key, archiveKey in pairs(packedSections) do
+        local section = profile[key]
+        local content
+        if type(section) == "table" then
+          if key == "architect" then
+            content = section.layouts
+          elseif key == "blueprints" then
+            content = section.saved
+          elseif profile ~= active then
+            content = section
+          end
+        end
+        if not profile[archiveKey] and type(content) == "table" and next(content) then
+          local ok, archive = pcall(Pack, section)
+          if ok and type(archive) == "string" then
+            local verified, matches = pcall(function() return SectionsEqual(section, Unpack(archive)) end)
+            if verified and matches then
+              profile[archiveKey] = archive
+              profile[key] = nil
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+function Database:RestorePackedData()
+  for _, profile in pairs(HomeDecorDB and HomeDecorDB.profiles or {}) do
+    if type(profile) == "table" then
+      for key in pairs(packedSections) do RestoreSection(profile, key) end
+    end
+  end
+end
+
 local function CopyDefaults(source)
   local target = {}
   for key, value in pairs(source) do
@@ -69,6 +154,7 @@ local defaults = {
 function Database:Load()
   local foundry = _G.Foundry_1_0
   if not foundry or not foundry.DB then error(NS.Name .. " requires Foundry-1.0") end
+  self:RestorePackedData()
   local db = foundry.DB:New({
     name = NS.Name,
     sv = "HomeDecorDB",

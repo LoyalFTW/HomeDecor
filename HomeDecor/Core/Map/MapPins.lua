@@ -4,7 +4,6 @@ local MapPins = {
   active = {},
   free = {},
   seen = {},
-  byMap = {},
   byMapAll = {},
   mapParents = {},
   mapContinents = {},
@@ -390,15 +389,6 @@ local function NewPin(parent)
   return pin
 end
 
-function MapPins:Prewarm(parent)
-  if not parent then return end
-  while (#self.active + #self.free) < MAX_PINS do
-    local pin = NewPin(parent)
-    pin:Hide()
-    self.free[#self.free + 1] = pin
-  end
-end
-
 function MapPins:Acquire(parent)
   local pin = table.remove(self.free)
   if pin then
@@ -526,7 +516,6 @@ function MapPins:Layout()
 end
 
 function MapPins:RebuildTrackedIndex()
-  wipe(self.byMap)
   wipe(self.byMapAll)
   wipe(self.mapParents)
   wipe(self.mapContinents)
@@ -546,14 +535,8 @@ function MapPins:RebuildTrackedIndex()
       if NS.Systems.Tracker:IsTracked(record) then marker.tracked = true end
       return
     end
-    local locations = self.byMap[mapID]
-    if not locations then
-      locations = {}
-      self.byMap[mapID] = locations
-    end
     marker = { record = record, count = 1, tracked = NS.Systems.Tracker:IsTracked(record) }
     seen[key] = marker
-    locations[#locations + 1] = marker
     local all = self.byMapAll[mapID]
     if not all then
       all = {}
@@ -575,7 +558,6 @@ function MapPins:Refresh()
   local map = _G.WorldMapFrame
   local canvas = map and map.ScrollContainer and map.ScrollContainer.Child
   if not map or not canvas or not map:IsShown() then return end
-  self:Prewarm(canvas)
   local mapID = map:GetMapID()
   if not mapID then return end
   local locations = self.byMapAll[mapID]
@@ -635,7 +617,6 @@ function MapPins:Attach()
   local map = _G.WorldMapFrame
   if self.attached or not map then return end
   self.attached = true
-  self:Prewarm(map.ScrollContainer and map.ScrollContainer.Child)
   if NS.UI and NS.UI.MapDirectory then NS.UI.MapDirectory:Attach() end
   self.mapEvents = self.mapEvents or CreateFrame("Frame")
   self.mapEvents:RegisterEvent("PLAYER_ENTERING_WORLD")

@@ -133,7 +133,7 @@ function SearchIndex:Invalidate(record)
   if record then
     entries[record] = nil
   else
-    wipe(entries)
+    entries = setmetatable({}, { __mode = "k" })
   end
 end
 

@@ -132,7 +132,8 @@ function Collection:RequestSnapshot()
         return
       end
     end
-    local nextOwned = {}
+    local owned = Collection.owned
+    wipe(owned)
     local decorType = _G.Enum and _G.Enum.HousingCatalogEntryType and _G.Enum.HousingCatalogEntryType.Decor or 1
     local isSecret = _G.issecretvalue
     for index = 1, #results do
@@ -142,12 +143,10 @@ function Collection:RequestSnapshot()
         local recordID = entry.recordID
         local safe = not isSecret or (not isSecret(entryType) and not isSecret(recordID))
         if safe and type(entryType) == "number" and entryType == decorType and type(recordID) == "number" and recordID > 0 then
-          nextOwned[recordID] = true
+          owned[recordID] = true
         end
       end
     end
-    wipe(Collection.owned)
-    for recordID in pairs(nextOwned) do Collection.owned[recordID] = true end
     Invoke(searcher, "SetResultsUpdatedCallback", nil)
     Collection.snapshotReady = true
     Collection.hasSnapshot = true
@@ -158,7 +157,7 @@ function Collection:RequestSnapshot()
     NS.SendMessage("HOMEDECOR_COLLECTION_UPDATED")
   end
   local callbackSet = Invoke(searcher, "SetResultsUpdatedCallback", function()
-    if generation ~= Collection.generation then return end
+    if generation ~= Collection.generation or not Collection.loading then return end
     Collection.resultVersion = (Collection.resultVersion or 0) + 1
     local version = Collection.resultVersion
     if _G.C_Timer and _G.C_Timer.After then
@@ -176,6 +175,7 @@ function Collection:RequestSnapshot()
   end
   local started = Invoke(searcher, "RunSearch")
   if not started then
+    Invoke(searcher, "SetResultsUpdatedCallback", nil)
     self.loading = false
     self.searcher = nil
     return false

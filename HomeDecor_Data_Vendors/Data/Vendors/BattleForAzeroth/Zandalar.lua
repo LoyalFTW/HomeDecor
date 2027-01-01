@@ -10,7 +10,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=135459,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Nazmir",
       worldmap="863:3911:7947"
     },
@@ -27,7 +27,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=135804,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Vol'dun",
       worldmap="864:5669:4973"
     },
@@ -48,7 +48,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=143325,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Vol'dun",
       worldmap="864:5634:5048"
     },
@@ -90,7 +90,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=148924,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Zuldazar",
       worldmap="1165:5122:9508"
     },
@@ -109,7 +109,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=148924,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Zuldazar",
       worldmap="862:5838:6073"
     },
@@ -155,7 +155,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=252326,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Zuldazar",
       worldmap="1164:3694:5917"
     },
@@ -186,7 +186,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=252326,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Zuldazar",
       worldmap="862:5770:4414"
     },
@@ -260,7 +260,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=103030,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Zuldazar",
       worldmap=""
     },
@@ -287,7 +287,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=135804,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Vol'dun",
       worldmap="863:1177:4136"
     },
@@ -308,7 +308,7 @@ NS.Data.Vendors["BattleForAzeroth"]["Zandalar"] = {
     source={
       id=143325,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Vol'dun",
       worldmap="863:1132:4232"
     },

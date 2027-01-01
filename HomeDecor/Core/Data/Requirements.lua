@@ -248,20 +248,26 @@ function Requirements:Get(record)
   return result
 end
 
+function Requirements:DisplayLine(value, card)
+  local display = tostring(value.title or value.id or "Required")
+  if value.standing then display = display .. " - " .. tostring(value.standing) end
+  if value.met == true then
+    return "|TInterface\\RaidFrame\\ReadyCheck-Ready:14:14|t |cff40ff40" .. display .. "|r"
+  elseif value.kind == "reputation" then
+    return "|TInterface\\Icons\\Achievement_Reputation_01:14:14|t |cffff5b5b" .. display .. "|r"
+  elseif card and value.kind == "achievement" then
+    return "|TInterface\\Icons\\Achievement_General:14:14|t |cffffc862" .. display .. "|r"
+  elseif card and value.kind == "quest" then
+    return "|cffffd100!  " .. display .. "|r"
+  end
+  return "|cffffd100" .. (value.kind == "quest" and "! " or "* ") .. "|r|cffffffff" .. display .. "|r"
+end
+
 function Requirements:Display(record, values)
   values = values or self:Get(record)
   local lines = {}
   for index = 1, #values do
-    local value = values[index]
-    local display = tostring(value.title or value.id or "Required")
-    if value.standing then display = display .. " - " .. tostring(value.standing) end
-    if value.met == true then
-      lines[#lines + 1] = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14:14|t |cff40ff40" .. display .. "|r"
-    elseif value.kind == "reputation" then
-      lines[#lines + 1] = "|TInterface\\Icons\\Achievement_Reputation_01:14:14|t |cffff5b5b" .. display .. "|r"
-    else
-      lines[#lines + 1] = "|cffffd100" .. (value.kind == "quest" and "! " or "* ") .. "|r|cffffffff" .. display .. "|r"
-    end
+    lines[index] = self:DisplayLine(values[index])
   end
   return table.concat(lines, "\n")
 end

@@ -349,7 +349,7 @@ end
 
 function Statistics:RenderBreakdown()
   local frame = self.panel
-  if not frame or not frame:IsShown() or not self.model then return end
+  if not frame or not frame:IsVisible() or not self.model then return end
   local settings = self:GetSettings()
   local rows = self:GetRows()
   Controls():SetButtonSelected(frame.sourcesTab, settings.view == "sources")
@@ -420,7 +420,7 @@ end
 
 function Statistics:Refresh()
   local frame = self.panel
-  if not frame or not frame:IsShown() then return end
+  if not frame or not frame:IsVisible() then return end
   local model = self.model
   if not model or model.catalogRevision ~= NS.Systems.Catalog.revision or model.collectionRevision ~= NS.Systems.Collection.revision then model = self:BuildModel() end
   frame.overallPercent:SetText(tostring(model.percent) .. "%")
@@ -619,6 +619,9 @@ function Statistics:Create(parent)
   frame:SetScript("OnHide", function()
     Controls():CloseTransientPopups()
     for _, row in ipairs(frame.breakdownRows) do row.entry = nil end
+    Statistics.model = nil
+    Statistics.sortedRows = nil
+    Statistics.sortedRowsModel = nil
     Controls():CollectGarbageIncrementally()
   end)
   frame:SetScript("OnSizeChanged", function() Statistics:Layout() Statistics:RenderBreakdown() end)
@@ -640,11 +643,11 @@ function Statistics:Toggle()
 end
 
 NS.OnMessage("HOMEDECOR_ENDEAVORS_UPDATED", function()
-  if Statistics.panel and Statistics.panel:IsShown() then Statistics:RefreshEndeavors() end
+  if Statistics.panel and Statistics.panel:IsVisible() then Statistics:RefreshEndeavors() end
 end)
 
 NS.OnMessage("HOMEDECOR_SALES_UPDATED", function()
-  if Statistics.panel and Statistics.panel:IsShown() then Statistics:RefreshCrafting() end
+  if Statistics.panel and Statistics.panel:IsVisible() then Statistics:RefreshCrafting() end
 end)
 
 return Statistics

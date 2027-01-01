@@ -10,7 +10,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=76872,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap="525:4800:6600"
     },
@@ -23,7 +23,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=78564,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Lunarfall",
       worldmap="582:3850:3140"
     },
@@ -42,7 +42,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=79774,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap="590:4380:4740"
     },
@@ -60,7 +60,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=79812,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap="525:4800:6600"
     },
@@ -74,7 +74,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=81133,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Shadowmoon Valley (Draenor)",
       worldmap="539:4620:3930"
     },
@@ -87,7 +87,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=85427,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Lunarfall",
       worldmap="539:3100:1500"
     },
@@ -101,7 +101,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=85932,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormshield",
       worldmap="622:4660:7677"
     },
@@ -137,7 +137,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=85950,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Stormshield",
       worldmap="622:4097:5954"
     },
@@ -173,9 +173,9 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=86779,
       type="vendor",
-      faction="Neutral",
-      zone="Lunarfall",
-      worldmap="539:3100:1500"
+      faction="Horde",
+      zone="Frostwall",
+      worldmap="525:5200:5860"
     },
     items={
       {decorID=1354, source={type="vendor", itemID=245444, currency="250", currencytype=824}, colors={"Dark Brown","Dark Gray","Gray"}, budgetCost=3, size="Large"},
@@ -203,7 +203,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=87312,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap="525:4800:6600"
     },
@@ -233,7 +233,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=88220,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Lunarfall",
       worldmap="539:3100:1500"
     },
@@ -246,7 +246,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=88223,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Lunarfall",
       worldmap="582:3773:3589"
     },
@@ -278,7 +278,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=274250,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Shadowmoon Valley",
       worldmap="539:5805:2664"
     },
@@ -305,7 +305,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=274291,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Nagrand",
       worldmap="550:8211:4481"
     },
@@ -370,7 +370,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=87300,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap=""
     },
@@ -383,7 +383,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=108705,
       type="vendor",
-      faction="Neutral",
+      faction="Alliance",
       zone="Lunarfall",
       worldmap=""
     },
@@ -403,7 +403,7 @@ NS.Data.Vendors["Warlords"]["Draenor"] = {
     source={
       id=114106,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Frostwall",
       worldmap=""
     },

@@ -179,8 +179,12 @@ local function ensureProfile()
   local profile = NS.Systems.Database:GetProfile()
   if not profile then return nil end
 
-  profile.architect = profile.architect or {}
-  local db = profile.architect
+  local db = NS.Systems.Database:RestoreSection("architect")
+  if not db then
+    if profile.architectArchive then return nil end
+    db = {}
+    profile.architect = db
+  end
   migrateArchitectStore(db)
   db.nextItemID = tonumber(db.nextItemID) or 1
   db.capture = db.capture or { auto = true, history = {} }

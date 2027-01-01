@@ -3,6 +3,7 @@ local _, NS = ...
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
+frame:RegisterEvent("PLAYER_LOGOUT")
 frame:RegisterEvent("HOUSE_DECOR_ADDED_TO_CHEST")
 frame:RegisterEvent("HOUSING_DECOR_PLACE_SUCCESS")
 frame:RegisterEvent("HOUSING_STORAGE_ENTRY_UPDATED")
@@ -41,11 +42,16 @@ NS.SafeRegisterEvent(frame, "HOUSING_COLLECTION_UPDATED", QueueHousingRefresh)
 NS.SafeRegisterEvent(frame, "HOUSING_DECOR_ITEM_LEARNED", QueueHousingRefresh)
 NS.SafeRegisterEvent(frame, "QUEST_TURNED_IN", QueueCollectionRefresh)
 NS.SafeRegisterEvent(frame, "ACHIEVEMENT_EARNED", QueueCollectionRefresh)
+local RefreshMerchantOwnership = NS.Debounce(0.1, function()
+  if not (_G.MerchantFrame and _G.MerchantFrame:IsShown()) then return end
+  NS.Systems.Collection:ClearItemOwnership()
+  if NS.UI and NS.UI.VendorAssistant then NS.UI.VendorAssistant:Refresh() end
+  if NS.UI and NS.UI.VendorMarkers then NS.UI.VendorMarkers:Refresh() end
+end)
+
 NS.SafeRegisterEvent(frame, "BAG_UPDATE_DELAYED", function()
   if NS.Systems.BlueprintList then NS.Systems.BlueprintList:OnStorageChanged() end
-  if (_G.MerchantFrame and _G.MerchantFrame:IsShown()) or (NS.UI and NS.UI.CatalogView and NS.UI.CatalogView.frame and NS.UI.CatalogView.frame:IsShown()) then
-    QueueCollectionRefresh()
-  end
+  if _G.MerchantFrame and _G.MerchantFrame:IsShown() then RefreshMerchantOwnership() end
 end)
 
 NS.OnMessage("HOMEDECOR_COLLECTION_UPDATED", function()
@@ -79,19 +85,15 @@ frame:SetScript("OnEvent", function(_, event, name, reason)
     local profile = NS.Systems.Database:GetProfile()
     local legacy = profile
     if NS.Systems.MarketHistory then NS.Systems.MarketHistory:Compact() end
-    if NS.UI and NS.UI.Controls and NS.UI.Controls.CollectGarbageIncrementally then NS.UI.Controls:CollectGarbageIncrementally() end
     if legacy and profile and not profile.legacyMigrationVersion then NS.Systems.SourceAdapter:LoadAll() end
     NS.Systems.SourceAdapter:ImportAvailable()
     NS.Systems.LegacyMigration:Import()
     NS.Systems.LegacyMigration:CompactDatabase()
+    NS.Systems.Database:PackDormantData()
+    if NS.UI and NS.UI.Controls and NS.UI.Controls.CollectGarbageIncrementally then NS.UI.Controls:CollectGarbageIncrementally() end
     NS.Systems.MapPins:RebuildTrackedIndex()
     NS.Systems.VendorIndex:Rebuild()
     NS.Systems.MapPins:Attach()
-    if _G.C_Timer and _G.C_Timer.After then
-      _G.C_Timer.After(0.25, function() NS.Systems.Collection:RequestSnapshot() end)
-    else
-      NS.Systems.Collection:RequestSnapshot()
-    end
     if NS.UI and NS.UI.MinimapLauncher then NS.UI.MinimapLauncher:Init() end
     if NS.UI and NS.UI.Settings and type(NS.UI.Settings.EnsureOptions) == "function" then NS.UI.Settings:EnsureOptions() end
     if NS.UI and NS.UI.QuickBar then
@@ -100,6 +102,8 @@ frame:SetScript("OnEvent", function(_, event, name, reason)
     end
     if NS.Systems.EditorTools then NS.Systems.EditorTools:Init() end
     if NS.Systems.AddonConflict then NS.Systems.AddonConflict:Init() end
+  elseif event == "PLAYER_LOGOUT" then
+    NS.Systems.Database:RestorePackedData()
   elseif event == "HOUSE_DECOR_ADDED_TO_CHEST" or event == "HOUSING_DECOR_PLACE_SUCCESS" or event == "HOUSING_STORAGE_ENTRY_UPDATED" or event == "HOUSING_STORAGE_UPDATED" or event == "NEW_HOUSING_ITEM_ACQUIRED" then
     QueueHousingRefresh()
     if (event == "HOUSE_DECOR_ADDED_TO_CHEST" or event == "HOUSING_DECOR_PLACE_SUCCESS") and NS.UI and NS.UI.QuickBar then NS.UI.QuickBar:OnPlacementSuccess() end

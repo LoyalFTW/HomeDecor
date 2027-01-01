@@ -415,7 +415,7 @@ end
 
 function Pricing:Render()
   local frame = self.panel
-  if not frame or not frame:IsShown() then return end
+  if not frame or not frame:IsVisible() then return end
   self:BuildView()
   local view = self.view or {}
   frame.resultCount:SetText(tostring(#view) .. " / " .. tostring(#(self.entries or {})) .. " recipes")
@@ -654,6 +654,7 @@ function Pricing:StartScan(force)
     self:UpdateMetrics()
     self:UpdateInspector()
     self:Render()
+    self:ReleasePrices()
     local controls = Controls()
     if controls and controls.CollectGarbageIncrementally then controls:CollectGarbageIncrementally() end
   end
@@ -661,20 +662,32 @@ function Pricing:StartScan(force)
 end
 
 function Pricing:QueueScan(force)
-  if not self.panel or not self.panel:IsShown() or (self.scanning and not force) then return end
+  if not self.panel or not self.panel:IsVisible() or (self.scanning and not force) then return end
   self.scanRequestToken = (self.scanRequestToken or 0) + 1
   local token = self.scanRequestToken
   self.panel.progress:SetText("Loading saved recipe list...")
   C_Timer.After(0, function()
-    if token == Pricing.scanRequestToken and Pricing.panel and Pricing.panel:IsShown() then Pricing:StartScan(force == true) end
+    if token == Pricing.scanRequestToken and Pricing.panel and Pricing.panel:IsVisible() then Pricing:StartScan(force == true) end
   end)
 end
 
 function Pricing:OnPriceDatabaseUpdated()
   self.invalidated = true
   if NS.Systems.MarketData.InvalidatePrices then NS.Systems.MarketData:InvalidatePrices() end
-  NS.Systems.MarketData:WarmPrices()
-  if self.panel and self.panel:IsShown() then self:QueueScan(false) end
+  self:QueueScan(false)
+end
+
+function Pricing:ReleasePrices()
+  if self.scanning or (self.panel and self.panel:IsVisible()) then return end
+  local alts = NS.UI.AltProfessions and NS.UI.AltProfessions.panel
+  if alts and alts:IsVisible() then return end
+  if not self.entries then return end
+  self.entries = nil
+  self.entryByItemID = nil
+  self.view = nil
+  self.viewDirty = true
+  NS.Systems.MarketData:InvalidatePrices()
+  NS.Systems.MarketData:InvalidateRecipes()
 end
 
 function Pricing:InvalidateRecipeData()
@@ -1061,6 +1074,7 @@ function Pricing:Create(parent)
     end
     frame.inspectIcon:SetTexture(nil)
     frame.exportPopup:Hide()
+    C_Timer.After(0, function() Pricing:ReleasePrices() end)
     if Controls() and Controls().CloseTransientPopups then Controls():CloseTransientPopups() end
     if Controls() and Controls().CollectGarbageIncrementally then Controls():CollectGarbageIncrementally() end
   end)
@@ -1134,8 +1148,7 @@ end
 
 NS.OnMessage("HOMEDECOR_ALT_PROFESSIONS_UPDATED", function()
   Pricing:InvalidateRecipeData()
-  NS.Systems.MarketData:WarmPrices()
-  if Pricing.panel and Pricing.panel:IsShown() then Pricing:QueueScan(false) end
+  Pricing:QueueScan(false)
 end)
 
 return Pricing

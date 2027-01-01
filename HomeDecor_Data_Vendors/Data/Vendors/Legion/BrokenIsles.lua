@@ -562,7 +562,7 @@ NS.Data.Vendors["Legion"]["BrokenIsles"] = {
     source={
       id=252043,
       type="vendor",
-      faction="Neutral",
+      faction="Horde",
       zone="Dalaran",
       worldmap="627:6746:3389"
     },
